@@ -33,11 +33,10 @@ export function BrandWordmark({ className = "" }: { className?: string }) {
   );
 }
 
-/** Nav-bar brand: icon + wordmark, linked home. Sized by CSS for each breakpoint. */
+/** Nav-bar brand: wordmark only, linked home. Sized by CSS for each breakpoint. */
 export function BrandLockup({ className = "" }: { className?: string }) {
   return (
     <Link href="/" className={`brand-lockup ${className}`.trim()} aria-label="Shuroq — home">
-      <BrandIcon />
       <BrandWordmark />
     </Link>
   );
