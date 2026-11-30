@@ -48,6 +48,7 @@ tsconfig.tsbuildinfo
 
 # agent tooling: holds live credentials, never commit
 opencode.json
+opencode.jsonc
 DEEPAI-OPENCODE-INTEGRATION.md
 
 # docs stay local; only README.md is published in the repository
