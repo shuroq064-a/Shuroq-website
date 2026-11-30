@@ -1,16 +1,25 @@
 import type { NextConfig } from "next";
 import { wgslTurbopackRule } from "@vgpu/wgsl/next";
 
+// GitHub Pages builds a static site with PAGES_EXPORT=1. The site is published
+// from the user site repo (shuroq064-a.github.io), so it is served from the
+// domain root and needs no basePath. Vercel builds keep the normal output.
+const isPagesExport = process.env.PAGES_EXPORT === "1";
+
 const nextConfig: NextConfig = {
   /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  ...(isPagesExport ? { output: "export" as const } : {}),
+  // PPR/partial prefetching need a server; static export must opt out.
+  cacheComponents: !isPagesExport,
+  partialPrefetching: !isPagesExport,
   // The card posters are swapped in place at the same file name, so they carry
   // a version query (?v=2) to drop the browser's cached copy. next/image only
   // allows query strings on local paths that match one of these patterns. Omit
   // the search pattern so any version query is allowed (a specific value like
   // "?v=2" would have to be bumped in lock-step with the URL).
   images: {
+    // Static exports have no image-optimization server; serve the originals.
+    ...(isPagesExport ? { unoptimized: true } : {}),
     // Allow any public asset (logo.png, images/**, animated-footer/*, ...).
     // The card posters add a ?v=2 cache-busting query, which requires an
     // entry; allowing "/**" keeps the default permissive behaviour.
@@ -38,6 +47,8 @@ const nextConfig: NextConfig = {
   // so they have no clean-path redirect.
   // Keep their legacy .html URLs working as aliases to the new pages.
   async redirects() {
+    // GitHub Pages serves static files only; redirects are a server feature.
+    if (isPagesExport) return [];
     return [
       { source: "/about/index.html", destination: "/about", permanent: false },
       { source: "/careers/index.html", destination: "/careers", permanent: false },

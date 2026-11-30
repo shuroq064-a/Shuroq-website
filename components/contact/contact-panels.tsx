@@ -101,12 +101,23 @@ export function ContactFormSection() {
       description="Modernising operations, automating workflows or replacing a system that no longer scales. A sentence is enough to start."
       topics={["New business", "Partnerships", "Support", "Careers"]}
       onSubmit={async (message: ContactMessage) => {
-        const response = await fetch("/api/contact", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(message),
-        });
-        if (!response.ok) throw new Error("Could not send");
+        try {
+          const response = await fetch("/api/contact", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(message),
+          });
+          if (!response.ok) throw new Error("Could not send");
+        } catch {
+          // Static GitHub Pages has no API route: hand the message to the
+          // visitor's mail client instead of leaving the form in an error state.
+          const subject = encodeURIComponent(`[${message.topic}] ${message.name}`);
+          const body = encodeURIComponent(
+            `${message.message}\n\nFrom: ${message.name} <${message.email}>`,
+          );
+          window.location.href =
+            `mailto:contact@shuroq.com?subject=${subject}&body=${body}`;
+        }
       }}
     />
   );

@@ -1,6 +1,6 @@
 # Deployment Guide — Shuroq Website
 
-_Last updated: 2026-11-09_
+_Last updated: 2026-11-30_
 
 Everything needed to push, deploy and recover this project. No passwords or
 tokens are stored in this file — only where to find them.
@@ -29,6 +29,7 @@ tokens are stored in this file — only where to find them.
 | **Primary — deploy source** | `shuroq-website` | https://github.com/shuroq064-a/Shuroq-website.git | `main` (production), `variation-1` (working) |
 | Legacy — code migrated out | `origin` | https://github.com/shuroq064-a/shuroq-static-website.git | `main` only (`variation-1` deleted after migration) |
 | Original source | `upstream` | https://github.com/Shuroq-Tech/shuroq-static-website.git | read reference |
+| **GitHub Pages site (published files)** | — | https://github.com/shuroq064-a/shuroq064-a.github.io | `main` (site output only) |
 
 The site is built from **`Shuroq-website`**. Do not push production work to
 `shuroq-static-website`.
@@ -176,7 +177,46 @@ curl -I https://shuroq.vercel.app/careers/index.html  # 307 → /careers
 
 ---
 
-## 7. Pre-push checklist
+## 7. GitHub Pages (static mirror)
+
+**Live:** https://shuroq064-a.github.io/
+
+| Item | Value |
+| --- | --- |
+| Site repo | `shuroq064-a/shuroq064-a.github.io` (public user site → domain root) |
+| Pages source | `main` branch, `/` root, Jekyll disabled with `.nojekyll` |
+| Source of truth | this repo (`variation-1` → `main`), same as Vercel |
+| Build script | `npm run build:pages` → sets `PAGES_EXPORT=1`, writes `out/` |
+
+A user site repo is used instead of a project site because Pages serves project
+sites from `/<repo>/`, while this app uses absolute `/…` links, images and
+scripts. Serving from the domain root keeps every URL working unchanged.
+With `PAGES_EXPORT=1`, `next.config.ts` enables `output: "export"`, unoptimized
+images and no PPR/redirects; normal Vercel builds are unaffected.
+
+Publish after landing changes on `main`:
+
+```bash
+npm run build:pages
+# copy out/* (including .nojekyll) into a clone of shuroq064-a.github.io
+git -C <pages-clone> add -A
+git -C <pages-clone> commit -m "Publish Shuroq static export"
+git -C <pages-clone> push origin main
+```
+
+Publishing is a manual step (two repos, no cross-repo CI token); each push to
+the Pages repo's `main` goes live automatically through its branch source.
+
+Static limitations: server redirects in `next.config.ts` don't run on Pages,
+and `/api/contact` has no server, so the contact form falls back to `mailto:`.
+`scripts/build-pages.mjs` writes `.nojekyll` plus `foo/index.html` aliases so
+both `/foo` and `/foo/` resolve.
+
+Verify: `curl -I https://shuroq064-a.github.io/` → 200 (also `/about`, `/careers`).
+
+---
+
+## 8. Pre-push checklist
 
 ```bash
 npx tsc --noEmit        # types
@@ -193,7 +233,7 @@ Then confirm the routes respond:
 
 ---
 
-## 8. Migration record — 2026-11-09
+## 9. Migration record — 2026-11-09
 
 1. Work on `shuroq-static-website` branch `variation-1` was pushed to
    `Shuroq-website` as both `main` and `variation-1`
