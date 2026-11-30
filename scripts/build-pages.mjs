@@ -11,13 +11,12 @@ import path from "node:path";
 
 const root = process.cwd();
 const env = { ...process.env, PAGES_EXPORT: "1" };
-const command = process.platform === "win32" ? "next.cmd" : "next";
+const nextCli = path.join(root, "node_modules", "next", "dist", "bin", "next");
 
-const build = spawnSync(path.join(root, "node_modules", ".bin", command), ["build"], {
+const build = spawnSync(process.execPath, [nextCli, "build"], {
   cwd: root,
   env,
   stdio: "inherit",
-  shell: process.platform === "win32",
 });
 if (build.status !== 0) process.exit(build.status ?? 1);
 
