@@ -8,6 +8,10 @@ import { Agentation } from "agentation";
 export const metadata: Metadata = {
   title: "Shuroq — Tech Redefined",
   description: "Empowering businesses with cutting-edge technology solutions, cloud infrastructure, and digital transformation services.",
+  icons: {
+    icon: "/branding/brand-icon.png",
+    apple: "/branding/brand-icon.png",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

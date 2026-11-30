@@ -1,7 +1,7 @@
 "use client";
+import { BrandIcon } from "@/components/brand/brand";
 
 import Script from "next/script";
-import Image from "next/image";
 import SiteNav from "@/components/nav/site-nav";
 import { HeroHeadline } from "@/components/hero/hero-intro";
 import { FlareWord } from "@/components/hero/flare/flare-word";
@@ -140,16 +140,7 @@ const footerSocials: SiteFooterLink[] = [
 ];
 
 /** Shuroq company logo beside the footer wordmark. */
-const footerBrandMark = (
-  <Image
-    src="/logo.png"
-    alt=""
-    aria-hidden="true"
-    width={34}
-    height={34}
-    style={{ display: "block", width: 34, height: 34 }}
-  />
-);
+const footerBrandMark = <BrandIcon />;
 
 const industries: HoverExpandItem[] = [
   {

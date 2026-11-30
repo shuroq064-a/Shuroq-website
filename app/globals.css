@@ -1082,3 +1082,26 @@ html[data-theme-motion="rise"]::view-transition-new(root) { animation-name: them
   :root, .dark {
     --primary-hover: color-mix(in oklab, var(--primary) 90%, var(--foreground));
 }
+
+/* Shuroq brand assets (nav bar and footers). The wordmark is dark navy, so in
+   dark themes it is inverted to stay legible on the glass nav and dark footer. */
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  text-decoration: none;
+  color: var(--nav-fg, var(--foreground));
+}
+.brand-icon { width: 28px; height: auto; flex: none; }
+.brand-wordmark { width: 108px; height: auto; flex: none; }
+html.dark .brand-wordmark { filter: brightness(0) invert(1); opacity: 0.95; }
+
+@media (max-width: 520px) {
+  .brand-lockup .brand-icon { width: 24px; }
+  .brand-lockup .brand-wordmark { width: 88px; }
+}
+@media (max-width: 360px) {
+  .brand-lockup .brand-icon { width: 22px; }
+  .brand-lockup .brand-wordmark { width: 76px; }
+}

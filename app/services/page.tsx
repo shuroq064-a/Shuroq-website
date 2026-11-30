@@ -1,3 +1,4 @@
+import { BrandIcon } from "@/components/brand/brand";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -223,16 +224,7 @@ const expandServiceCards = primaryServices.map((service) => ({
   ),
 }));
 
-const footerBrandMark = (
-  <Image
-    src="/logo.png"
-    alt=""
-    aria-hidden="true"
-    width={34}
-    height={34}
-    style={{ display: "block", width: 34, height: 34 }}
-  />
-);
+const footerBrandMark = <BrandIcon />;
 
 export default function ServicesPage() {
   return (

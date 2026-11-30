@@ -1,3 +1,4 @@
+import { BrandIcon } from "@/components/brand/brand";
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
@@ -66,16 +67,7 @@ export const footerSocials: SiteFooterLink[] = [
   },
 ];
 
-export const footerBrandMark = (
-  <Image
-    src="/logo.png"
-    alt=""
-    aria-hidden="true"
-    width={34}
-    height={34}
-    style={{ display: "block", width: 34, height: 34 }}
-  />
-);
+export const footerBrandMark = <BrandIcon />;
 
 export function SectionDivider() {
   return (

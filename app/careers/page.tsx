@@ -1,5 +1,5 @@
+import { BrandIcon } from "@/components/brand/brand";
 import type { Metadata } from "next";
-import Image from "next/image";
 import SiteNav from "@/components/nav/site-nav";
 import { FlareWord } from "@/components/hero/flare/flare-word";
 import { Carousel_001, type CarouselSlide } from "@/components/skiper/skiper47";
@@ -72,16 +72,7 @@ const footerSocials: SiteFooterLink[] = [
   },
 ];
 
-const footerBrandMark = (
-  <Image
-    src="/logo.png"
-    alt=""
-    aria-hidden="true"
-    width={34}
-    height={34}
-    style={{ display: "block", width: 34, height: 34 }}
-  />
-);
+const footerBrandMark = <BrandIcon />;
 
 const whyWork: CarouselSlide[] = [
   { src: "/images/careers/career-1.png", alt: "Life at Shuroq" },

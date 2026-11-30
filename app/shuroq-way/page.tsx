@@ -1,6 +1,6 @@
+import { BrandIcon } from "@/components/brand/brand";
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
-import Image from "next/image";
 import SiteNav from "@/components/nav/site-nav";
 import { FlareWord } from "@/components/hero/flare/flare-word";
 import { AnimatedFooter } from "@/components/unlumen-ui/animated-footer";
@@ -68,16 +68,7 @@ const footerSocials: SiteFooterLink[] = [
 ];
 
 /** Shuroq company logo beside the footer wordmark. */
-const footerBrandMark = (
-  <Image
-    src="/logo.png"
-    alt=""
-    aria-hidden="true"
-    width={34}
-    height={34}
-    style={{ display: "block", width: 34, height: 34 }}
-  />
-);
+const footerBrandMark = <BrandIcon />;
 
 /**
  * Bump when the card posters are replaced. The file names never change, so

@@ -5,6 +5,7 @@ import type { FormEvent, ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Check } from "lucide-react";
 import { Button } from "../../button/button";
+import { BrandIcon, BrandWordmark } from "@/components/brand/brand";
 import SegmentedControl from "../../segmented-control/segmented-control";
 import { motionTokens } from "../../lib/motion-tokens";
 import styles from "./site-footer.module.css";
@@ -34,7 +35,8 @@ export interface SiteFooterNewsletter {
 export interface SiteFooterProps {
   /** `columns` pairs a newsletter with link columns, `minimal` is one quiet row, `logo` ends in a large fading Arc mark. */
   variant?: SiteFooterVariant;
-  brand?: { name: string; href?: string; mark?: ReactNode };
+  /** Defaults to the branding icon + wordmark when omitted. Pass `null` to hide. */
+  brand?: { name: string; href?: string; mark?: ReactNode; wordmark?: ReactNode | null };
   /** One short line under the brand. */
   tagline?: string;
   columns?: SiteFooterColumn[];
@@ -71,14 +73,6 @@ function FooterLink({ link, onNavigate, className }: { link: SiteFooterLink; onN
   const onClick = () => onNavigate?.(link);
   if (link.href) return <a className={className ?? styles.link} href={link.href} onClick={onClick} {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{content}</a>;
   return <button type="button" className={className ?? styles.link} onClick={onClick}>{content}</button>;
-}
-
-function ArcMark({ className }: { className?: string }) {
-  return <svg className={className} viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M9 48V29C9 15 19 7 32 7s23 8 23 22v19" />
-    <path d="M20 48V31c0-8 5-13 12-13s12 5 12 13v17" />
-    <path d="M32 38v10" />
-  </svg>;
 }
 
 /** Email signup that validates in place, keeps its width while the button morphs, and confirms without a toast. */
@@ -167,7 +161,17 @@ export const SiteFooter = forwardRef<HTMLElement, SiteFooterProps>(function Site
   const reduced = !!useReducedMotion();
   const gradientId = useId().replace(/:/g, "");
   const brandNode = <FooterLink link={{ label: brand.name, href: brand.href }} onNavigate={onNavigate} className={styles.brand} />;
-  const brandWithMark = <span className={styles.brandRow}>{brand.mark ?? <ArcMark className={styles.brandMark} />}{brandNode}</span>;
+  const wordmarkNode = brand.wordmark === null ? brandNode : (
+    <a
+      href={brand.href ?? "/"}
+      className={styles.brand}
+      aria-label={brand.name}
+      onClick={() => onNavigate?.({ label: brand.name, href: brand.href })}
+    >
+      {brand.wordmark ?? <BrandWordmark />}
+    </a>
+  );
+  const brandWithMark = <span className={styles.brandRow}>{brand.mark ?? <BrandIcon />}{wordmarkNode}</span>;
   const statusNode = status && (status.href
     ? <a className={styles.status} href={status.href} data-tone={status.tone ?? "success"} onClick={() => onNavigate?.({ label: status.label, href: status.href })}><span className={styles.statusDot} aria-hidden="true" />{status.label}</a>
     : <button type="button" className={styles.status} data-tone={status.tone ?? "success"} onClick={() => onNavigate?.({ label: status.label })}><span className={styles.statusDot} aria-hidden="true" />{status.label}</button>);

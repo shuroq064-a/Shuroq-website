@@ -15,6 +15,7 @@ import {
   MotionNavigationMenuTrigger,
 } from "@/components/unlumen-ui/motion-navigation-menu";
 import { LiquidGlass } from "@/components/ui/liquid-glass";
+import { BrandLockup } from "@/components/brand/brand";
 import { ThemeSwitch, type ThemeSwitchVariant } from "@/components/arc/theme-switch/theme-switch";
 import { useBackdropTone } from "@/hooks/use-backdrop-tone";
 
@@ -25,7 +26,10 @@ export default function SiteNav() {
   // default (dark) on the server and on the first client frame so the switch
   // icon never mismatches; the stored value applies on the next frame.
   const [mounted, setMounted] = React.useState(false);
-  React.useEffect(() => setMounted(true), []);
+  React.useEffect(() => {
+    const frame = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
   const theme: "light" | "dark" = mounted && resolvedTheme === "light" ? "light" : "dark";
   const { tone, ready: toneReady } = useBackdropTone(navRef, theme);
   const [mobileOpen, setMobileOpen] = React.useState(false);
@@ -141,8 +145,11 @@ export default function SiteNav() {
         className="nav-container nav-glass flex items-center justify-between h-12 w-[calc(100vw-32px)] max-w-[900px] mx-auto mb-3 rounded-full"
         style={{ padding: "0 16px" }}
       >
-        {/* Left spacer keeps the menu optically centred in the bar */}
-        <div className="hidden lg:block" style={{ flex: 1 }} aria-hidden="true" />
+        {/* Brand on the left (desktop and mobile); the matching flex on the
+            right keeps the desktop menu optically centred in the bar. */}
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <BrandLockup />
+        </div>
 
         {/* Desktop motion menu. Below 1024px the triggers no longer fit on one
             row, so the panel menu takes over instead of wrapping. */}
