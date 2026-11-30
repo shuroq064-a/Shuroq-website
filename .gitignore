@@ -49,3 +49,16 @@ tsconfig.tsbuildinfo
 # agent tooling: holds live credentials, never commit
 opencode.json
 DEEPAI-OPENCODE-INTEGRATION.md
+
+# docs stay local; only README.md is published in the repository
+*.md
+!README.md
+
+# editor / local agent folders (keep on disk, not in git)
+.vscode/
+.opencode/
+
+# scratch files that never belong in the repo
+/0
+/Untitled blend.mp4
+*.log
