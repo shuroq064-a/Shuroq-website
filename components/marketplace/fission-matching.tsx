@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { BadgeCheck } from "lucide-react";
 
-import { FilterMenu, FilterToolbar, type FilterChip, type FilterField } from "@/components/arc/filter-toolbar/filter-toolbar";
+import { FilterToolbar, type FilterChip, type FilterField } from "@/components/arc/filter-toolbar/filter-toolbar";
 import { Rating } from "@/components/arc/rating/rating";
 import {
   SortableDataTable,
@@ -163,6 +163,7 @@ export function FissionMatching() {
           value={row.rating}
           readOnly
           showValue={false}
+          hideLabel
           size="sm"
           allowHalf
         />
@@ -192,16 +193,7 @@ export function FissionMatching() {
             setFilters((current) => [...current.filter((entry) => entry.id !== filter.id), filter]),
           label: "Filter by discipline",
         }}
-      >
-        <FilterMenu
-          fields={fields}
-          label="Filter by discipline"
-          active={filters}
-          onSelect={(filter) =>
-            setFilters((current) => [...current.filter((entry) => entry.id !== filter.id), filter])
-          }
-        />
-      </FilterToolbar>
+      />
 
       <SortableDataTable
         rows={rows}

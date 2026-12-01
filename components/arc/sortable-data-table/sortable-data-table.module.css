@@ -92,6 +92,9 @@
   .table[data-selectable] tbody tr[data-selected] { --row-fill: color-mix(in oklab, var(--accent) 8%, var(--surface)); }
   .table tbody tr:last-child { border-bottom: 0; }
   .table td { order: 2; display: block; min-width: 0; height: auto; border: 0; padding: 0; background: transparent; color: var(--text-secondary); font-size: var(--text-xs); text-align: left; }
+  /* A folded card has no column to protect a name from, so let words wrap rather
+     than breaking mid-word when the row is tight. */
+  .table td[data-primary] { overflow-wrap: break-word; }
   /* Folded into a card, a value has no column above it, so each one carries
      its own name. The primary column keeps the row's title and needs none. */
   .table td:not([data-primary]):not(.empty)::before { margin-right: 6px; color: var(--text-muted); content: attr(data-label) ":"; }
@@ -110,6 +113,13 @@
   .table tbody tr:hover { --row-fill: color-mix(in oklab, var(--foreground) 3%, var(--surface)); }
   .table[data-selectable] tbody tr[data-selected]:hover { --row-fill: color-mix(in oklab, var(--accent) 11%, var(--surface)); }
   .table tbody tr:hover td { background: transparent; }
+}
+
+/* Phones this narrow cannot fit a name and a value on one line without
+   squeezing the name to a few characters, so each gets its own line. */
+@media (max-width: 420px) {
+  .table td[data-primary] { flex: 1 1 100%; }
+  .table td[data-numeric]:not([data-primary]) { order: 2; flex: 0 0 auto; margin-left: 0; padding-left: 0; color: var(--text-secondary); font-size: var(--text-xs); }
 }
 
 @media (prefers-reduced-motion: reduce) {

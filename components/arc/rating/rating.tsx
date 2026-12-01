@@ -30,6 +30,8 @@ export interface RatingProps {
   valueLabels?: readonly string[];
   /** Shown beside empty stars. */
   emptyLabel?: string;
+  /** Keep the label for assistive tech only, so the stars themselves carry the meaning visually. */
+  hideLabel?: boolean;
   /** Submits the value with a surrounding form. */
   name?: string;
 }
@@ -101,7 +103,7 @@ function StarGlyph({ fill, kept, delay, soft, pressed, pop, reduced }: GlyphProp
 
 type Gesture = { start: number; last: number; scrub: boolean; touch: boolean };
 
-export function Rating({ label, value, defaultValue = 0, onChange, max = 5, readOnly = false, disabled = false, description, size = "md", className, allowHalf = false, allowClear = true, showValue = true, valueLabels, emptyLabel = "Not rated", name }: RatingProps) {
+export function Rating({ label, value, defaultValue = 0, onChange, max = 5, readOnly = false, disabled = false, description, size = "md", className, allowHalf = false, allowClear = true, showValue = true, valueLabels, emptyLabel = "Not rated", hideLabel = false, name }: RatingProps) {
   const generatedId = useId();
   const labelId = `${generatedId}-label`;
   const descriptionId = `${generatedId}-description`;
@@ -245,7 +247,7 @@ export function Rating({ label, value, defaultValue = 0, onChange, max = 5, read
   />;
 
   return <div className={[styles.field, styles[size], className].filter(Boolean).join(" ")} data-disabled={disabled || undefined}>
-    <span id={labelId} className={styles.label}>{label}</span>
+    <span id={labelId} className={hideLabel ? styles.srOnly : styles.label}>{label}</span>
     <div className={styles.row}>
       <div
         ref={group}

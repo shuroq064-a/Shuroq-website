@@ -30,9 +30,10 @@ export const metadata: Metadata = {
     "The sectors we work in: telecom, automotive, banking and financial services, healthcare and finance.",
 };
 
+// `HoverExpand` numbers the rows itself (01, 02, …), so the industry index is
+// deliberately not passed as a sublabel — doing so printed every number twice.
 const industryRows: HoverExpandItem[] = industries.map((industry) => ({
   label: industry.name,
-  sublabel: industry.index,
   image: industry.image,
   imageAlt: industry.imageAlt,
   description: industry.heroLead,

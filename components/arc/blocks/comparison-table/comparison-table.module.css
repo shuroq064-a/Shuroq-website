@@ -86,6 +86,20 @@ a.cta:active { transform: scale(.97); }
   .legend { flex-direction: column; }
   .feature { padding-right: var(--space-3); }
 }
+/* A phone gives each column barely a hundred pixels. Instead of shredding the
+   words or hiding half the table behind a sideways scroll, every feature takes
+   its own line with the two values sitting side by side beneath it. */
+@container compare (max-width: 480px) {
+  .table { --grid: repeat(var(--columns), minmax(0, 1fr)); }
+  .headFeature { display: none; }
+  .headCell { padding: var(--space-2) 4px; }
+  .headName { font-size: var(--text-sm); }
+  .cell { padding: var(--space-2) 4px; }
+  .feature { grid-column: 1 / -1; min-height: 0; padding: var(--space-3) 0 2px; }
+  .sectionTitle { grid-column: 1 / -1; padding: var(--space-6) 0 var(--space-2); }
+  .row, .sectionRow { border-bottom: 1px solid var(--border-subtle); padding-bottom: var(--space-3); }
+  .row > * { border-bottom: 0; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .thumb { transition: none; }

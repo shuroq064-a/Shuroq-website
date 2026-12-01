@@ -50,6 +50,10 @@ export function HoverExpand({
         const isTapped = tappedIndex === i;
         const isOpen = isHovered || isTapped;
         const isOtherHovered = hoveredIndex !== null && !isHovered && !isTapped;
+        const rowIndex = String(i + 1).padStart(2, "0");
+        // A sublabel that simply repeats the row number would print the same
+        // digits twice, so ignore it and keep the generated index only.
+        const sublabel = item.sublabel === rowIndex ? undefined : item.sublabel;
 
         return (
           <React.Fragment key={item.label}>
@@ -114,7 +118,7 @@ export function HoverExpand({
                       }}
                       transition={{ duration: 0.2 }}
                     >
-                      {String(i + 1).padStart(2, "0")}
+                      {rowIndex}
                     </motion.span>
 
                     <motion.span
@@ -147,7 +151,7 @@ export function HoverExpand({
                     )}
                   </div>
 
-                  {item.sublabel && (
+                  {sublabel && (
                     <motion.span
                       className="text-xs tracking-widest uppercase shrink-0"
                       animate={{
@@ -158,7 +162,7 @@ export function HoverExpand({
                       }}
                       transition={{ duration: 0.2 }}
                     >
-                      {item.sublabel}
+                      {sublabel}
                     </motion.span>
                   )}
                 </div>

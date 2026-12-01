@@ -52,6 +52,9 @@
 .captionShort { display: none; }
 /* Narrow cards keep the day count and let the highlighted squares say which level it is. */
 @container (max-width: 440px) { .captionLong { display: none; } .captionShort { display: inline; } }
+/* The period names the range in words, so let it wrap instead of running past
+   the card on a phone. The words stay inline so a line break can fall between them. */
+@container (max-width: 440px) { .period { white-space: normal; } .rise, .riseLine { display: inline; } }
 .legendText { line-height: 1; }
 .swatches { display: flex; }
 /* The visible square stays the size of a day while the button keeps a comfortable target around it. */

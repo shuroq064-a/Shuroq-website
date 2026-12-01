@@ -104,7 +104,7 @@ export function ComparisonTable({
     return () => observer.disconnect();
   }, [stackBelow]);
 
-  const visible = narrow ? columns.filter(column => column === own || column.id === compareWith) : columns;
+  const visible = narrow ? [own, ...columns.filter(column => column !== own && column.id === compareWith)] : columns;
   const differs = (values: Record<string, ComparisonValue>) => new Set(visible.map(column => keyOf(values[column.id]))).size > 1;
   const gridStyle = { "--columns": visible.length, "--sticky-top": `${stickyTop}px` } as CSSProperties;
   let rowIndex = 0;
