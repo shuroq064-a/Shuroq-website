@@ -152,7 +152,9 @@ export function Ridgeline({ series, label, unit = "", formatValue, domain, overl
   const [cursor, setCursor] = useState<{ value: number; pointerY: number | null } | null>(null);
 
   const narrow = width > 0 && width < 420;
-  const gutter = narrow ? 36 : 52;
+  // A phone gives the name column enough room for "notifications"; it used to
+  // shrink to 26px and read "no…".
+  const gutter = narrow ? 72 : 52;
   const top = Math.ceil((overlap - 1) * rowHeight) + LIFT + 8;
   const height = top + series.length * rowHeight + AXIS;
   const plotWidth = Math.max(40, width - gutter - 4);
