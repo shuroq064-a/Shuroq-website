@@ -94,12 +94,12 @@ function squarify(items: { id: string; value: number }[], rect: Rect, out: Map<s
 }
 
 /** Rects of every descendant when `focus` fills the view: its children fill the view, and each branch holds its own children under a header. */
-function layoutFrom(flat: Map<string, Flat>, focus: string, view: Rect) {
+function layoutFrom(flat: Map<string, Flat>, focus: string, view: Rect, header = HEADER) {
   const out = new Map<string, Rect>();
   const nest = (id: string, rect: Rect, top: boolean) => {
     const node = flat.get(id)!;
     if (!node.children.length) return;
-    const room = top ? rect : inset(rect, rect.h > 48 && rect.w > 64 ? HEADER : PAD, PAD);
+    const room = top ? rect : inset(rect, rect.h > 48 && rect.w > 64 ? header : PAD, PAD);
     const placed = new Map<string, Rect>();
     squarify(node.children.map(child => ({ id: child, value: flat.get(child)!.value })), room, placed);
     for (const [child, r] of placed) { const gapped = { x: r.x + GAP / 2, y: r.y + GAP / 2, w: Math.max(0, r.w - GAP), h: Math.max(0, r.h - GAP) }; out.set(child, gapped); nest(child, gapped, false); }
@@ -146,7 +146,10 @@ export function Treemap({ data, label, formatValue = value => grouped.format(val
     return () => observer.disconnect();
   }, []);
   const view = useMemo<Rect>(() => ({ x: 0, y: 0, w: width, h: height }), [width, height]);
-  const target = useMemo(() => layoutFrom(flat, center.id, view), [flat, center.id, view]);
+  // A narrow stage wraps branch names to two lines, so the header reserves the
+  // second line instead of letting it run under the child tiles.
+  const header = width > 0 && width < 480 ? 40 : HEADER;
+  const target = useMemo(() => layoutFrom(flat, center.id, view, header), [flat, center.id, view, header]);
   const levelOf = (node: Flat) => node.depth - center.depth;
 
   // Color scale: a few neutral steps from light to dark, so shade reads as more without adding a hue.

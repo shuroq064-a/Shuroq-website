@@ -8,7 +8,7 @@
 .value { display: flex; min-width: 0; align-items: baseline; gap: 6px; font-family: var(--font-display); font-size: var(--text-3xl); font-weight: 500; letter-spacing: var(--tracking-display); line-height: var(--leading-display); font-variant-numeric: tabular-nums; }
 .unit { color: var(--text-secondary); font-family: var(--font-body); font-size: var(--text-base); font-weight: 400; letter-spacing: var(--tracking-body); }
 .swap { position: relative; display: block; min-width: 0; }
-.swapText { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.swapText { display: block; min-width: 0; overflow-wrap: anywhere; }
 /* A rolling number: outgoing digits are popped out of flow and anchored right, and the clip hides a digit still rising into a new place. */
 .roll { position: relative; display: inline-flex; justify-content: flex-end; overflow-x: clip; overflow-y: visible; white-space: pre; }
 .digits { position: relative; display: inline-flex; flex: none; }

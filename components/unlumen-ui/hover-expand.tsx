@@ -122,7 +122,7 @@ export function HoverExpand({
                     </motion.span>
 
                     <motion.span
-                      className="font-semibold tracking-tight truncate"
+                      className="min-w-0 font-semibold tracking-tight truncate"
                       style={{ fontSize: "clamp(1.1rem, 2.2vw, 1.5rem)" }}
                       animate={{
                         color: isOpen ? "#ffffff" : "currentColor",
@@ -131,6 +131,12 @@ export function HoverExpand({
                     >
                       {item.label}
                     </motion.span>
+
+                    {item.description && isOpen && (
+                      <span className="basis-full text-sm text-white/70 sm:hidden">
+                        — {item.description}
+                      </span>
+                    )}
 
                     {item.description && (
                       <motion.span

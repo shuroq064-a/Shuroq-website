@@ -99,6 +99,9 @@ a.cta:active { transform: scale(.97); }
   .sectionTitle { grid-column: 1 / -1; padding: var(--space-6) 0 var(--space-2); }
   .row, .sectionRow { border-bottom: 1px solid var(--border-subtle); padding-bottom: var(--space-3); }
   .row > * { border-bottom: 0; }
+  /* Half the row is not enough for a full size pill, so the action tightens to
+     keep its label inside the column on a phone. */
+  .cta { max-width: 100%; padding: 0 var(--space-2); font-size: var(--text-xs); }
 }
 
 @media (prefers-reduced-motion: reduce) {

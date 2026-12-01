@@ -28,6 +28,8 @@ export interface TreeTableCellContext<T> {
 export interface TreeTableColumn<T> {
   id: string;
   header: string;
+  /** Shorter header used when the table is narrow, so a label is not cut to "Shar…". */
+  shortHeader?: string;
   cell: (data: T, context: TreeTableCellContext<T>) => ReactNode;
   /** Makes the column sortable. Siblings are sorted within their parent, so the hierarchy never breaks. */
   sortValue?: (data: T) => string | number;
@@ -65,6 +67,10 @@ export interface TreeTableProps<T> {
   loadChildren?: (row: TreeTableRow<T>) => Promise<TreeTableRow<T>[]>;
   /** Names a row for its checkbox, such as the file or team name. */
   rowLabel?: (data: T) => string;
+  /** A second line under the row name, shown while the table is narrower than detailBelow. Use it to keep the facts of a column that folds away. */
+  detail?: (data: T, context: TreeTableCellContext<T>) => ReactNode;
+  /** Width in px below which detail replaces the folded columns. Defaults to 760. */
+  detailBelow?: number;
   /** Called when a row without children is clicked or gets Enter. Parent rows toggle instead. */
   onRowActivate?: (row: TreeTableRow<T>) => void;
   /** Caps the height; the header stays pinned while the body scrolls. */
@@ -107,6 +113,7 @@ export function TreeTable<T>({
   rows, columns, label, expanded: expandedProp, defaultExpanded = [], onExpandedChange, selectable = false,
   selected: selectedProp, defaultSelected = [], onSelectedChange, sort: sortProp, defaultSort = null, onSortChange,
   loadChildren, rowLabel, onRowActivate, maxHeight, emptyState, className, ref,
+  detail, detailBelow = 760,
 }: TreeTableProps<T>) {
   const uid = useId().replace(/[^a-zA-Z0-9-]/g, "");
   const reduced = useReducedFlag();
@@ -139,6 +146,9 @@ export function TreeTable<T>({
 
   const shown = columns.filter(column => width === null || !column.hideBelow || width >= column.hideBelow);
   const template = [selectable ? "44px" : "", ...shown.map(column => column.width ?? "minmax(0, 1fr)")].filter(Boolean).join(" ");
+  // A folded column hands its facts to the row's second line rather than losing them on a phone.
+  const showDetail = !!detail && width !== null && width < detailBelow;
+  const rowHeight = showDetail ? "auto" : ROW;
 
   // Siblings sort inside their parent, so a sorted tree still reads top down.
   const sortColumn = sort ? columns.find(column => column.id === sort.columnId && column.sortValue) : undefined;
@@ -373,7 +383,8 @@ export function TreeTable<T>({
           </div>}
           {shown.map(column => {
             const sorted = sort?.columnId === column.id ? sort.direction : undefined;
-            return <div key={column.id} role="columnheader" aria-sort={column.sortValue ? sorted ?? "none" : undefined} className={styles.headerCell} data-align={column.align} data-tree={column === treeColumn || undefined}>
+            const headerText = width !== null && width < 620 && column.shortHeader ? column.shortHeader : column.header;
+            return <div key={column.id} role="columnheader" aria-sort={column.sortValue ? sorted ?? "none" : undefined} className={styles.headerCell} data-align={column.align} data-tree={column === treeColumn || undefined} data-compact={headerText !== column.header || undefined}>
               {column === treeColumn && expandable.length === 0 && <span className={styles.leaf} aria-hidden="true" />}
               {column === treeColumn && expandable.length > 0 && <button type="button" className={styles.expandAll} onClick={toggleEverything} aria-label={everyOpen ? "Collapse all" : "Expand all"} title={everyOpen ? "Collapse all" : "Expand all"}>
                 <AnimatePresence mode="popLayout" initial={false}>
@@ -384,11 +395,11 @@ export function TreeTable<T>({
                 </AnimatePresence>
               </button>}
               {column.sortValue ? <button type="button" className={styles.sort} data-sorted={sorted ? "" : undefined} onClick={() => cycleSort(column)}>
-                <span className={styles.headerLabel}>{column.header}</span>
+                <span className={styles.headerLabel}>{headerText}</span>
                 <motion.span className={styles.sortIcon} initial={false} aria-hidden="true"
                   animate={{ opacity: sorted ? 1 : 0, rotate: sorted === "descending" ? 180 : 0, y: sorted || reduced ? 0 : 2 }}
                   transition={reduced ? { duration: 0 } : spring.snappy}><ArrowUp size={14} strokeWidth={1.75} /></motion.span>
-              </button> : <span className={styles.headerLabel}>{column.header}</span>}
+              </button> : <span className={styles.headerLabel}>{headerText}</span>}
             </div>;
           })}
         </div>
@@ -398,7 +409,7 @@ export function TreeTable<T>({
         <AnimatePresence initial={false} custom={handoff}>
           {lines.map(line => {
             const takesOver = line.kind === "row" && line.position === 1 && !!line.parentId && handoff.has(line.parentId);
-            const enter = reduced ? { opacity: 0 } : { height: takesOver ? ROW : 0, opacity: 0 };
+            const enter = reduced ? { opacity: 0 } : { height: takesOver ? rowHeight : 0, opacity: 0 };
             const delay = reduced ? 0 : Math.min(line.position - 1, 8) * .018;
             if (line.kind !== "row") {
               const parent = byId.get(line.parentId);
@@ -424,8 +435,8 @@ export function TreeTable<T>({
             return <motion.div key={line.key} ref={node => { if (node) rowRefs.current.set(line.key, node); else rowRefs.current.delete(line.key); }}
               role="row" aria-level={line.depth} aria-posinset={line.position} aria-setsize={line.size} aria-expanded={line.expandable ? line.expanded : undefined}
               aria-selected={selectable ? checked === true : undefined} aria-busy={loading || undefined}
-              tabIndex={tabId === line.key ? 0 : -1} className={styles.row} data-selected={checked === true || undefined} data-expandable={line.expandable || undefined}
-              initial={enter} animate={{ height: ROW, opacity: 1 }} exit={exit} transition={fade(delay)}
+              tabIndex={tabId === line.key ? 0 : -1} className={styles.row} data-selected={checked === true || undefined} data-expandable={line.expandable || undefined} data-detail={showDetail || undefined}
+              initial={enter} animate={{ height: rowHeight, opacity: 1 }} exit={exit} transition={fade(delay)}
               layout="position" layoutDependency={sortKey}
               onFocus={event => { if (event.target === event.currentTarget) setFocusId(line.key); }}
               onPointerEnter={() => setHoverId(line.key)} onPointerLeave={() => setHoverId(id => id === line.key ? null : id)}
@@ -443,7 +454,10 @@ export function TreeTable<T>({
                       <ChevronRight size={16} strokeWidth={1.75} />
                     </motion.span>}
                 </button> : <span className={styles.leaf} aria-hidden="true" />}
-                <span className={styles.treeContent}>{treeColumn.cell(row.data, context)}</span>
+                <span className={styles.treeContent}>
+                  {treeColumn.cell(row.data, context)}
+                  {showDetail && detail && <span className={styles.detail}>{detail(row.data, context)}</span>}
+                </span>
               </div>}
               {restColumns.map(column => <div key={column.id} role="gridcell" className={styles.cell} data-align={column.align}>{column.cell(row.data, context)}</div>)}
             </motion.div>;

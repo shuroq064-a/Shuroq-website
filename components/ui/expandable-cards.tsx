@@ -87,7 +87,7 @@ export function ExpandableCards({ items, radius = 20, bounce = 0.15, backdrop = 
                 transition={t}
                 onClick={() => setActiveId(item.id)}
                 aria-haspopup="dialog"
-                className={`group flex w-full items-center gap-4 bg-card p-3 text-left outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring ${open ? "invisible" : ""}`}
+                className={`group flex w-full items-center gap-4 bg-card p-3 text-left outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring max-[430px]:grid max-[430px]:grid-cols-[3.5rem_minmax(0,1fr)] max-[430px]:items-start max-[430px]:gap-x-3 max-[430px]:gap-y-2 ${open ? "invisible" : ""}`}
                 style={{ borderRadius: radius }}
               >
                 <MotionImage
@@ -98,18 +98,18 @@ export function ExpandableCards({ items, radius = 20, bounce = 0.15, backdrop = 
                   src={item.image}
                   alt=""
                   draggable={false}
-                  className="size-14 shrink-0 object-cover"
+                  className="size-14 shrink-0 object-cover max-[430px]:col-start-1 max-[430px]:row-start-1"
                   style={{ borderRadius: radius * 0.6 }}
                 />
-                <div className="min-w-0 flex-1">
-                  <motion.p layoutId={open ? undefined : lid("title", item.id)} transition={t} className="truncate font-semibold text-foreground">
+                <div className="min-w-0 flex-1 max-[430px]:col-start-2 max-[430px]:row-start-1">
+                  <motion.p layoutId={open ? undefined : lid("title", item.id)} transition={t} className="truncate font-semibold text-foreground max-[430px]:whitespace-normal">
                     {item.title}
                   </motion.p>
-                  <motion.p layoutId={open ? undefined : lid("sub", item.id)} transition={t} className="truncate text-sm text-muted-foreground">
+                  <motion.p layoutId={open ? undefined : lid("sub", item.id)} transition={t} className="truncate text-sm text-muted-foreground max-[430px]:whitespace-normal">
                     {item.subtitle}
                   </motion.p>
                 </div>
-                <span className="shrink-0 rounded-full bg-muted px-3 py-1.5 text-xs font-medium text-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                <span className="shrink-0 rounded-full bg-muted px-3 py-1.5 text-xs font-medium text-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground max-[430px]:col-start-2 max-[430px]:row-start-2 max-[430px]:justify-self-start">
                   View details
                 </span>
               </motion.button>

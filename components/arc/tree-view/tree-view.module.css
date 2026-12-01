@@ -18,5 +18,10 @@
 .json { color: color-mix(in oklab, #c48637 78%, var(--foreground)); }
 /* Its own line height: the row sets 1, and the clipped box (needed for the ellipsis) would cut descenders like g. */
 .label { min-width: 0; overflow: hidden; line-height: 1.45; text-overflow: ellipsis; white-space: nowrap; }
+/* A phone loses the wide panel, so the tree tightens its indent and gap to
+   keep the longest file names on one line. */
+@media (max-width: 480px) {
+  .item { gap: 6px; padding: 0 6px; padding-left: calc(6px + (var(--tree-depth) - 1) * 14px); }
+}
 @media (hover: hover) and (pointer: fine) { .item:hover { background: var(--surface-muted); color: var(--foreground); } }
 @media (prefers-reduced-motion: reduce) { .item, .icon { transition: none; } }

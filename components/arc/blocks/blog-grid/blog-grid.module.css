@@ -35,7 +35,7 @@
 .featured .excerpt { font-size: var(--text-base); -webkit-line-clamp: 3; }
 .byline { display: flex; min-width: 0; align-items: center; gap: var(--space-2); margin-top: var(--space-2); font-size: var(--text-sm); }
 .avatar { width: 24px; height: 24px; flex: none; border-radius: 50%; background: var(--surface-muted); object-fit: cover; }
-.authorName { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.authorName { min-width: 0; overflow-wrap: anywhere; }
 .readTime { flex: none; color: var(--text-muted); }
 .readTime::before { content: "·"; margin-right: var(--space-2); }
 .card:active .imageFrame, .featured:active .imageFrame { transform: scale(.99); }

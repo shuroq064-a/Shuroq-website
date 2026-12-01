@@ -42,6 +42,9 @@
 .rowValue { justify-self: end; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
 .rowShare { justify-self: end; color: var(--foreground); font-weight: 500; font-variant-numeric: tabular-nums; }
 @media (hover: hover) and (pointer: fine) { .row:hover { background: color-mix(in oklab, var(--foreground) 5%, transparent); } }
+/* A phone leaves the label column too narrow for one line, so names wrap
+   instead of ending in an ellipsis. */
+@media (max-width: 480px) { .rowLabel { overflow: visible; white-space: normal; } }
 
 .srOnly { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .segment, .track, .row, .dot, .rowLabel, .rowValue, .rowShare { transition: none; } }

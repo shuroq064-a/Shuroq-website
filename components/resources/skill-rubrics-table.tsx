@@ -52,6 +52,7 @@ export function SkillRubricsTable() {
       {
         id: "area",
         header: "Competency area",
+        shortHeader: "Area",
         width: "minmax(120px, 1.6fr)",
         cell: (data) => <span>{data.title}</span>,
       },
@@ -60,14 +61,15 @@ export function SkillRubricsTable() {
         header: "Expected level",
         width: "minmax(110px, 0.7fr)",
         // The expected level and the evidence line fold away as the table
-        // narrows, so a phone keeps the competency and its share.
-        hideBelow: 760,
+        // narrows; the row's detail line carries them instead.
+        hideBelow: 860,
         cell: (data) => data.level,
       },
       {
         id: "weight",
         header: "Share of role",
-        width: "minmax(76px, 0.6fr)",
+        shortHeader: "Share",
+        width: "minmax(62px, 0.5fr)",
         align: "end",
         sortValue: (data) => data.weight,
         cell: (data) => `${data.weight}%`,
@@ -95,6 +97,13 @@ export function SkillRubricsTable() {
       defaultExpanded={rubricRoles.slice(0, 1).map((role) => role.id)}
       selectable
       rowLabel={(data) => data.title}
+      // On a phone the level and the evidence fold into this line, so the row
+      // says everything the four columns say on a laptop.
+      detail={(data) =>
+        data.kind === "role" || !data.signal
+          ? data.level
+          : `${data.level} · ${data.signal}`
+      }
     />
   );
 }

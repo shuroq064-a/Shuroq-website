@@ -383,7 +383,11 @@ function Channels({ channels, value, onChange, reduced }: { channels: ContactCha
       </div>
     </LayoutGroup>
     <MorphPanel faceKey={active.value} direction={direction} axis="y" reduced={reduced} className={styles.channelPanel} id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${active.value}`}>
-      <div className={styles.channelDetail}>{active.detail}</div>
+      <div className={styles.channelDetail}>
+        {/* The list hides its meta line on a phone, so the panel repeats it here. */}
+        <p className={styles.channelMeta}>{active.meta}</p>
+        {active.detail}
+      </div>
     </MorphPanel>
   </div>;
 }

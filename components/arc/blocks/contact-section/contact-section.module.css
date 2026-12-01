@@ -49,6 +49,7 @@
 .channelPanel { border: 1px solid var(--border); border-radius: var(--radius-panel); background: var(--surface); }
 .channelPanel > .face { padding: var(--space-6); }
 .channelDetail { display: grid; justify-items: start; gap: var(--space-3); }
+.channelMeta { display: none; margin: 0; color: var(--text-muted); font-size: var(--text-xs); line-height: var(--leading-body); }
 .channelDetail h3 { margin: 0; font-size: var(--text-lg); font-weight: 500; line-height: var(--leading-body); }
 .channelDetail p { max-width: 480px; margin: 0 0 var(--space-2); color: var(--text-secondary); font-size: var(--text-sm); line-height: 1.6; }
 .copyRow { display: flex; width: min(100%, 360px); align-items: center; justify-content: space-between; gap: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-control); padding: 4px 4px 4px var(--space-4); font-size: var(--text-sm); }
@@ -81,12 +82,16 @@
   .channelList::-webkit-scrollbar { display: none; }
   .channel { flex: none; }
   .channelText > span:last-child { display: none; }
+  .channelMeta { display: block; }
 }
 @container contact (max-width: 520px) {
   .inner { padding: var(--space-12) var(--space-4); }
   .row { grid-template-columns: minmax(0, 1fr); }
   .formCard > .face, .channelPanel > .face { padding: var(--space-5); }
   .submitRow > button { width: 100%; }
+  /* Three chips cannot sit in one row on a phone without cutting the last
+     one off, so they wrap and stay fully readable. */
+  .channelList { flex-wrap: wrap; }
 }
 
 .preview { display: grid; width: 100%; justify-items: center; gap: var(--space-4); }

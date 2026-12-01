@@ -193,7 +193,7 @@ export function TreeView({ nodes, defaultExpandedIds = [], expandedIds, onExpand
             <span className={[styles.icon, hasChildren ? styles.folder : fileTone(item.node.label, styles)].join(" ")} aria-hidden="true">
               {item.node.icon ?? (hasChildren ? <FolderIcon open={isExpanded} reduced={reduced} /> : <File size={16} strokeWidth={1.7} />)}
             </span>
-            <span className={styles.label}>{item.node.label}</span>
+            <span className={styles.label} title={item.node.label}>{item.node.label}</span>
           </button>
         </motion.div>;
       })}

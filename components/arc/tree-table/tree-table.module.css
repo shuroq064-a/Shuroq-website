@@ -35,6 +35,10 @@
 /* The header label lines up with the row names: chevron column, then the same 4px gap the rows use. */
 .headerCell[data-tree] .leaf { margin-right: 4px; }
 .headerCell[data-align="end"] { justify-content: flex-end; }
+/* A shortened header has no room for the sort arrow, and the whole cell still
+   sorts, so the arrow waits for a wider table. */
+.headerCell[data-compact] { padding: 0 8px; }
+.headerCell[data-compact] .sortIcon { display: none; }
 .headerLabel { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sort {
   display: inline-flex; min-width: 0; height: 28px; align-items: center; gap: 4px; margin: 0 -8px; padding: 0 8px; border: 0; border-radius: 10px;
@@ -77,6 +81,15 @@
 .cell[data-align="end"] { justify-content: flex-end; font-variant-numeric: tabular-nums; }
 .treeCell { position: relative; display: flex; min-width: 0; height: var(--tt-row); align-items: center; gap: 4px; margin-left: 10px; padding-right: 12px; }
 .treeContent { display: flex; min-width: 0; flex: 1; align-items: center; gap: 8px; overflow: hidden; white-space: nowrap; }
+
+/* A folded column keeps its facts on a second line under the name instead of
+   disappearing. The row grows to fit, so nothing is cut off. */
+.row[data-detail] .checkCell,
+.row[data-detail] .cell { height: auto; min-height: var(--tt-row); align-items: flex-start; padding-top: 10px; padding-bottom: 10px; }
+.row[data-detail] .treeCell { height: auto; min-height: var(--tt-row); align-items: flex-start; margin-left: 4px; padding-top: 10px; padding-right: 6px; padding-bottom: 10px; }
+.row[data-detail] .treeContent { display: grid; gap: 1px; align-items: start; overflow: visible; white-space: normal; }
+.row[data-detail] .chevron, .row[data-detail] .leaf { margin-top: 2px; }
+.detail { color: var(--text-muted); font-size: var(--text-xs); line-height: 1.45; overflow-wrap: anywhere; }
 
 /* Guides run through each ancestor's chevron column; the branch you are in darkens. */
 .guide { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--border); transition: background-color var(--duration-standard) var(--ease-standard); }

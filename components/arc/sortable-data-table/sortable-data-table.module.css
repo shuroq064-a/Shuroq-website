@@ -97,7 +97,7 @@
   .table td[data-primary] { overflow-wrap: break-word; }
   /* Folded into a card, a value has no column above it, so each one carries
      its own name. The primary column keeps the row's title and needs none. */
-  .table td:not([data-primary]):not(.empty)::before { margin-right: 6px; color: var(--text-muted); content: attr(data-label) ":"; }
+  .table td:not([data-primary]):not(.empty):not(.selectCell)::before { margin-right: 6px; color: var(--text-muted); content: attr(data-label) ":"; }
   .table[data-selectable] td[data-primary]:not([data-sortable]) { padding-left: 0; }
   .table td[data-primary] { order: 0; flex: 1 1 0; color: var(--foreground); font-size: var(--text-sm); font-weight: 500; }
   .table td[data-numeric]:not([data-primary]) { order: 0; flex: none; margin-left: auto; padding-left: var(--space-2); color: var(--foreground); font-size: var(--text-sm); }
