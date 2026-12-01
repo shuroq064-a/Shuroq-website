@@ -39,5 +39,18 @@
 :global(.dark) .property { color: oklch(79% .12 85); }
 :global(.dark) .tag { color: oklch(79% .13 230); }
 @media (hover: hover) and (pointer: fine) { .expand:hover { background: var(--surface-muted); color: var(--foreground); } .expand:hover .chevron { color: var(--foreground); } }
-@media (max-width: 420px) { .header { padding-left: var(--space-3); } .header :global(button) { width: var(--control-height-sm); padding-inline: 0; } .header :global(button) > span:last-of-type { display: none; } .viewport { --code-collapsed: calc(var(--code-lines, 0) * var(--text-xs) * 1.7 + var(--space-4) * 2); } .pre { padding: var(--space-4); font-size: var(--text-xs); } }
+@media (max-width: 420px) {
+  /* The file name and the copy action keep their words: the header wraps to two
+     rows instead of shrinking the action to a bare icon. */
+  .header { flex-wrap: wrap; row-gap: var(--space-2); padding-left: var(--space-3); }
+  .file { flex: 1 1 100%; }
+  /* The whole path stays, and the language drops to a second line when it cannot
+     share the first one, rather than the name losing its tail. */
+  .file { flex-wrap: wrap; }
+  .filename { flex: 1 0 auto; }
+  /* The separator dot would sit alone at the start of the wrapped language. */
+  .language::before { content: none; margin: 0; }
+  .viewport { --code-collapsed: calc(var(--code-lines, 0) * var(--text-xs) * 1.7 + var(--space-4) * 2); }
+  .pre { padding: var(--space-4); font-size: var(--text-xs); }
+}
 @media (prefers-reduced-motion: reduce) { .expand { transition: none; } }

@@ -69,7 +69,7 @@ export function SkillRubricsTable() {
         id: "weight",
         header: "Share of role",
         shortHeader: "Share",
-        width: "minmax(62px, 0.5fr)",
+        width: "minmax(68px, 0.5fr)",
         align: "end",
         sortValue: (data) => data.weight,
         cell: (data) => `${data.weight}%`,

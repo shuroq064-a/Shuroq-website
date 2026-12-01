@@ -13,8 +13,13 @@
 @media (hover: hover) and (pointer: fine) { .hide:hover { background: var(--surface-muted); color: var(--foreground); } }
 .hide:active { background: var(--surface-muted); color: var(--foreground); }
 .chevron { display: grid; place-items: center; }
-/* Narrow cards keep the header on one line: the button keeps its spoken name and shows only the chevron. */
-@container (max-width: 380px) { .hide { width: var(--control-height-sm); padding: 0; } .hideLabel { display: none; } }
+/* Narrow cards give the title its own row above the button, so the words wrap
+   at spaces and the count stays on one line. The button keeps its word. */
+@container (max-width: 380px) {
+  .header { grid-template-columns: 40px minmax(0, 1fr); row-gap: var(--space-2); }
+  .title { overflow-wrap: break-word; }
+  .hide { grid-column: 1 / -1; justify-self: start; padding-left: 0; }
+}
 .body { overflow: hidden; }
 .bodyInner { padding: var(--space-2); border-top: 1px solid var(--border); }
 .list { margin: 0; padding: 0; list-style: none; }

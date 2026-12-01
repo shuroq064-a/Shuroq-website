@@ -83,8 +83,10 @@
 }
 @container blog (max-width: 540px) {
   .grid { grid-template-columns: minmax(0, 1fr); }
-  .pageStep span { display: none; }
-  .pageStep { padding: 0; }
+  /* The page buttons keep their words. The numbers take the first line and the
+     two steps share the second, so nothing is cut and nothing scrolls. */
+  .pagination { flex-wrap: wrap; justify-content: space-between; row-gap: var(--space-3); }
+  .pageNumbers { order: -1; flex: 1 0 100%; justify-content: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {

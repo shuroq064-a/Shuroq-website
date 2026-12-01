@@ -35,10 +35,8 @@
 /* The header label lines up with the row names: chevron column, then the same 4px gap the rows use. */
 .headerCell[data-tree] .leaf { margin-right: 4px; }
 .headerCell[data-align="end"] { justify-content: flex-end; }
-/* A shortened header has no room for the sort arrow, and the whole cell still
-   sorts, so the arrow waits for a wider table. */
+/* The shortened header keeps its sort arrow, so it only tightens its padding. */
 .headerCell[data-compact] { padding: 0 8px; }
-.headerCell[data-compact] .sortIcon { display: none; }
 .headerLabel { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sort {
   display: inline-flex; min-width: 0; height: 28px; align-items: center; gap: 4px; margin: 0 -8px; padding: 0 8px; border: 0; border-radius: 10px;

@@ -139,10 +139,12 @@
   .note { padding-left: 4px; }
 }
 @container newsletter (max-width: 400px) {
-  .minutes { display: none; }
-  /* The recipient matters more than the date once the issue is addressed. */
-  .issueMeta:has(.recipient) > :not(.recipient) { display: none; }
+  /* The date and the reading time stay on the card; they wrap instead of being
+     dropped once a recipient address joins the line. */
+  .issueMeta { flex-wrap: wrap; white-space: normal; }
+  .issueMeta > span:last-child { overflow: visible; }
   .story { grid-template-columns: 44px minmax(0, 1fr); }
+  .story .minutes { grid-column: 2; }
   .faces img { width: 24px; height: 24px; }
   .readers { gap: var(--space-2); }
 }
