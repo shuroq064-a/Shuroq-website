@@ -198,15 +198,54 @@ scripts. Serving from the domain root keeps every URL working unchanged.
 With `PAGES_EXPORT=1`, `next.config.ts` enables `output: "export"`, unoptimized
 images and no PPR/redirects; normal Vercel builds are unaffected.
 
-Publish after landing changes on `main`:
+Publish after landing changes on `main`. Full worked example (PowerShell,
+2026-12-02 — a fresh clone is used so the publish never mixes with other
+checkouts):
+
+```powershell
+# 1. Build the static export from the commit that is live on main.
+npm run build:pages # → out/ (117 items, .nojekyll, foo/index.html aliases)
+
+# 2. Fresh clone of the Pages repo (one-off; reuse it for later publishes).
+git clone https://github.com/shuroq064-a/shuroq064-a.github.io.git `
+  C:\Users\Akshay\AppData\Local\Temp\opencode\pages-clone
+
+# 3. Replace the repo's files with out/* (keep .git!).
+$pages = "C:\Users\Akshay\AppData\Local\Temp\opencode\pages-clone"
+Get-ChildItem $pages -Force | Where-Object { $_.Name -ne ".git" } |
+  Remove-Item -Recurse -Force
+Get-ChildItem out -Force | Copy-Item -Destination $pages -Recurse -Force
+
+# 4. Commit and push — the push itself triggers the Pages deploy.
+git -C $pages add -A
+git -C $pages commit -m "Publish Shuroq static export"
+git -C $pages push origin main
+```
+
+Gotchas learned from real publishes:
+
+- **Always a fresh clone** (or `git pull` first). The remote can move (e.g.
+  `Publish ridgeline mobile labels` from another account); publishing over a
+  stale clone would silently revert those files.
+- **Delete everything except `.git`** before copying — the export never
+  contains every old file, and leftovers (stale hashed chunks, removed
+  branding images, old manifest files) would stay live forever.
+- **The commit reports hundreds of changed files — that is normal.** Next.js
+  regenerates hashed `_next/static/chunks/*` per build and deletes the old
+  ones; a text-only diff of a few files usually means the build was stale.
+- **Do not copy `.next/` or `node_modules/`** — only `out/*` goes to the repo.
+- **PowerShell**: `Copy-Item -Force` on directories merges; that is fine
+  after the wipe, but never skip the wipe step.
+
+Verify after ~1 minute (Pages deploys on push, no manual step):
 
 ```bash
-npm run build:pages
-# copy out/* (including .nojekyll) into a clone of shuroq064-a.github.io
-git -C <pages-clone> add -A
-git -C <pages-clone> commit -m "Publish Shuroq static export"
-git -C <pages-clone> push origin main
+curl -I https://shuroq064-a.github.io/ # 200 (also /about, /careers, /services)
 ```
+
+Confirm the publish actually took: the homepage's referenced
+`_next/static/chunks/*.css` filename should match the one in the fresh
+`out/index.html` — old chunk names mean the deploy hasn't propagated yet.
 
 Publishing is a manual step (two repos, no cross-repo CI token); each push to
 the Pages repo's `main` goes live automatically through its branch source.
@@ -228,10 +267,12 @@ Recent updates (2026-12-01):
   locally); removed unused `IMAGES3/`, `images2/`, `careersimages/`, root junk
   and editor folders from git; renamed branding JPGs to `brand-logo.jpg` /
   `brand-icon.jpg`.
-- Latest source commits: `7eb52fe` (mobile parity sweep), `52c4bea` (mobile
-  responsiveness fixes), `244d87b` (favicon), `1e32703` (brand lockup), `b2dd6b8`
-  (cleanup), `779a9b9` (opencode config). Latest Pages publish: commit `8f5a855` on
-  `shuroq064-a/shuroq064-a.github.io` (`main`).
+- Latest source commits: `9a0d4df` (visual pass: mobile hero flare strip,
+  orbital wheel scroll tuning, centered footer wordmark, hover/contrast
+  fixes; pushed to `variation-1` and `main`), `7eb52fe` (mobile parity sweep),
+  `52c4bea` (mobile responsiveness fixes). Latest Pages publish: commit
+  `dd559b0` ("Publish Shuroq static export", 2026-12-02) on
+  `shuroq064-a/shuroq064-a.github.io` (`main`), built from `9a0d4df`.
 
 ### Mobile parity sweep (2026-12-01)
 
@@ -300,8 +341,10 @@ Remaining audit hits are intentional: the orbital image wheel, Swiper on
 careers, the draggable CI/CD carousel, the closed filter menu, and progress
 fills that slide under their track.
 
-> This file is gitignored (`*.md`, kept only `README.md` tracked), so these
-> notes stay local and are never pushed to GitHub.
+> This file **is tracked** (`.gitignore` has `*.md` with `!README.md` and
+> `!DEPLOYMENT.md` — see commit `2b6c401` "Track DEPLOYMENT.md"), so these
+> notes ship with the repo and are pushed to GitHub. It contains no secrets —
+> keep it that way.
 
 ---
 
