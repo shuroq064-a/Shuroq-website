@@ -16,14 +16,14 @@
 .stats { position: relative; display: grid; grid-template-columns: repeat(var(--count), minmax(0, 1fr)); column-gap: var(--space-10); row-gap: var(--space-16); margin: 0; }
 .stat {
   --start: calc(var(--i) * 90ms + var(--draw));
-  --ink: var(--text-secondary);
-  --soft: var(--border-strong);
+  --ink: var(--stat-ink, var(--text-secondary));
+  --soft: color-mix(in oklab, var(--stat-ink, var(--border-strong)) 34%, var(--background));
   position: relative; display: flex; min-width: 0; flex-direction: column; cursor: default; -webkit-tap-highlight-color: transparent;
 }
 .stat:focus { outline: none; }
 .figure { order: -1; margin: 0 0 var(--space-5); }
 .label { color: var(--foreground); font-size: var(--text-sm); font-weight: 500; line-height: var(--leading-body); text-wrap: pretty; }
-.caption { display: grid; margin: 2px 0 0; color: var(--text-muted); font-size: var(--text-sm); line-height: var(--leading-body); }
+.caption { display: grid; margin: 2px 0 0; color: var(--text-secondary); font-size: var(--text-sm); line-height: var(--leading-body); }
 .detail, .context { grid-area: 1 / 1; min-width: 0; text-wrap: pretty; transition: opacity var(--duration-standard) var(--ease-standard), transform var(--duration-standard) var(--ease-standard); }
 .stat[data-context] .context { opacity: 0; transform: translateY(4px); }
 .context { color: var(--text-secondary); }
@@ -61,16 +61,16 @@
 .lit { fill: var(--ink); transition: fill var(--duration-standard) var(--ease-standard); }
 
 /* Hover or focus: the context line fades in and the visual takes the accent. The other stats stay neutral. */
-.stat:focus-visible { --ink: var(--accent); --soft: color-mix(in oklab, var(--accent) 42%, var(--background)); }
+.stat:focus-visible { --ink: var(--stat-ink, var(--accent)); --soft: color-mix(in oklab, var(--stat-ink, var(--accent)) 42%, var(--background)); }
 .stat[data-context]:focus-visible .detail { opacity: 0; transform: translateY(-4px); }
 .stat[data-context]:focus-visible .context { opacity: 1; transform: none; }
 @media (hover: none) {
-  .stat:focus { --ink: var(--accent); --soft: color-mix(in oklab, var(--accent) 42%, var(--background)); }
+  .stat:focus { --ink: var(--stat-ink, var(--accent)); --soft: color-mix(in oklab, var(--stat-ink, var(--accent)) 42%, var(--background)); }
   .stat[data-context]:focus .detail { opacity: 0; transform: translateY(-4px); }
   .stat[data-context]:focus .context { opacity: 1; transform: none; }
 }
 @media (hover: hover) {
-  .stat:hover { --ink: var(--accent); --soft: color-mix(in oklab, var(--accent) 42%, var(--background)); }
+  .stat:hover { --ink: var(--stat-ink, var(--accent)); --soft: color-mix(in oklab, var(--stat-ink, var(--accent)) 42%, var(--background)); }
   .stat[data-context]:hover .detail { opacity: 0; transform: translateY(-4px); }
   .stat[data-context]:hover .context { opacity: 1; transform: none; }
 }

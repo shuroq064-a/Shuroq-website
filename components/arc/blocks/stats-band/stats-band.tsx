@@ -23,6 +23,8 @@ export interface StatsBandProps {
   duration?: number;
   /** Number formatting locale. Fixed by default so server and client agree. */
   locale?: string;
+  /** Optional data colours for the small stat visuals, in stat order. */
+  palette?: readonly string[];
   className?: string;
 }
 
@@ -186,6 +188,7 @@ export const StatsBand = forwardRef<HTMLElement, StatsBandProps>(function StatsB
   description,
   duration = 1.6,
   locale = "en-US",
+  palette,
   className,
 }, ref) {
   const id = useId();
@@ -202,7 +205,7 @@ export const StatsBand = forwardRef<HTMLElement, StatsBandProps>(function StatsB
       </header>}
       <dl ref={list} className={styles.stats} data-count={Math.min(stats.length, 4)} data-visuals={withVisuals ? "" : undefined}
         style={{ "--count": Math.min(stats.length, 4), "--draw": `${Math.round(duration * 420)}ms` } as CSSProperties}>
-        {stats.map((stat, index) => <div key={`${stat.label}-${index}`} className={styles.stat} style={{ "--i": index } as CSSProperties}
+        {stats.map((stat, index) => <div key={`${stat.label}-${index}`} className={styles.stat} style={{ "--i": index, "--stat-ink": palette?.length ? palette[index % palette.length] : undefined } as CSSProperties}
           tabIndex={stat.context ? 0 : undefined} data-context={stat.context && stat.detail ? "" : undefined}>
           <dt className={styles.label}>{stat.label}</dt>
           <dd className={styles.figure}>

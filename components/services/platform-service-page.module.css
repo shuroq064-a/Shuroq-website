@@ -1,18 +1,97 @@
-.page {
+.page,
+.page.arc-industry-tokens.arc-service-tokens {
+  --service-tint: var(--tint-sky);
+  /* Chart surfaces stay soft, but the marks themselves use a real data
+     palette so every series reads at a glance. Each practice below picks a
+     different order rather than forcing one hue onto every chart. */
+  --chart-tint-1: var(--data-green);
+  --chart-tint-2: var(--data-blue);
+  --chart-tint-3: var(--data-violet);
+  --chart-tint-4: var(--data-amber);
+  --chart-tint-5: var(--data-rose);
+  --chart-tint-6: var(--data-teal);
+  --chart-panel-tint-a: var(--service-tint);
+  --chart-panel-tint-b: var(--service-tint);
   width: 100%;
   overflow: clip;
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-display);
-  /* Keep service surfaces distinct in both themes, rather than almost-white in light mode. */
-  --card: color-mix(in srgb, var(--fg) 10%, var(--bg));
+  /* The page's practice chooses the paper; components keep their own tones. */
+  --card: color-mix(in srgb, var(--service-tint) 58%, var(--bg));
   --card-foreground: var(--fg);
+  --surface: color-mix(in srgb, var(--service-tint) 46%, var(--bg));
+  --surface-raised: color-mix(in srgb, var(--service-tint) 56%, var(--bg));
   --muted: color-mix(in srgb, var(--fg) 68%, var(--bg));
   --muted-foreground: color-mix(in srgb, var(--fg) 66%, var(--bg));
-  --secondary: color-mix(in srgb, var(--fg) 11%, var(--bg));
+  --secondary: color-mix(in srgb, var(--service-tint) 68%, var(--bg));
   --secondary-foreground: var(--fg);
   --border: color-mix(in srgb, var(--fg) 14%, var(--bg));
   --input: var(--border);
+}
+
+.page[data-service="platform-engineering"] { --service-tint: var(--tint-sky); }
+.page[data-service="ci-cd-dev"] {
+  --service-tint: var(--tint-sand);
+  --chart-tint-1: var(--data-blue);
+  --chart-tint-2: var(--data-green);
+  --chart-tint-3: var(--data-amber);
+  --chart-tint-4: var(--data-violet);
+  --chart-tint-5: var(--data-rose);
+  --chart-tint-6: var(--data-teal);
+  --chart-panel-tint-a: var(--tint-sand);
+  --chart-panel-tint-b: var(--tint-sky);
+}
+.page[data-service="sre-consultancy"] {
+  --service-tint: var(--tint-sage);
+  --chart-tint-1: var(--data-green);
+  --chart-tint-2: var(--data-teal);
+  --chart-tint-3: var(--data-blue);
+  --chart-tint-4: var(--data-amber);
+  --chart-tint-5: var(--data-violet);
+  --chart-tint-6: var(--data-rose);
+  --chart-panel-tint-a: var(--tint-sage);
+  --chart-panel-tint-b: var(--tint-teal);
+}
+.page[data-service="devsec-ops"] {
+  --service-tint: var(--tint-rose);
+  --chart-tint-1: var(--data-rose);
+  --chart-tint-2: var(--data-violet);
+  --chart-tint-3: var(--data-amber);
+  --chart-tint-4: var(--data-teal);
+  --chart-tint-5: var(--data-blue);
+  --chart-tint-6: var(--data-green);
+  --chart-panel-tint-a: var(--tint-rose);
+  --chart-panel-tint-b: var(--tint-lilac);
+}
+.page[data-service="observability-consult"] {
+  --service-tint: var(--tint-teal);
+  --chart-tint-1: var(--data-teal);
+  --chart-tint-2: var(--data-violet);
+  --chart-tint-3: var(--data-amber);
+  --chart-tint-4: var(--data-blue);
+  --chart-tint-5: var(--data-green);
+  --chart-tint-6: var(--data-rose);
+  --chart-panel-tint-a: var(--tint-teal);
+  --chart-panel-tint-b: var(--tint-sky);
+}
+
+/* The four chart-led practices use the full data colours, not a
+   foreground-mixed wash. Each page keeps its own order above; the chart
+   components only receive these tokens and stay reusable everywhere else.
+   Typography, borders and controls keep the monochrome token set above. */
+.page:is(
+  [data-service="ci-cd-dev"],
+  [data-service="sre-consultancy"],
+  [data-service="devsec-ops"],
+  [data-service="observability-consult"]
+) {
+  --series-1: var(--chart-tint-1);
+  --series-2: var(--chart-tint-2);
+  --series-3: var(--chart-tint-3);
+  --series-4: var(--chart-tint-4);
+  --series-5: var(--chart-tint-5);
+  --series-6: var(--chart-tint-6);
 }
 
 .page :global(.site-footer-inverted),
@@ -298,7 +377,7 @@
 }
 
 .highlight:hover {
-  background: color-mix(in srgb, var(--fg) 13%, var(--bg));
+  background: color-mix(in srgb, var(--service-tint) 82%, var(--bg));
   transform: translateY(-2px);
 }
 
@@ -363,7 +442,7 @@
 
 .capabilities {
   padding: clamp(88px, 10vw, 144px) 0;
-  background: color-mix(in srgb, var(--fg) 3%, var(--bg));
+  background: color-mix(in srgb, var(--service-tint) 26%, var(--bg));
 }
 
 .capabilityStack {
@@ -488,7 +567,7 @@
 
 .metrics {
   padding: clamp(72px, 8vw, 120px) 0;
-  background: color-mix(in srgb, var(--fg) 3%, var(--bg));
+  background: color-mix(in srgb, var(--service-tint) 26%, var(--bg));
 }
 
 .metricGrid {
@@ -519,7 +598,7 @@
 
 .engagement {
   padding: clamp(88px, 10vw, 144px) 0;
-  background: color-mix(in srgb, var(--fg) 3%, var(--bg));
+  background: color-mix(in srgb, var(--service-tint) 26%, var(--bg));
 }
 
 .engagementInner {
@@ -548,7 +627,7 @@
 
 .tools {
   padding: clamp(88px, 10vw, 144px) 0;
-  background: color-mix(in srgb, var(--fg) 3%, var(--bg));
+  background: color-mix(in srgb, var(--service-tint) 26%, var(--bg));
 }
 
 .toolGrid {
@@ -580,7 +659,7 @@
 }
 
 .toolGrid li:hover .toolName {
-  background: color-mix(in srgb, var(--fg) 13%, var(--bg));
+  background: color-mix(in srgb, var(--service-tint) 82%, var(--bg));
   transform: translateY(-2px);
 }
 
@@ -620,7 +699,9 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(320px, 420px);
   align-items: start;
-  gap: clamp(48px, 9vw, 140px);
+  /* Bring the cards back toward the copy; the old 9vw gap left the right
+     column stranded on wide screens. */
+  gap: clamp(28px, 4vw, 64px);
 }
 
 /* The deck is its own column, so the cards can be read without competing with
@@ -674,10 +755,13 @@
 
 .faq {
   padding: clamp(88px, 10vw, 144px) 0;
-  background: color-mix(in srgb, var(--fg) 3%, var(--bg));
+  background: color-mix(in srgb, var(--service-tint) 26%, var(--bg));
 }
 
 .faqSection {
+  --faq-card-radius: 36px;
+  --faq-contact-radius: 40px;
+  --faq-category-radius: 26px;
   max-width: 880px;
   margin: 0 auto;
 }
@@ -697,7 +781,7 @@
 
 .chartSection {
   padding: clamp(88px, 10vw, 144px) 0;
-  background: color-mix(in srgb, var(--fg) 3%, var(--bg));
+  background: color-mix(in srgb, var(--service-tint) 26%, var(--bg));
 }
 
 .chartInner {
@@ -707,32 +791,69 @@
   gap: clamp(48px, 9vw, 140px);
 }
 
-.chartPanel {
+/* Chart panels are paper, not another grey card: a faint wash of two tints
+   gives each practice its own coloured surface without touching typography. */
+.chartPanel,
+.heatmapPanel,
+.catalogPanel {
   min-width: 0;
-  padding: clamp(20px, 2.4vw, 34px);
-  border: 1px solid var(--border);
+  border: 1px solid color-mix(in srgb, var(--chart-panel-tint-a) 24%, var(--border));
   border-radius: 12px;
-  background: var(--bg);
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--chart-panel-tint-a) 46%, var(--bg)),
+      color-mix(in srgb, var(--chart-panel-tint-b) 34%, var(--bg))
+    );
 }
 
+/* The heatmap writes its own sticky weekday rail background from this token.
+   On the reliability page the panel is a single wash so the sticky rail matches
+   the surface behind the grid exactly, at every scroll position. */
 .heatmapPanel {
-  min-width: 0;
+  --heatmap-surface: color-mix(in srgb, var(--chart-panel-tint-a) 46%, var(--bg));
+  --heatmap-color: var(--series-1);
+  --heatmap-leaf: #2f7d32;
+  background: var(--heatmap-surface);
+}
+
+:global(.dark) .heatmapPanel {
+  --heatmap-leaf: #63b86b;
+}
+
+/* Leaf scale: low-count days stay close to the paper, then the streak builds
+   to a dark, saturated green instead of borrowing the page's rose series. */
+.leafHeatmap {
+  --heatmap-color: var(--heatmap-leaf);
+  --level-1: color-mix(in oklab, var(--heatmap-ink) 28%, var(--level-0));
+  --level-2: color-mix(in oklab, var(--heatmap-ink) 48%, var(--level-0));
+  --level-3: color-mix(in oklab, var(--heatmap-ink) 70%, var(--level-0));
+}
+
+.chartPanel,
+.heatmapPanel {
+  --chart-bar-color: var(--series-1);
+  --chart-bar-active: var(--series-2);
+  --chart-mean-color: var(--series-2);
   padding: clamp(20px, 2.4vw, 34px);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg);
+}
+
+/* The CI/CD trend is the story of the page, so its mean line and the active
+   day use the two strongest series colours rather than pure ink. */
+.page[data-service="ci-cd-dev"] .chartPanel {
+  --chart-bar-color: var(--series-1);
+  --chart-bar-active: var(--series-2);
+  --chart-mean-color: var(--series-2);
 }
 
 /* The catalog tree is a list, so it gets a little more room than a chart. */
 .catalogPanel {
-  min-width: 0;
   padding: clamp(16px, 2vw, 26px);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg);
 }
 
-/* Gauges stand in for the plain metric cards on the reliability page. */
+/* Gauge cells carry a different tint per target. The outer metric section
+   keeps its page wash so the four colours read as one family; the ring itself
+   uses the full data ink. */
 .gaugeGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
@@ -743,11 +864,35 @@
 }
 
 .gaugeCell {
+  --gauge-tone: var(--chart-tint-1);
+  --gauge-surface: var(--chart-panel-tint-a);
+  --gauge-series-1: var(--chart-tint-1);
+  --gauge-series-2: var(--chart-tint-2);
+  --gauge-series-3: var(--chart-tint-3);
+  --gauge-series-4: var(--chart-tint-4);
   min-width: 0;
   padding: 24px;
-  border: 1px solid var(--border);
+  border: 1px solid color-mix(in srgb, var(--gauge-surface) 26%, var(--border));
   border-radius: 12px;
-  background: var(--bg);
+  background:
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--gauge-surface) 48%, var(--bg)),
+      color-mix(in srgb, var(--chart-panel-tint-b) 30%, var(--bg))
+    );
+}
+
+.gaugeCell:nth-child(4n + 2) {
+  --gauge-tone: var(--chart-tint-2);
+  --gauge-surface: var(--chart-panel-tint-b);
+}
+.gaugeCell:nth-child(4n + 3) {
+  --gauge-tone: var(--chart-tint-3);
+  --gauge-surface: var(--chart-panel-tint-a);
+}
+.gaugeCell:nth-child(4n + 4) {
+  --gauge-tone: var(--chart-tint-4);
+  --gauge-surface: var(--chart-panel-tint-b);
 }
 
 /* ------------------------------------------------- capabilities as tabs */
@@ -848,14 +993,14 @@
   padding: clamp(24px, 3vw, 48px);
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: color-mix(in srgb, var(--fg) 3%, var(--bg));
+  background: color-mix(in srgb, var(--service-tint) 26%, var(--bg));
 }
 
 /* --------------------------------------------------------------- slides */
 
 .slideSection {
   padding: clamp(88px, 10vw, 144px) 0;
-  background: color-mix(in srgb, var(--fg) 3%, var(--bg));
+  background: color-mix(in srgb, var(--service-tint) 26%, var(--bg));
 }
 
 .slideDeck {
@@ -870,7 +1015,7 @@
   padding: 28px;
   border: 1px solid var(--border);
   border-radius: 14px;
-  background: var(--bg);
+  background: color-mix(in srgb, var(--tint-lilac) 58%, var(--bg));
 }
 
 .slideCard h3 {
@@ -905,11 +1050,13 @@
   padding: clamp(24px, 3vw, 48px);
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: color-mix(in srgb, var(--fg) 3%, var(--bg));
+  background: color-mix(in srgb, var(--service-tint) 62%, var(--bg));
 }
 
 /* ------------------------------------------------------------ tool chips */
 
+/* Tool chips sit on a warm, neutral sheet so the coloured service paper does
+   not reach the chips themselves. */
 .chipPanel {
   display: grid;
   gap: 28px;
@@ -917,7 +1064,9 @@
   padding: clamp(24px, 3vw, 40px);
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: var(--bg);
+  background: color-mix(in srgb, var(--tint-sand) 58%, var(--bg));
+  --surface: color-mix(in srgb, var(--tint-sand) 72%, var(--bg));
+  --surface-raised: color-mix(in srgb, var(--tint-sand) 82%, var(--bg));
 }
 
 .chipLegend {
@@ -1082,9 +1231,14 @@
 .sparkCell {
   min-width: 0;
   padding: 24px;
-  border: 1px solid var(--border);
+  border: 1px solid color-mix(in srgb, var(--service-tint) 24%, var(--border));
   border-radius: 12px;
-  background: var(--bg);
+  background:
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--service-tint) 16%, var(--bg)),
+      color-mix(in srgb, var(--chart-panel-tint-b) 26%, var(--bg))
+    );
 }
 
 .sparkNote {
@@ -1099,7 +1253,7 @@
 .progressList {
   display: grid;
   gap: 0;
-  margin: 40px 0 0;
+  margin: 28px 0 0;
   padding: 0;
   list-style: none;
   border-top: 1px solid var(--border);
@@ -1109,9 +1263,9 @@
   display: grid;
   grid-template-columns: minmax(220px, 0.6fr) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(20px, 4vw, 56px);
-  padding: clamp(22px, 2.4vw, 32px) 0;
-  border-bottom: 1px solid var(--border);
+  gap: clamp(18px, 2.6vw, 36px);
+  padding: clamp(16px, 1.6vw, 22px) 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--row-accent, var(--service-tint)) 34%, var(--border));
 }
 
 .progressCopy h3 {
@@ -1130,6 +1284,7 @@
 
 .progressBar {
   min-width: 0;
+  --surface-muted: color-mix(in srgb, var(--row-accent, var(--service-tint)) 18%, var(--surface));
 }
 
 /* ------------------------------------- the sequence, one card at a time */
@@ -1162,7 +1317,7 @@
   padding: 26px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: var(--bg);
+  background: color-mix(in srgb, var(--tint-lilac) 48%, var(--bg));
 }
 
 .scenarioCard h3 {
@@ -1274,7 +1429,7 @@
   .specRow,
   .progressRow {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 14px;
   }
 
   .specItem {

@@ -273,6 +273,29 @@ Nothing is deleted from the mobile view: every section, column and control is
 still rendered, reflowed or reachable by one tap (tree-table detail line, chart
 legend, channel rows, treemap zoom, comparison-table picker).
 
+### Visual pass — mobile spacing, footer, orbit scroll (2026-12-02)
+
+- **Hero flare (mobile)** — the flare strip got a dedicated 120px band at the
+  hero bottom; heroes reserve 150px bottom padding at ≤1024px, so the glow no
+  longer overlaps CTAs. Applied to shared `hero-band` pages and the custom
+  `/services` hero.
+- **Orbital services wheel (`/`)** — mobile title rail now sits a fixed 32px
+  below the focused card's *resting* position (computed from ring geometry
+  once, not per-frame), so it never rides the card animation. Scroll mapping
+  is linear (`scrollSensitivity={1}`) with `turns={0.5}` across
+  `scrollLength={700}` and a hard 90°/s rotation cap — the ring can no longer
+  spin faster than the eye can follow.
+- **Footer wordmark (mobile)** — centered instead of left-aligned; hands keep
+  ~144px vertical clearance at 320/390px.
+- **Hover/contrast fixes** — `.btn-white` hover is now
+  `color-mix(in srgb, var(--fg) 4%, var(--bg))` so it stays on-theme on
+  inverted bands; the base `a { color: inherit }` reset moved into
+  `@layer base` so Tailwind text-color utilities win (fixed grey text on the
+  `/services` dialog CTA).
+- **Lint** — `.stitch/**` added to eslint global ignores (local-only tooling);
+  `skiper47` mounts Swiper via `useSyncExternalStore` instead of
+  setState-in-effect. `npm run lint` is now clean of errors.
+
 Remaining audit hits are intentional: the orbital image wheel, Swiper on
 careers, the draggable CI/CD carousel, the closed filter menu, and progress
 fills that slide under their track.

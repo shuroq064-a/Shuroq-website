@@ -19,6 +19,15 @@ import {
   cloudUseCases,
 } from "./cloud-data";
 
+const cloudCapabilityTints = [
+  "var(--tint-sky)",
+  "var(--tint-teal)",
+  "var(--tint-lilac)",
+  "var(--tint-sand)",
+  "var(--tint-sage)",
+  "var(--tint-rose)",
+];
+
 /**
  * Cloud Native has a different shape from /product-engineering: spring-driven
  * expandable capabilities, a segmented "where to start" switcher, a typographic
@@ -53,7 +62,13 @@ export function CloudNativePage() {
       <SectionDivider />
 
       {/* Capabilities — vendored Expandable Card, all closed at first paint. */}
-      <section className="section" id="services" style={{ background: "var(--surface-warm)" }}>
+      <section
+        className="section"
+        id="services"
+        style={{
+          background: "color-mix(in srgb, var(--tint-sky) 24%, var(--bg))",
+        }}
+      >
         <div className="container grid-2" style={{ alignItems: "start" }}>
           <div className="sticky-col">
             <h2 className="section-title">What we deliver</h2>
@@ -62,16 +77,24 @@ export function CloudNativePage() {
             </p>
           </div>
           <div className="arc-industry-tokens arc-service-tokens" style={{ display: "grid", gap: 12 }}>
-            {cloudCapabilities.map((item) => (
-              <ExpandableCard key={item.title} title={item.title} description={item.summary}>
-                <ul style={{ margin: 0, paddingLeft: 18, color: "var(--muted)", lineHeight: 1.5 }}>
-                  {item.details.map((detail) => (
-                    <li key={detail} style={{ padding: "4px 0" }}>
-                      {detail}
-                    </li>
-                  ))}
-                </ul>
-              </ExpandableCard>
+            {cloudCapabilities.map((item, i) => (
+              <div
+                key={item.title}
+                style={{
+                  "--surface": `color-mix(in srgb, ${cloudCapabilityTints[i % cloudCapabilityTints.length]} 62%, var(--bg))`,
+                  "--surface-muted": `color-mix(in srgb, ${cloudCapabilityTints[i % cloudCapabilityTints.length]} 74%, var(--bg))`,
+                } as CSSProperties}
+              >
+                <ExpandableCard title={item.title} description={item.summary}>
+                  <ul style={{ margin: 0, paddingLeft: 18, color: "var(--muted)", lineHeight: 1.5 }}>
+                    {item.details.map((detail) => (
+                      <li key={detail} style={{ padding: "4px 0" }}>
+                        {detail}
+                      </li>
+                    ))}
+                  </ul>
+                </ExpandableCard>
+              </div>
             ))}
           </div>
         </div>
@@ -95,7 +118,12 @@ export function CloudNativePage() {
       <SectionDivider />
 
       {/* Platform layers — a typographic stack, not a card grid. */}
-      <section className="section" style={{ background: "var(--surface-warm)" }}>
+      <section
+        className="section"
+        style={{
+          background: "color-mix(in srgb, var(--tint-teal) 24%, var(--bg))",
+        }}
+      >
         <div className="container grid-2" style={{ alignItems: "start" }}>
           <div className="sticky-col">
             <h2 className="section-title">The platform, layer by layer</h2>
@@ -167,10 +195,17 @@ export function CloudNativePage() {
 
       <SectionDivider />
 
-      <section className="section" style={{ background: "var(--surface-warm)" }}>
+      <section
+        className="section"
+        style={{
+          background: "color-mix(in srgb, var(--tint-lilac) 24%, var(--bg))",
+        }}
+      >
         <div
           className="container arc-industry-tokens"
-          style={{ "--surface": "var(--surface-warm)" } as CSSProperties}
+          style={{
+            "--surface": "color-mix(in srgb, var(--tint-lilac) 24%, var(--bg))",
+          } as CSSProperties}
         >
           <LogoMarquee
             title={cloudStack.title}

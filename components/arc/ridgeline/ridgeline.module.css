@@ -7,7 +7,7 @@
 
 /* Ridges are opaque, so each one hides the valleys of the row behind it. */
 .ridge { transition: opacity var(--duration-standard) var(--ease-standard); }
-.fill { fill: color-mix(in oklab, var(--ridge) 34%, var(--surface)); stroke: none; transition: fill var(--duration-considered) var(--ease-standard); }
+.fill { fill: color-mix(in oklab, var(--ridge) 62%, var(--surface)); stroke: none; transition: fill var(--duration-considered) var(--ease-standard); }
 .line { fill: none; stroke: var(--ridge); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; transition: stroke var(--duration-considered) var(--ease-standard); }
 .median { stroke: color-mix(in oklab, var(--ridge) 55%, var(--surface)); stroke-width: 1; transition: stroke var(--duration-considered) var(--ease-standard); }
 .plot[data-active] .ridge[data-dim] { opacity: .38; }
@@ -30,7 +30,8 @@
 .plot[data-cursor] .crosshair { opacity: .35; }
 
 .labels { position: absolute; inset: 0; pointer-events: none; }
-.rowLabel { position: absolute; left: 0; overflow: hidden; color: var(--text-secondary); font-size: var(--text-xs); line-height: 18px; text-overflow: ellipsis; white-space: nowrap; transition: color var(--duration-fast) var(--ease-standard); }
+.rowLabel { position: absolute; left: 0; display: flex; align-items: center; gap: 6px; overflow: hidden; color: var(--text-secondary); font-size: var(--text-xs); line-height: 18px; text-overflow: ellipsis; white-space: nowrap; transition: color var(--duration-fast) var(--ease-standard); }
+.rowLabel::before { content: ""; width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--ridge); }
 /* The narrow gutter carries the full service name at a slightly smaller face,
    and the ticks scale with it so 4,000ms and 6,000ms keep their gap. */
 @media (max-width: 480px) { .rowLabel, .tickLabel { font-size: 10px; } }

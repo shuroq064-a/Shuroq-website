@@ -144,7 +144,7 @@ export default function SkillRubricsPage() {
               </p>
             </header>
             <p className={styles.rubricsNote}>
-              Check a row to shortlist the areas you want to talk about in an
+              Expand a role to compare the areas you want to talk about in an
               interview or a growth plan.
             </p>
           </div>

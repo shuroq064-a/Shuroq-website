@@ -264,6 +264,7 @@ export function OrbitalImageWheel({
   const titleStartSpacerRef = useRef<HTMLSpanElement>(null);
   const titleEndSpacerRef = useRef<HTMLSpanElement>(null);
   const titleTrackXToRef = useRef<((value: number) => void) | null>(null);
+  const captionRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
   const viewportWidth = useViewportWidth(viewportRef);
@@ -292,6 +293,18 @@ export function OrbitalImageWheel({
   const boundedSubtitleStagger = clamp(subtitleStagger, 0, 0.08);
   const boundedSubtitleDirection =
     subtitleDirection === "bottom" ? "bottom" : "top";
+  // On phones the ring hugs the nav, leaving most of the viewport empty before
+  // the title rail. Lower the ring progressively on taller screens so the
+  // poster sits nearer the middle of the stage without crowding the caption on
+  // short phones.
+  const mobileRingLift = Math.min(
+    120,
+    Math.max(0, viewportHeight - 600) * 0.45,
+  );
+  const resolvedSafeTop =
+    safeTop > 0 && viewportWidth > 0 && viewportWidth <= 640
+      ? safeTop + mobileRingLift
+      : safeTop;
 
   const responsiveWheelSize = clamp(viewportWidth * 1.65, 900, 2400);
   const boundedWheelSize = clamp(wheelSize ?? responsiveWheelSize, 700, 2600);
@@ -377,7 +390,34 @@ export function OrbitalImageWheel({
       const perspective = 1200;
       const projectionLift = (radius * maxDepth) / (perspective - maxDepth);
       const apexTop = wheelTop - boundedItemHeight / 2 - projectionLift;
-      const safeInset = safeTop > 0 ? Math.max(0, safeTop - apexTop) : 0;
+      const safeInset =
+        resolvedSafeTop > 0 ? Math.max(0, resolvedSafeTop - apexTop) : 0;
+
+      // On phones the title rail sits a fixed distance below the focused
+      // card's *resting* position — computed once from the ring geometry, not
+      // from the card's live transform — so the rail never rides up and down
+      // while the wheel rotates.
+      const stage = wheel.parentElement;
+      const caption = captionRef.current;
+      if (stage && caption) {
+        if (viewportWidth > 0 && viewportWidth <= 640) {
+          const focusZScale = perspective / (perspective - maxDepth);
+          const focusCenterY =
+            wheelTop + radius + (-radius + safeInset) * focusZScale;
+          const focusBottom =
+            focusCenterY + (boundedItemHeight / 2) * focusZScale;
+          const railTop = clamp(
+            focusBottom + 32,
+            8,
+            stage.clientHeight - caption.offsetHeight - 16,
+          );
+          stage.style.setProperty("--oiw-caption-top", `${Math.round(railTop)}px`);
+          stage.style.setProperty("--oiw-caption-bottom", "auto");
+        } else {
+          stage.style.removeProperty("--oiw-caption-top");
+          stage.style.removeProperty("--oiw-caption-bottom");
+        }
+      }
 
       const applyState = (rawProgress: number) => {
         const p = applyScrollSensitivity(rawProgress, boundedScrollSensitivity);
@@ -447,12 +487,22 @@ export function OrbitalImageWheel({
       let currentProgress = 0;
 
       // Ease the wheel toward the scroll position on the GSAP ticker so the
-      // rotation, blur and focus transitions stay buttery instead of snapping
-      // to raw scroll deltas.
-      const smoothTickFn = () => {
+      // rotation, blur and focus transitions glide behind the scroll instead
+      // of snapping to raw scroll deltas. The approach is also capped at a
+      // fixed deg/s so even a hard flick stays readable — the ring never
+      // spins faster than the eye can follow.
+      const MAX_RING_SPEED = 90; // deg per second
+      const smoothTickFn = (
+        _time?: number,
+        deltaTime?: number,
+      ) => {
         const delta = targetProgress - currentProgress;
         if (Math.abs(delta) < 0.00004) return;
-        currentProgress += delta * 0.16;
+        const dt = Math.min(Math.max(deltaTime ?? 16.7, 1), 100) / 1000;
+        let step = delta * 0.08;
+        const maxStep = (MAX_RING_SPEED * dt) / (boundedTurns * 360);
+        if (Math.abs(step) > maxStep) step = Math.sign(delta) * maxStep;
+        currentProgress += step;
         applyState(currentProgress);
       };
       smoothTick = smoothTickFn;
@@ -492,7 +542,8 @@ export function OrbitalImageWheel({
     boundedFocusSpread,
     boundedScaleEffect,
     boundedScrollSensitivity,
-    safeTop,
+    resolvedSafeTop,
+    viewportWidth,
     viewportHeight,
     boundedWheelSize,
     boundedCropRatio,
@@ -636,8 +687,12 @@ export function OrbitalImageWheel({
 
         {showCaption && activeImage && (
           <div
+            ref={captionRef}
             className="pointer-events-none absolute inset-x-0 z-30 flex justify-center"
-            style={{ bottom: `${boundedCaptionOffset}vh` }}
+            style={{
+              top: "var(--oiw-caption-top, auto)",
+              bottom: `var(--oiw-caption-bottom, ${boundedCaptionOffset}vh)`,
+            }}
           >
             <div className="px-6 text-center">
               <MotionSubtitle

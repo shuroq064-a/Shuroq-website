@@ -66,7 +66,7 @@ export default function ServiceDetailPage({
   service: ServiceDetailData;
 }) {
   return (
-    <main className={styles.page}>
+    <main className={styles.page} data-service={service.slug}>
       <SiteNav />
 
       <section className={styles.hero} aria-labelledby={`${service.slug}-title`}>

@@ -1,0 +1,78 @@
+/* The hands frame the wordmark, they never squeeze it. On narrow screens each
+   hand scales down with the available width instead of keeping a 200px floor. */
+.hands {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12%;
+  pointer-events: none;
+}
+
+.hand {
+  position: relative;
+  width: var(--hand-width, 32%);
+  min-width: 200px;
+  max-width: 560px;
+  flex: 0 1 auto;
+  will-change: transform;
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.heading {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 16px;
+  padding: 32px;
+  padding-bottom: var(--heading-bottom, 32px);
+}
+
+.word {
+  margin: 0;
+  overflow: hidden;
+  padding-bottom: 0.15em;
+  margin-bottom: -0.15em;
+  font-size: clamp(2rem, 13cqw, 11rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.char {
+  display: inline-block;
+}
+
+@media (max-width: 640px) {
+  .hands {
+    padding-bottom: 25%;
+  }
+
+  .hand {
+    width: var(--hand-width-mobile, 46%);
+    min-width: 0;
+    flex-shrink: 0;
+  }
+
+  .heading {
+    justify-content: center;
+    padding: 24px 20px;
+    padding-bottom: max(
+      var(--heading-bottom, 24px),
+      calc(24px + env(safe-area-inset-bottom))
+    );
+  }
+
+  .word {
+    font-size: clamp(2.75rem, 15.5cqw, 5rem);
+  }
+}

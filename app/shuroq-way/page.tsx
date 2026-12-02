@@ -368,7 +368,11 @@ export default function ShuroqWayPage() {
       <section
         id="how-we-work"
         className="section"
-        style={{ background: "var(--surface-warm)" }}
+        style={{
+          background: "color-mix(in srgb, var(--tint-sky) 26%, var(--bg))",
+          "--card": "color-mix(in srgb, var(--tint-sky) 58%, var(--bg))",
+          "--surface": "color-mix(in srgb, var(--tint-sky) 58%, var(--bg))",
+        } as CSSProperties}
       >
         <div className="container grid-2" style={{ alignItems: "start" }}>
           <div className="sticky-col">
@@ -534,7 +538,7 @@ export default function ShuroqWayPage() {
 
       {/* CTA — same closing block as home, about and careers */}
       <section
-        className="section"
+        className="section section-inverted"
         style={{ background: "var(--fg)", color: "var(--bg)", textAlign: "center" }}
       >
         <div className="container">
@@ -543,7 +547,7 @@ export default function ShuroqWayPage() {
           </h2>
           <p
             className="body-lg"
-            style={{ marginTop: 16, color: "rgba(255,255,255,0.7)" }}
+            style={{ marginTop: 16, color: "color-mix(in srgb, var(--bg) 70%, transparent)" }}
           >
             Partner with Shuroq to turn complexity into structured, automated and
             resilient digital infrastructure.

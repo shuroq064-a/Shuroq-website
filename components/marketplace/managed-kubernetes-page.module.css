@@ -1,10 +1,11 @@
 .page {
+  --product-tint: var(--tint-sky);
   width: 100%;
   overflow: clip;
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-display);
-  --card: color-mix(in srgb, var(--fg) 10%, var(--bg));
+  --card: color-mix(in srgb, var(--product-tint) 58%, var(--bg));
   --muted: color-mix(in srgb, var(--fg) 68%, var(--bg));
   --border: color-mix(in srgb, var(--fg) 14%, var(--bg));
 }
@@ -151,7 +152,7 @@
 
 .managed {
   padding: clamp(80px, 9vw, 136px) 0;
-  background: color-mix(in srgb, var(--fg) 3%, var(--bg));
+  background: color-mix(in srgb, var(--tint-sky) 36%, var(--bg));
 }
 
 .lead {
@@ -188,6 +189,23 @@
   border-bottom: 1px solid var(--border);
 }
 
+/* Keep the sheet quiet: only the discipline markers and tags take the tint. */
+.specTags li {
+  background: color-mix(in srgb, var(--tint-sky) 46%, var(--bg));
+}
+
+.specRow:nth-child(2) .specTags li {
+  background: color-mix(in srgb, var(--tint-sage) 46%, var(--bg));
+}
+
+.specRow:nth-child(3) .specTags li {
+  background: color-mix(in srgb, var(--tint-lilac) 46%, var(--bg));
+}
+
+.specRow:nth-child(4) .specTags li {
+  background: color-mix(in srgb, var(--tint-sand) 52%, var(--bg));
+}
+
 .specTerm {
   display: flex;
   align-items: baseline;
@@ -195,7 +213,7 @@
 }
 
 .specTerm span {
-  color: var(--muted);
+  color: color-mix(in srgb, var(--product-tint) 15%, var(--fg));
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.1em;
@@ -236,6 +254,8 @@
 /* --------------------------------------------------------------- envelope */
 
 .models {
+  --surface: color-mix(in srgb, var(--tint-sand) 38%, var(--bg));
+  --surface-muted: color-mix(in srgb, var(--tint-sand) 68%, var(--bg));
   padding: clamp(80px, 9vw, 136px) 0;
   background: var(--bg);
 }
@@ -259,7 +279,7 @@
 
 .effort {
   padding: clamp(80px, 9vw, 136px) 0;
-  background: color-mix(in srgb, var(--fg) 3%, var(--bg));
+  background: color-mix(in srgb, var(--tint-teal) 34%, var(--bg));
 }
 
 .effortInner {
@@ -274,7 +294,8 @@
   padding: clamp(24px, 3vw, 40px);
   border: 1px solid var(--border);
   border-radius: 14px;
-  background: var(--bg);
+  background: color-mix(in srgb, var(--tint-teal) 42%, var(--bg));
+  --surface-muted: color-mix(in srgb, var(--tint-teal) 58%, var(--bg));
 }
 
 .effortNote {

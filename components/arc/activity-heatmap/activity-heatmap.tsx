@@ -30,6 +30,8 @@ export interface ActivityHeatmapProps {
   unit?: { one: string; other: string };
   /** Upper bounds for levels one to three; anything above the last is level four. Defaults to quarters of the busiest day. */
   thresholds?: [number, number, number];
+  /** CSS colour for the busiest day. Lower levels are mixed from it. Defaults to the theme accent. */
+  color?: string;
   weekStartsOn?: 0 | 1;
   selectedDate?: string | null;
   onSelectDate?: (date: string) => void;
@@ -154,7 +156,7 @@ function RiseText({ text, reduced, children }: { text: string; reduced: boolean;
   </span>;
 }
 
-export function ActivityHeatmap({ days, label, period, unit: unitProp = CONTRIBUTIONS, thresholds, weekStartsOn = 0, selectedDate = null, onSelectDate, actions, locale = "en-US", className }: ActivityHeatmapProps) {
+export function ActivityHeatmap({ days, label, period, unit: unitProp = CONTRIBUTIONS, thresholds, color, weekStartsOn = 0, selectedDate = null, onSelectDate, actions, locale = "en-US", className }: ActivityHeatmapProps) {
   const reduced = useReducedMotionSafe();
   const id = useId();
   // Keyed by its words, so an inline unit object does not rebuild every cell on each render.
@@ -354,7 +356,7 @@ export function ActivityHeatmap({ days, label, period, unit: unitProp = CONTRIBU
   const selectedRow = hasSelection ? (selectedIndex + model.lead) % 7 : 0;
   const summary = `${formats.number.format(model.total)} ${noun(model.total, unit)} in ${period}`;
 
-  return <div ref={rootRef} className={[styles.root, className].filter(Boolean).join(" ")}>
+  return <div ref={rootRef} className={[styles.root, className].filter(Boolean).join(" ")} style={color ? { "--heatmap-color": color } as CSSProperties : undefined}>
     <div className={styles.header}>
       <p className={styles.summary}>
         <span className={styles.total}><RollingNumber value={model.total} locale={locale} reduced={reduced} /> {noun(model.total, unit)}</span>{" "}

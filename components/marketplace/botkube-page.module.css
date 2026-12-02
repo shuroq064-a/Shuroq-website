@@ -1,10 +1,11 @@
 .page {
+  --product-tint: var(--tint-teal);
   width: 100%;
   overflow: clip;
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-display);
-  --card: color-mix(in srgb, var(--fg) 10%, var(--bg));
+  --card: color-mix(in srgb, var(--product-tint) 58%, var(--bg));
   --muted: color-mix(in srgb, var(--fg) 68%, var(--bg));
   --border: color-mix(in srgb, var(--fg) 14%, var(--bg));
 }
@@ -190,7 +191,6 @@
   grid-template-columns: minmax(0, 1fr) minmax(240px, 0.5fr);
   align-items: end;
   gap: clamp(24px, 4vw, 64px);
-  margin-bottom: clamp(32px, 4vw, 56px);
 }
 
 .chatopsNote {
@@ -202,20 +202,11 @@
   line-height: 1.55;
 }
 
-.threadFrame {
-  height: 560px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background: var(--bg);
-  box-shadow: 0 24px 70px rgb(0 0 0 / 0.09);
-}
-
 /* ------------------------------------------------------------ capabilities */
 
 .capabilities {
   padding: clamp(80px, 9vw, 136px) 0;
-  background: color-mix(in srgb, var(--fg) 3%, var(--bg));
+  background: color-mix(in srgb, var(--tint-teal) 38%, var(--bg));
 }
 
 .capabilityGrid {
@@ -231,7 +222,19 @@
 
 .capability {
   padding: clamp(26px, 3vw, 40px);
-  background: var(--bg);
+  background: color-mix(in srgb, var(--tint-teal) 62%, var(--bg));
+}
+
+.capability:nth-child(2) {
+  background: color-mix(in srgb, var(--tint-sky) 62%, var(--bg));
+}
+
+.capability:nth-child(3) {
+  background: color-mix(in srgb, var(--tint-sage) 62%, var(--bg));
+}
+
+.capability:nth-child(4) {
+  background: color-mix(in srgb, var(--tint-sand) 62%, var(--bg));
 }
 
 .capabilityIndex {
@@ -314,7 +317,7 @@
 
 .delivery {
   padding: clamp(80px, 9vw, 136px) 0;
-  background: color-mix(in srgb, var(--fg) 3%, var(--bg));
+  background: color-mix(in srgb, var(--tint-slate) 46%, var(--bg));
 }
 
 .deliveryRail {
@@ -330,7 +333,19 @@
 
 .deliveryStep {
   padding: clamp(24px, 2.6vw, 34px);
-  background: var(--bg);
+  background: color-mix(in srgb, var(--tint-slate) 62%, var(--bg));
+}
+
+.deliveryStep:nth-child(2) {
+  background: color-mix(in srgb, var(--tint-sky) 52%, var(--bg));
+}
+
+.deliveryStep:nth-child(3) {
+  background: color-mix(in srgb, var(--tint-sage) 52%, var(--bg));
+}
+
+.deliveryStep:nth-child(4) {
+  background: color-mix(in srgb, var(--tint-teal) 58%, var(--bg));
 }
 
 .deliveryStep span {
@@ -375,7 +390,8 @@
   padding: clamp(18px, 2vw, 26px);
   border: 1px solid var(--border);
   border-radius: 14px;
-  background: var(--bg);
+  background: color-mix(in srgb, var(--tint-sand) 44%, var(--bg));
+  --surface: color-mix(in srgb, var(--tint-sand) 52%, var(--bg));
 }
 
 /* -------------------------------------------------------------------- cta */
@@ -468,10 +484,6 @@
   .deliveryRail {
     grid-template-columns: 1fr;
   }
-
-  .threadFrame {
-    height: 480px;
-  }
 }
 
 @media (max-width: 480px) {
@@ -489,10 +501,6 @@
 
   .ctaActions a {
     width: 100%;
-  }
-
-  .threadFrame {
-    height: 420px;
   }
 
   .capability,

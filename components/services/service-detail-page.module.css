@@ -1,19 +1,25 @@
 .page {
+  --service-tint: var(--tint-sky);
   width: 100%;
   overflow: clip;
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-display);
-  /* Keep service surfaces distinct in both themes, rather than almost-white in light mode. */
-  --card: color-mix(in srgb, var(--fg) 10%, var(--bg));
+  /* The practice chooses the paper; the structure stays monochrome. */
+  --card: color-mix(in srgb, var(--service-tint) 58%, var(--bg));
   --card-foreground: var(--fg);
   --muted: color-mix(in srgb, var(--fg) 68%, var(--bg));
   --muted-foreground: color-mix(in srgb, var(--fg) 66%, var(--bg));
-  --secondary: color-mix(in srgb, var(--fg) 11%, var(--bg));
+  --secondary: color-mix(in srgb, var(--service-tint) 68%, var(--bg));
   --secondary-foreground: var(--fg);
   --border: color-mix(in srgb, var(--fg) 14%, var(--bg));
   --input: var(--border);
 }
+
+.page[data-service="cutting-edge"] { --service-tint: var(--tint-lilac); }
+.page[data-service="assurance"] { --service-tint: var(--tint-sage); }
+.page[data-service="automate"] { --service-tint: var(--tint-teal); }
+.page[data-service="data-analytics"] { --service-tint: var(--tint-sky); }
 
 .page :global(.site-footer-inverted),
 .page :global(.site-footer-inverted [class*="bottom"]) {
@@ -207,6 +213,9 @@
   justify-content: flex-start;
   gap: 10px;
   padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--tint-lilac) 72%, var(--bg));
 }
 
 .componentCapability h3 {
@@ -284,7 +293,7 @@
 }
 
 .approach {
-  background: color-mix(in srgb, var(--fg) 3%, var(--bg));
+  background: color-mix(in srgb, var(--service-tint) 42%, var(--bg));
 }
 
 .approachList {
@@ -309,10 +318,16 @@
   background: var(--card);
 }
 
+/* Data capabilities read as cool analytical tiles; the other services keep
+   their practice tint. */
+.page[data-service="data-analytics"] .dataGrid :global(article) {
+  background: color-mix(in srgb, var(--tint-sky) 62%, var(--bg));
+}
+
 .page :global([data-bento-card]):hover,
 .page .motionGrid :global(li:hover),
 .page .dataGrid :global(article:hover) {
-  background: color-mix(in srgb, var(--fg) 13%, var(--bg));
+  background: color-mix(in srgb, var(--service-tint) 82%, var(--bg));
   transform: translateY(-2px);
 }
 

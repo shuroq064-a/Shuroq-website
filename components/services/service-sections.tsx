@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import { Timeline } from "@/components/ui/timeline";
 import { ArcAccordion } from "@/components/arc/accordion/accordion";
 import { ActivityHeatmap } from "@/components/arc/activity-heatmap/activity-heatmap";
@@ -98,6 +100,12 @@ function ServiceSection({
               title={service.statsTitle}
               description={service.statsDescription}
               stats={service.stats}
+              palette={[
+                "var(--chart-tint-1)",
+                "var(--chart-tint-2)",
+                "var(--chart-tint-3)",
+                "var(--chart-tint-4)",
+              ]}
             />
           </div>
         </section>
@@ -391,6 +399,13 @@ function ServiceSection({
                 startLabel={slope.startLabel}
                 endLabel={slope.endLabel}
                 unit="min"
+                palette={[
+                  "var(--series-1)",
+                  "var(--series-2)",
+                  "var(--series-3)",
+                  "var(--series-4)",
+                  "var(--series-5)",
+                ]}
               />
             </div>
           </div>
@@ -414,6 +429,14 @@ function ServiceSection({
                 series={ridges.series}
                 label={ridges.label}
                 unit={ridges.unit}
+                palette={[
+                  "var(--series-1)",
+                  "var(--series-2)",
+                  "var(--series-3)",
+                  "var(--series-4)",
+                  "var(--series-5)",
+                  "var(--series-6)",
+                ]}
                 tint
               />
             </div>
@@ -434,7 +457,15 @@ function ServiceSection({
               <p>{waffle.description}</p>
             </header>
             <div className={styles.chartPanel}>
-              <WaffleChart data={waffle.data} label={waffle.label} unit="%" />
+              <WaffleChart
+                data={waffle.data.map((item, index) => ({
+                  ...item,
+                  color: `var(--series-${(index % 4) + 1})`,
+                }))}
+                label={waffle.label}
+                unit="%"
+                accentKey={null}
+              />
             </div>
           </div>
         </section>
@@ -455,7 +486,10 @@ function ServiceSection({
             <div className={styles.chartPanel}>
               <Streamgraph
                 data={stream.data}
-                series={stream.series}
+                series={stream.series.map((line, index) => ({
+                  ...line,
+                  color: `var(--series-${(index % 6) + 1})`,
+                }))}
                 label={stream.label}
                 unit={stream.unit}
                 offset="wiggle"
@@ -528,14 +562,23 @@ function ServiceSection({
               </p>
             </header>
             <ul className={styles.sparkGrid}>
-              {service.metrics.map((metric) => (
-                <li className={styles.sparkCell} key={metric.label}>
+              {service.metrics.map((metric, index) => (
+                <li
+                  className={styles.sparkCell}
+                  key={metric.label}
+                  style={
+                    {
+                      "--spark-accent": `var(--series-${(index % 4) + 1})`,
+                    } as CSSProperties
+                  }
+                >
                   <Sparkline
                     data={metric.spark ?? [metric.value]}
                     label={metric.label}
                     value={`${metric.value}${metric.suffix ?? ""}`}
                     change={metric.change}
                     tone="accent"
+                    color={`var(--series-${(index % 4) + 1})`}
                     area
                     width={280}
                     height={76}
@@ -561,8 +604,14 @@ function ServiceSection({
               </p>
             </header>
             <ul className={styles.progressList}>
-              {service.metrics.map((metric) => (
-                <li className={styles.progressRow} key={metric.label}>
+              {service.metrics.map((metric, index) => (
+                <li
+                  className={styles.progressRow}
+                  key={metric.label}
+                  style={{
+                    "--row-accent": `var(--series-${(index % 4) + 1})`,
+                  } as CSSProperties}
+                >
                   <div className={styles.progressCopy}>
                     <h3>{metric.label}</h3>
                     <p>
@@ -574,6 +623,7 @@ function ServiceSection({
                     value={metric.value}
                     label={metric.label}
                     showValue
+                    color={`var(--series-${(index % 4) + 1})`}
                     className={styles.progressBar}
                   />
                 </li>
@@ -596,13 +646,14 @@ function ServiceSection({
               </p>
             </header>
             <ul className={styles.gaugeGrid}>
-              {service.metrics.map((metric) => (
+              {service.metrics.map((metric, index) => (
                 <li key={metric.label} className={styles.gaugeCell}>
                   <Gauge
                     value={metric.value}
                     label={metric.label}
                     detail={`${metric.context} · ${metric.change}`}
                     tone="accent"
+                    color={`var(--gauge-series-${(index % 4) + 1})`}
                   />
                 </li>
               ))}
@@ -629,7 +680,10 @@ function ServiceSection({
               <LineChart
                 label={chart.label}
                 unit={chart.unit}
-                series={chart.series}
+                series={chart.series.map((line, index) => ({
+                  ...line,
+                  color: line.color ?? `var(--series-${index + 1})`,
+                }))}
                 data={chart.data}
                 height={280}
                 categoryLabel="Week"
@@ -662,6 +716,8 @@ function ServiceSection({
                 data={chart.data}
                 categoryLabel="Day"
                 height={240}
+                color="var(--series-1)"
+                accentColor="var(--series-2)"
               />
             </div>
           </div>
@@ -686,7 +742,10 @@ function ServiceSection({
             <div className={styles.chartPanel}>
               <DonutChart
                 label={chart.label}
-                data={chart.data}
+                data={chart.data.map((item, index) => ({
+                  ...item,
+                  color: `var(--series-${(index % 6) + 1})`,
+                }))}
                 unit="%"
                 totalLabel="Share of effort"
                 size={240}
@@ -717,6 +776,8 @@ function ServiceSection({
                 period={chart.period}
                 days={chart.days}
                 unit={{ one: "alert", other: "alerts" }}
+                color="var(--heatmap-leaf)"
+                className={styles.leafHeatmap}
               />
             </div>
           </div>

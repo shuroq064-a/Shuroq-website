@@ -1,5 +1,6 @@
 import { BrandIcon } from "@/components/brand/brand";
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import SiteNav from "@/components/nav/site-nav";
 import { FlareWord } from "@/components/hero/flare/flare-word";
 import { AnimatedFooter } from "@/components/unlumen-ui/animated-footer";
@@ -131,21 +132,39 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* The form — Arc contact section on paper */}
-      <section className="section arc-contact" id="talk" style={{ paddingBottom: 0 }}>
+      {/* The form — a cool, focused writing surface. */}
+      <section
+        className="section arc-contact"
+        id="talk"
+        style={{
+          paddingBottom: 0,
+          background: "color-mix(in srgb, var(--tint-sky) 24%, var(--bg))",
+          "--background": "color-mix(in srgb, var(--tint-sky) 24%, var(--bg))",
+          "--surface": "color-mix(in srgb, var(--tint-sky) 58%, var(--bg))",
+          "--surface-muted": "color-mix(in srgb, var(--tint-sky) 72%, var(--bg))",
+        } as CSSProperties}
+      >
         <ContactFormSection />
       </section>
 
       <SectionDivider />
 
-      {/* Channels — email, phone, office and support hours on warm paper */}
-      <section className="section arc-contact" style={{ background: "var(--surface-warm)" }}>
+      {/* Channels — warmer paper distinguishes the direct contact routes. */}
+      <section
+        className="section arc-contact"
+        style={{
+          background: "color-mix(in srgb, var(--tint-lilac) 26%, var(--bg))",
+          "--background": "color-mix(in srgb, var(--tint-lilac) 26%, var(--bg))",
+          "--surface": "color-mix(in srgb, var(--tint-sand) 52%, var(--bg))",
+          "--surface-muted": "color-mix(in srgb, var(--tint-lilac) 62%, var(--bg))",
+        } as CSSProperties}
+      >
         <ContactChannelsSection />
       </section>
 
       {/* CTA — same closing block as home, about and careers */}
       <section
-        className="section"
+        className="section section-inverted"
         style={{ background: "var(--fg)", color: "var(--bg)", textAlign: "center" }}
       >
         <div className="container">
@@ -154,7 +173,7 @@ export default function ContactPage() {
           </h2>
           <p
             className="body-lg"
-            style={{ marginTop: 16, color: "rgba(255,255,255,0.7)" }}
+            style={{ marginTop: 16, color: "color-mix(in srgb, var(--bg) 70%, transparent)" }}
           >
             Bring the messy part. We will bring the plan, the architecture and
             the people to deliver it.

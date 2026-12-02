@@ -172,7 +172,10 @@ export default function AboutPage() {
           </div>
           <div
             className="card"
-            style={{ background: "var(--surface)", color: "var(--fg)" }}
+            style={{
+              background: "color-mix(in srgb, var(--tint-sky) 58%, var(--bg))",
+              color: "var(--fg)",
+            }}
           >
             <h3 className="feature-title">We specialize in</h3>
             <ul style={{ marginTop: 16, display: "grid", gap: 10, padding: 0, listStyle: "none" }}>
@@ -194,7 +197,7 @@ export default function AboutPage() {
       </section>
 
       {/* Mission & Vision — two fields of tone, no icon cards */}
-      <section className="section" style={{ background: "var(--fg)", color: "var(--bg)" }}>
+      <section className="section section-inverted" style={{ background: "var(--fg)", color: "var(--bg)" }}>
         <div className="container grid-2">
           <div>
             <h2 className="section-title" style={{ color: "var(--bg)" }}>
@@ -202,7 +205,7 @@ export default function AboutPage() {
             </h2>
             <p
               className="body-lg"
-              style={{ marginTop: 16, color: "rgba(255,255,255,0.7)" }}
+              style={{ marginTop: 16, color: "color-mix(in srgb, var(--bg) 70%, transparent)" }}
             >
               To deliver scalable, reliable, and performance-driven technology solutions
               that improve operational efficiency, accelerate business growth, and enable
@@ -215,7 +218,7 @@ export default function AboutPage() {
             </h2>
             <p
               className="body-lg"
-              style={{ marginTop: 16, color: "rgba(255,255,255,0.7)" }}
+              style={{ marginTop: 16, color: "color-mix(in srgb, var(--bg) 70%, transparent)" }}
             >
               To become a trusted global technology partner helping organizations scale
               through intelligent automation, cloud modernization, and business-focused
@@ -254,7 +257,12 @@ export default function AboutPage() {
       </section>
 
       {/* Operational Challenges — plain text list closing the previous section's gap */}
-      <section className="section" style={{ background: "var(--surface-warm)" }}>
+      <section
+        className="section"
+        style={{
+          background: "color-mix(in srgb, var(--tint-sand) 30%, var(--bg))",
+        }}
+      >
         <div className="container grid-2" style={{ alignItems: "start" }}>
           <div className="sticky-col">
             <h2 className="section-title">Operational Challenges We Solve</h2>
@@ -316,7 +324,7 @@ export default function AboutPage() {
 
       {/* Contact CTA — same closing block as the home page */}
       <section
-        className="section"
+        className="section section-inverted"
         style={{ background: "var(--fg)", color: "var(--bg)", textAlign: "center" }}
       >
         <div className="container">
@@ -325,7 +333,7 @@ export default function AboutPage() {
           </h2>
           <p
             className="body-lg"
-            style={{ marginTop: 16, color: "rgba(255,255,255,0.7)" }}
+            style={{ marginTop: 16, color: "color-mix(in srgb, var(--bg) 70%, transparent)" }}
           >
             Let&apos;s discuss how we can help you achieve your digital transformation
             goals.

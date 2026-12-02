@@ -92,9 +92,20 @@ interface IndustryPageProps {
   related: Industry[];
 }
 
+/* Each sector gets a material association rather than a brand colour. */
+const industryTints: Record<string, string> = {
+  telecom: "var(--tint-sky)",
+  automotive: "var(--tint-sand)",
+  bfsi: "var(--tint-sage)",
+  healthcare: "var(--tint-rose)",
+  finance: "var(--tint-slate)",
+};
+
 export function IndustryPage({ industry, related }: IndustryPageProps) {
+  const tint = industryTints[industry.slug] ?? "var(--tint-sky)";
+
   return (
-    <main>
+    <main style={{ "--industry-tint": tint } as CSSProperties}>
       <SiteNav />
 
       {/* Hero — the same black band used across the site. */}
@@ -165,7 +176,7 @@ export function IndustryPage({ industry, related }: IndustryPageProps) {
                 overflow: "hidden",
                 borderRadius: 8,
                 border: "1px solid var(--border)",
-                background: "var(--surface-warm)",
+                background: "var(--industry-tint)",
               }}
             >
               <Image
@@ -183,7 +194,14 @@ export function IndustryPage({ industry, related }: IndustryPageProps) {
       <SectionDivider />
 
       {/* Solutions — four numbered rows, closed until pressed. */}
-      <section className="section" style={{ background: "var(--surface-warm)" }}>
+      <section
+        className="section"
+        style={{
+          background: "color-mix(in srgb, var(--industry-tint) 34%, var(--bg))",
+          "--surface": "color-mix(in srgb, var(--industry-tint) 34%, var(--bg))",
+          "--surface-muted": "color-mix(in srgb, var(--industry-tint) 62%, var(--bg))",
+        } as CSSProperties}
+      >
         <div className="container grid-2" style={{ alignItems: "start" }}>
           <div className="sticky-col">
             <h2 className="section-title">Key solutions</h2>
@@ -214,10 +232,17 @@ export function IndustryPage({ industry, related }: IndustryPageProps) {
       <SectionDivider />
 
       {/* Platforms — a quiet moving row of the marks this sector runs on. */}
-      <section className="section" style={{ background: "var(--surface-warm)" }}>
+      <section
+        className="section"
+        style={{
+          background: "color-mix(in srgb, var(--industry-tint) 26%, var(--bg))",
+        }}
+      >
         <div
           className="container arc-industry-tokens"
-          style={{ "--surface": "var(--surface-warm)" } as CSSProperties}
+          style={{
+            "--surface": "color-mix(in srgb, var(--industry-tint) 26%, var(--bg))",
+          } as CSSProperties}
         >
           <LogoMarquee
             title={`The stack behind ${industry.name}`}
@@ -270,14 +295,14 @@ export function IndustryPage({ industry, related }: IndustryPageProps) {
 
       {/* CTA — the same closing band as the other routes. */}
       <section
-        className="section"
+        className="section section-inverted"
         style={{ background: "var(--fg)", color: "var(--bg)", textAlign: "center" }}
       >
         <div className="container">
           <h2 className="section-title" style={{ color: "var(--bg)" }}>
             {industry.ctaTitle}
           </h2>
-          <p className="body-lg" style={{ marginTop: 16, color: "rgba(255,255,255,0.7)" }}>
+          <p className="body-lg" style={{ marginTop: 16, color: "color-mix(in srgb, var(--bg) 70%, transparent)" }}>
             {industry.ctaLead}
           </p>
           <div style={{ marginTop: 32 }}>

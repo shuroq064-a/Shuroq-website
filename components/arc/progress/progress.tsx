@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, type CSSProperties } from "react";
 import { AnimatePresence, animate, motion, useIsPresent, useMotionValue, useReducedMotion, useTransform, type HTMLMotionProps, type TargetAndTransition, type Transition } from "motion/react";
 import { Check } from "lucide-react";
 import { motionTokens } from "../lib/motion-tokens";
@@ -11,6 +11,8 @@ export interface ProgressProps extends Omit<React.HTMLAttributes<HTMLDivElement>
   max?: number;
   label?: string;
   showValue?: boolean;
+  /** Any CSS colour for the fill. Completed progress keeps its semantic success colour. */
+  color?: string;
 }
 
 const exitFast: Transition = { duration: motionTokens.duration.fast, ease: [...motionTokens.ease.standard] };
@@ -26,7 +28,7 @@ function Swap(props: HTMLMotionProps<"span">) {
   return <motion.span {...props} aria-hidden={present ? props["aria-hidden"] : true} />;
 }
 
-export function Progress({ value = 0, max = 100, label, showValue = false, className, ...props }: ProgressProps) {
+export function Progress({ value = 0, max = 100, label, showValue = false, color, className, ...props }: ProgressProps) {
   const reduce = useReducedMotion();
   const safeMax = max > 0 ? max : 100;
   const safeValue = Math.min(Math.max(value, 0), safeMax);
@@ -44,7 +46,8 @@ export function Progress({ value = 0, max = 100, label, showValue = false, class
   }, [percentage, progress, reduce]);
   const enter: Transition = reduce ? { duration: motionTokens.duration.instant } : { duration: motionTokens.duration.standard, ease: [...motionTokens.ease.enter] };
   const classes = [styles.progress, className].filter(Boolean).join(" ");
-  return <div {...props} className={classes} data-complete={complete ? "" : undefined} role="progressbar" aria-label={label ?? "Progress"} aria-valuemin={0} aria-valuemax={safeMax} aria-valuenow={safeValue} aria-valuetext={`${percentage}%`}>
+  const tone = color ? { "--progress-color": color } as CSSProperties : undefined;
+  return <div {...props} className={classes} style={{ ...tone, ...props.style }} data-complete={complete ? "" : undefined} role="progressbar" aria-label={label ?? "Progress"} aria-valuemin={0} aria-valuemax={safeMax} aria-valuenow={safeValue} aria-valuetext={`${percentage}%`}>
     {(label || showValue) ? <div className={styles.meta}>
       {label ? <span className={styles.label}><AnimatePresence mode="popLayout" initial={false}><Swap key={label} className={styles.line} initial={reduce ? { opacity: 0 } : textIn} animate={shown} exit={reduce ? fadeOut : textOut} transition={enter}>{label}</Swap></AnimatePresence></span> : <span />}
       {showValue ? <span className={styles.value}>

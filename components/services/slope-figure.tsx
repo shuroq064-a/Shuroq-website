@@ -12,12 +12,14 @@ export function SlopeFigure({
   startLabel,
   endLabel,
   unit,
+  palette,
 }: {
   data: { key: string; label: string; start: number; end: number }[];
   label: string;
   startLabel: string;
   endLabel: string;
   unit: string;
+  palette?: string[];
 }) {
   return (
     <SlopeChart
@@ -29,6 +31,7 @@ export function SlopeFigure({
       formatChange={(change, item) =>
         `${change > 0 ? "+" : ""}${change} ${unit} for ${item.label}`
       }
+      palette={palette}
       ranks
     />
   );

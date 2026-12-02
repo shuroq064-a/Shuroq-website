@@ -8,7 +8,6 @@ import {
   type SiteFooterColumn,
   type SiteFooterLink,
 } from "@/components/arc/blocks/site-footer/site-footer";
-import { ChatThread } from "@/components/arc/chat-thread/chat-thread";
 import { Timeline, type TimelineEvent } from "@/components/arc/timeline/timeline";
 
 import styles from "./botkube-page.module.css";
@@ -108,58 +107,6 @@ const delivery = [
     step: "Step 04",
     title: "Enablement and optimization",
     text: "Playbooks, on-call coaching, KPI tuning, and operational handover.",
-  },
-];
-
-const participants = [
-  { id: "botkube", name: "Botkube" },
-  { id: "sre", name: "Platform SRE", avatar: "/media/people/nathan-cole.svg" },
-  { id: "priya", name: "Priya Raman", avatar: "/media/people/sofia-ramirez.svg" },
-  { id: "you", name: "You", avatar: "/media/people/marcus-johnson.svg" },
-];
-
-/** The same incident as the responders saw it in the channel, and as the
-    platform recorded it. The conversation is the page's argument; the record
-    underneath it is the audit trail a platform team asks to see. */
-const threadMessages = [
-  {
-    id: "m1",
-    authorId: "botkube",
-    text: "Alert routed — `HighMemoryUsage` on `payments-api-7d9c` (prod-eu). 94% of the container limit for 12 minutes. Policy `prod/noise-filters` allowed this one through.",
-    createdAt: "2026-11-24T09:12:00Z",
-  },
-  {
-    id: "m2",
-    authorId: "sre",
-    text: "Same pod was evicted three times yesterday. Pulling the last rollout before we touch anything.",
-    createdAt: "2026-11-24T09:13:10Z",
-  },
-  {
-    id: "m3",
-    authorId: "sre",
-    text: "Rolled back `deployment/payments-api` — second approval recorded against ticket OPS-4471. Command is in the audit log.",
-    createdAt: "2026-11-24T09:14:02Z",
-    reactions: [{ emoji: "👍", count: 2 }],
-  },
-  {
-    id: "m4",
-    authorId: "botkube",
-    text: "Rollback complete. Memory back to 61%, six of six replicas healthy, error rate flat.",
-    createdAt: "2026-11-24T09:14:44Z",
-    reactions: [{ emoji: "🎉", count: 1 }],
-  },
-  {
-    id: "m5",
-    authorId: "priya",
-    text: "Root cause was the config rollout. The memory limit came down from 512Mi to 256Mi and nobody flagged it.",
-    createdAt: "2026-11-24T09:16:20Z",
-  },
-  {
-    id: "m6",
-    authorId: "you",
-    text: "Then let the policy catch it. Any memory limit below 512Mi should need a second approval.",
-    createdAt: "2026-11-24T09:18:05Z",
-    status: "read" as const,
   },
 ];
 
@@ -268,16 +215,6 @@ export default function BotkubePage() {
               A real shape of incident: one alert, one rollback, one policy
               change — and an audit trail for every command in between.
             </p>
-          </div>
-          <div className={styles.threadFrame}>
-            <ChatThread
-              participants={participants}
-              currentUserId="you"
-              defaultMessages={threadMessages}
-              readBy={{ sre: "m4", priya: "m5", botkube: "m6" }}
-              placeholder="Reply in the incident channel"
-              label="Botkube Enterprise incident channel"
-            />
           </div>
         </div>
       </section>

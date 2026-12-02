@@ -95,8 +95,6 @@ export function SkillRubricsTable() {
       columns={columns}
       label="Role based skill rubrics"
       defaultExpanded={rubricRoles.slice(0, 1).map((role) => role.id)}
-      selectable
-      rowLabel={(data) => data.title}
       // On a phone the level and the evidence fold into this line, so the row
       // says everything the four columns say on a laptop.
       detail={(data) =>

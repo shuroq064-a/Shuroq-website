@@ -85,9 +85,14 @@ export function Carousel_001({
   spaceBetween?: number;
 }) {
   // Swiper reads the clock while rendering (autoplay), which breaks static
-  // prerendering. Mount it only on the client.
-  const [mounted, setMounted] = React.useState(false);
-  React.useEffect(() => setMounted(true), []);
+ // prerendering. Mount it only on the client — hydration-safe, without
+ // setState-in-effect.
+ const subscribeNothing = () => () => {};
+ const mounted = React.useSyncExternalStore(
+  subscribeNothing,
+  () => true,
+  () => false,
+ );
 
   return (
     <motion.div

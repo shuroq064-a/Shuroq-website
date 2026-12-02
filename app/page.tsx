@@ -201,8 +201,6 @@ export default function Home() {
             <a href="/contact/" className="btn btn-pill btn-black">Get Started</a>
             <a href="/fission" className="btn btn-pill btn-glass-dark">Learn More</a>
           </div>
-
-          <div style={{ marginTop: 64, display: "flex", gap: 32, flexWrap: "wrap" }} />
         </div>
       </section>
 
@@ -225,12 +223,12 @@ export default function Home() {
       </section>
 
       {/* DevOps */}
-      <section className="section" style={{ background: "var(--fg)", color: "var(--bg)" }}>
+      <section className="section section-inverted" style={{ background: "var(--fg)", color: "var(--bg)" }}>
         <div className="container grid-2" style={{ alignItems: "center" }}>
           <div>
-            <div className="mono-label" style={{ color: "rgba(255,255,255,0.7)", marginBottom: 16 }}>Digital Velocity</div>
+            <div className="mono-label" style={{ color: "color-mix(in srgb, var(--bg) 70%, transparent)", marginBottom: 16 }}>Digital Velocity</div>
             <h2 className="section-title" style={{ color: "var(--bg)" }}>Accelerate Your Digital Velocity</h2>
-            <p className="body-lg" style={{ marginTop: 16, color: "rgba(255,255,255,0.7)" }}>
+            <p className="body-lg" style={{ marginTop: 16, color: "color-mix(in srgb, var(--bg) 70%, transparent)" }}>
               Empower your software delivery with intelligent automation, scalable infrastructure, and analytics-driven governance.
             </p>
             <div style={{ display: "flex", gap: 16, marginTop: 32, flexWrap: "wrap" }}>
@@ -252,21 +250,28 @@ export default function Home() {
         </div>
         <OrbitalImageWheel
           images={wheelImages}
-          turns={1.4}
+          /* Continuous rotation, 3x slower per scroll distance, so every
+             the half turn now spans ~500vh of pinned scroll instead of ~170vh. */
+          turns={0.5}
           wheelSize={1600}
-          scrollLength={180}
+          scrollLength={700}
           cropRatio={0.7}
           itemWidth={300}
           itemHeight={400}
           captionOffset={6}
-          scrollSensitivity={0.48}
+          scrollSensitivity={1}
           subtitleDirection="bottom"
           safeTop={72}
         />
       </section>
 
       {/* About */}
-      <section className="section" style={{ background: "var(--surface-warm)" }}>
+      <section
+        className="section"
+        style={{
+          background: "color-mix(in srgb, var(--tint-sky) 26%, var(--bg))",
+        }}
+      >
         <div className="container">
           <div style={{ maxWidth: 720, marginBottom: 40 }}>
             <div className="mono-label" style={{ marginBottom: 16 }}>About Shuroq</div>
@@ -285,7 +290,7 @@ export default function Home() {
       </section>
 
       {/* Contact CTA */}
-      <section className="section" style={{ background: "var(--fg)", color: "var(--bg)", textAlign: "center" }}>
+      <section className="section section-inverted" style={{ background: "var(--fg)", color: "var(--bg)", textAlign: "center" }}>
         <div className="container">
           <div className="mono-label" style={{ color: "var(--bg)", opacity: 0.7, marginBottom: 16 }}>Move Forward</div>
           <h2 className="section-title" style={{ color: "var(--bg)" }}>From vision to execution — we deliver digital excellence</h2>

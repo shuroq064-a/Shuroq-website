@@ -132,8 +132,8 @@ export default function FissionPage() {
             <header className={styles.lead}>
               <h2 id="fission-experts">Experts you can book this week</h2>
               <p>
-                Sort by rating, rate, or reviews. Select the ones you want to
-                compare and the platform holds them for you.
+                Sort by rating, rate, or reviews, and filter by discipline to
+                find the right fit.
               </p>
             </header>
             <p className={styles.expertsNote}>

@@ -157,7 +157,10 @@ export default function PlatformServicePage({
   service: PlatformServiceData;
 }) {
   return (
-    <main className={`${styles.page} arc-industry-tokens arc-service-tokens`}>
+    <main
+      className={`${styles.page} arc-industry-tokens arc-service-tokens`}
+      data-service={service.slug}
+    >
       <SiteNav />
 
       <ServiceHero service={service} />

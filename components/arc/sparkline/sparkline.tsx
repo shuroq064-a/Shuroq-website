@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import { AnimatePresence, animate, motion, useInView, useMotionValue, useMotionValueEvent, useReducedMotion, useTransform, type Variants } from "motion/react";
 import { motionTokens } from "../lib/motion-tokens";
 import styles from "./sparkline.module.css";
@@ -11,6 +11,8 @@ export interface SparklineProps {
   value?: string;
   change?: string;
   tone?: "accent" | "success" | "warning" | "danger";
+  /** Any CSS colour for the line and its fill. Defaults to the theme accent. */
+  color?: string;
   width?: number;
   height?: number;
   /** One label per point, such as a date. It replaces the change while that point is scrubbed. */
@@ -135,7 +137,7 @@ function tipAt(points: Point[], progress: number) {
   return points[points.length - 1]![0];
 }
 
-export function Sparkline({ data, label, value, change, tone = "accent", width = 160, height = 52, labels, formatValue, area = true, interactive = true }: SparklineProps) {
+export function Sparkline({ data, label, value, change, tone = "accent", color, width = 160, height = 52, labels, formatValue, area = true, interactive = true }: SparklineProps) {
   const safeData = data.length > 1 ? data : [data[0] ?? 0, data[0] ?? 0];
   const last = safeData.length - 1;
   const key = safeData.join(",");
@@ -231,7 +233,7 @@ export function Sparkline({ data, label, value, change, tone = "accent", width =
     onPointerUp: (event: PointerEvent<HTMLDivElement>) => { if (event.pointerType !== "mouse") setActive(null); },
     onPointerLeave: () => setActive(null), onPointerCancel: () => setActive(null), onBlur: () => setActive(null), onKeyDown,
   } : {};
-  return <figure ref={ref} className={styles.figure} aria-label={description}>
+  return <figure ref={ref} className={styles.figure} style={color ? { "--spark-accent": color } as CSSProperties : undefined} aria-label={description}>
     <figcaption className={styles.caption}>
       <span className={styles.label}><Roll text={label} whole /></span>
       {headline !== undefined && <strong><Roll text={headline} morph /></strong>}

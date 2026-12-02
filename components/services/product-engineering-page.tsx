@@ -6,6 +6,7 @@ import { LogoMarquee } from "@/components/arc/blocks/logo-marquee/logo-marquee";
 import { SectionDivider } from "@/components/industry/industry-page";
 
 import { ServiceHero, ServiceClosing } from "./service-shell";
+import styles from "./product-engineering-page.module.css";
 import {
   productCommitments,
   productCta,
@@ -16,6 +17,15 @@ import {
   productServices,
   productStack,
 } from "./product-data";
+
+const serviceTints = [
+  "var(--tint-lilac)",
+  "var(--tint-sky)",
+  "var(--tint-sand)",
+  "var(--tint-sage)",
+  "var(--tint-teal)",
+  "var(--tint-rose)",
+];
 
 /**
  * Product Engineering is laid out as an editorial service index: a bento grid
@@ -51,8 +61,11 @@ export function ProductEngineeringPage() {
 
       <SectionDivider />
 
-      {/* Service index — cards, not a list of disclosures. */}
-      <section className="section" id="services" style={{ background: "var(--surface-warm)" }}>
+      {/* Service index — tactile, colour-coded cards rather than a disclosure list. */}
+      <section
+        className={`section ${styles.serviceSection}`}
+        id="services"
+      >
         <div className="container">
           <div className="grid-2" style={{ alignItems: "end" }}>
             <h2 className="section-title">What we build</h2>
@@ -62,46 +75,27 @@ export function ProductEngineeringPage() {
             </p>
           </div>
 
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))",
-              gap: 24,
-              marginTop: 48,
-            }}
-          >
+          <div className={styles.serviceGrid}>
             {productServices.map((service, i) => {
               const Icon = service.icon;
               return (
                 <article
                   key={service.title}
-                  className={i === 0 ? "sm:col-span-2" : undefined}
+                  className={`${styles.serviceCard}${i === 0 ? " sm:col-span-2" : ""}`}
                   style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    minHeight: 240,
-                    padding: 24,
-                    borderRadius: 8,
-                    border: "1px solid var(--border)",
-                    background: "var(--bg)",
-                  }}
+                    "--card-tint": serviceTints[i % serviceTints.length],
+                  } as CSSProperties}
                 >
-                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                  <div className={styles.serviceCardTop}>
                     <Icon size={22} strokeWidth={1.5} aria-hidden="true" />
-                    <span
-                      style={{
-                        fontSize: 12,
-                        color: "var(--muted)",
-                        fontVariantNumeric: "tabular-nums",
-                      }}
-                    >
+                    <span className={styles.serviceNumber}>
                       0{i + 1}
                     </span>
                   </div>
-                  <h3 className="subheading" style={{ marginTop: "auto", paddingTop: 32 }}>
+                  <h3 className={`subheading ${styles.serviceTitle}`}>
                     {service.title}
                   </h3>
-                  <p style={{ marginTop: 12, color: "var(--muted)", lineHeight: 1.5, maxWidth: 560 }}>
+                  <p className={styles.serviceText}>
                     {service.text}
                   </p>
                 </article>
@@ -122,7 +116,13 @@ export function ProductEngineeringPage() {
               Four steps, in order. Open the one you want to read.
             </p>
           </div>
-          <div className="arc-industry-tokens">
+          <div
+            className="arc-industry-tokens"
+            style={{
+              "--surface": "color-mix(in srgb, var(--tint-sky) 52%, var(--bg))",
+              "--surface-muted": "color-mix(in srgb, var(--tint-sky) 64%, var(--bg))",
+            } as CSSProperties}
+          >
             <ArcAccordion
               defaultOpen={-1}
               size="lg"
@@ -138,7 +138,12 @@ export function ProductEngineeringPage() {
       <SectionDivider />
 
       {/* Commitments — a ruled two-column list. */}
-      <section className="section" style={{ background: "var(--surface-warm)" }}>
+      <section
+        className="section"
+        style={{
+          background: "color-mix(in srgb, var(--tint-sand) 28%, var(--bg))",
+        }}
+      >
         <div className="container grid-2" style={{ alignItems: "start" }}>
           <div>
             <h2 className="section-title">Why teams work with us</h2>
@@ -175,10 +180,17 @@ export function ProductEngineeringPage() {
 
       <SectionDivider />
 
-      <section className="section" style={{ background: "var(--surface-warm)" }}>
+      <section
+        className="section"
+        style={{
+          background: "color-mix(in srgb, var(--tint-sky) 24%, var(--bg))",
+        }}
+      >
         <div
           className="container arc-industry-tokens"
-          style={{ "--surface": "var(--surface-warm)" } as CSSProperties}
+          style={{
+            "--surface": "color-mix(in srgb, var(--tint-sky) 24%, var(--bg))",
+          } as CSSProperties}
         >
           <LogoMarquee
             title={productStack.title}

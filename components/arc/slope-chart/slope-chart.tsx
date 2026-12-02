@@ -1,6 +1,6 @@
 "use client";
 
-import { useImperativeHandle, useLayoutEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type PointerEvent, type Ref } from "react";
+import { useImperativeHandle, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type PointerEvent, type Ref } from "react";
 import { AnimatePresence, motion, useInView, useMotionValue, useReducedMotion, useSpring } from "motion/react";
 import { motionTokens } from "../lib/motion-tokens";
 import styles from "./slope-chart.module.css";
@@ -32,6 +32,8 @@ export interface SlopeChartProps {
   height?: number;
   /** The item drawn in the accent, such as the one the story is about. */
   highlightKey?: string | null;
+  /** Optional CSS colours, one per item in data order. Defaults to the neutral slope. */
+  palette?: string[];
   /** Controlled item in focus. The others fade while one is in focus. */
   activeKey?: string | null;
   onActiveChange?: (key: string | null) => void;
@@ -91,7 +93,7 @@ function Rank({ move, reduced }: { move: number; reduced: boolean }) {
   </span>;
 }
 
-export function SlopeChart({ data, label, startLabel, endLabel, formatValue, formatChange, height, highlightKey = null, activeKey, onActiveChange, ranks = true, emptyLabel = "No data", ref, className }: SlopeChartProps) {
+export function SlopeChart({ data, label, startLabel, endLabel, formatValue, formatChange, height, highlightKey = null, palette, activeKey, onActiveChange, ranks = true, emptyLabel = "No data", ref, className }: SlopeChartProps) {
   const reduced = useReducedMotionSafe();
   const figure = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -213,7 +215,7 @@ export function SlopeChart({ data, label, startLabel, endLabel, formatValue, for
               const key = row.item.key, on = active === key, accent = highlightKey === key;
               // motion: slopes draw in once like a chart (0.7s per line, dots land as each line ends).
               const delay = reduced ? 0 : i * .05;
-              return <g key={key} className={styles.item} data-on={on || undefined} data-accent={accent || undefined} data-dim={(active !== null && !on) || undefined}>
+              return <g key={key} className={styles.item} data-on={on || undefined} data-accent={accent || undefined} data-dim={(active !== null && !on) || undefined} style={{ "--slope-ink": palette?.[i % palette.length] } as CSSProperties}>
                 <motion.path className={styles.leader} initial={false} animate={{ d: `M${x0 - 6},${row.l0}L${x0 - 1},${row.y0}` }} transition={settle} />
                 <motion.path className={styles.leader} initial={false} animate={{ d: `M${x1 + 6},${row.l1}L${x1 + 1},${row.y1}` }} transition={settle} />
                 <motion.line className={styles.line} x1={x0} x2={x1} initial={reduced ? false : { y1: row.y0, y2: row.y1, pathLength: 0 }} animate={{ y1: row.y0, y2: row.y1, pathLength: drawn ? 1 : 0 }}
@@ -226,7 +228,7 @@ export function SlopeChart({ data, label, startLabel, endLabel, formatValue, for
           {rows.map((row, i) => {
             const key = row.item.key, on = active === key, accent = highlightKey === key;
             const delay = reduced ? 0 : i * .05;
-            return <div key={key} className={styles.labels} data-on={on || undefined} data-accent={accent || undefined} data-dim={(active !== null && !on) || undefined} aria-hidden="true">
+            return <div key={key} className={styles.labels} data-on={on || undefined} data-accent={accent || undefined} data-dim={(active !== null && !on) || undefined} style={{ "--slope-ink": palette?.[i % palette.length] } as CSSProperties} aria-hidden="true">
               <motion.span className={styles.start} style={{ right: width - x0 + 10, maxWidth: x0 - 10 }} initial={reduced ? false : { y: row.l0, opacity: 0 }} animate={{ y: row.l0, opacity: drawn ? 1 : 0 }} transition={{ y: settle, opacity: { duration: .3, delay } }}>
                 <span className={styles.name}>{row.item.label}</span>
                 <span className={styles.value}>{format(row.item.start)}</span>

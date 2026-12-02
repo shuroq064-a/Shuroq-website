@@ -201,8 +201,6 @@ export function FissionMatching() {
         rowKey="id"
         caption="Available experts on Fission"
         emptyMessage="No experts match that filter yet."
-        selectable
-        itemName={{ one: "expert", other: "experts" }}
         defaultSort={{ key: "rating", direction: "desc" }}
       />
     </div>

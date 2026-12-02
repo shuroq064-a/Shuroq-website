@@ -92,7 +92,8 @@
   align-content: center;
   gap: 22px;
   padding: clamp(30px, 4vw, 60px);
-  background: color-mix(in srgb, var(--fg) 4%, var(--bg));
+  background: color-mix(in srgb, var(--tint-sand) 56%, var(--bg));
+  --surface-muted: color-mix(in srgb, var(--tint-sand) 68%, var(--bg));
 }
 
 .clockLabel {
@@ -133,7 +134,7 @@
 
 .schedule {
   padding: clamp(80px, 9vw, 136px) 0;
-  background: color-mix(in srgb, var(--fg) 3%, var(--bg));
+  background: color-mix(in srgb, var(--tint-lilac) 32%, var(--bg));
 }
 
 .lead {
@@ -169,6 +170,17 @@
   gap: clamp(20px, 3vw, 48px);
   padding: clamp(26px, 3vw, 38px) 0;
   border-bottom: 1px solid var(--border);
+}
+
+/* Alternating paper keeps long schedules scannable without changing the rows. */
+.scheduleRow:nth-child(odd) {
+  padding-inline: clamp(16px, 2vw, 28px);
+  background: color-mix(in srgb, var(--tint-lilac) 32%, var(--bg));
+}
+
+.scheduleRow:nth-child(even) {
+  padding-inline: clamp(16px, 2vw, 28px);
+  background: color-mix(in srgb, var(--tint-sky) 30%, var(--bg));
 }
 
 .scheduleDate span {
@@ -243,7 +255,8 @@
   padding: clamp(20px, 2.4vw, 30px);
   border: 1px solid var(--border);
   border-radius: 14px;
-  background: color-mix(in srgb, var(--fg) 3%, var(--bg));
+  background: color-mix(in srgb, var(--tint-teal) 46%, var(--bg));
+  --surface-muted: color-mix(in srgb, var(--tint-teal) 58%, var(--bg));
 }
 
 .calendarNote {
@@ -281,7 +294,7 @@
 
 .benefits {
   padding: clamp(80px, 9vw, 136px) 0;
-  background: color-mix(in srgb, var(--fg) 3%, var(--bg));
+  background: color-mix(in srgb, var(--tint-sand) 30%, var(--bg));
 }
 
 .benefitGrid {
@@ -295,6 +308,18 @@
   display: grid;
   align-content: start;
   gap: 12px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--tint-lilac) 54%, var(--bg));
+}
+
+.benefit:nth-child(2) {
+  background: color-mix(in srgb, var(--tint-sky) 58%, var(--bg));
+}
+
+.benefit:nth-child(3) {
+  background: color-mix(in srgb, var(--tint-sage) 58%, var(--bg));
 }
 
 .benefitIcon {

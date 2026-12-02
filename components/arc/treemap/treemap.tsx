@@ -28,6 +28,12 @@ export interface TreemapProps {
   formatColor?: (value: number) => string;
   /** Range of the color measure. Defaults to the range of the leaves. */
   colorDomain?: [number, number];
+  /**
+   * Colors for the top level branches, in order. Defaults to the theme's
+   * monochrome series ramp. Pass the site's tint tokens for a softly colored
+   * chart: they carry their own light and dark values, so text keeps contrast.
+   */
+  palette?: readonly string[];
   /** Controlled id of the node that fills the view. */
   focus?: string;
   defaultFocus?: string;
@@ -52,6 +58,9 @@ const glide = physical(spring.snappy, .01);
 const follow = { stiffness: glide.stiffness, damping: glide.damping, restDelta: .01 };
 /** Top level branches take the four series hues in order; a fifth and beyond stay neutral rather than reuse a hue. */
 const hueOf = (index: number) => index < 0 ? "var(--series-1)" : index < 4 ? `var(--series-${index + 1})` : "var(--foreground)";
+/** An opt-in palette replaces the series hues; branches past its end stay neutral rather than reuse a color. */
+const colorOf = (palette: readonly string[] | undefined, index: number) =>
+  palette?.length ? palette[index] ?? "var(--foreground)" : hueOf(index);
 const GAP = 2, PAD = 3, HEADER = 22, TIP = 14, STEPS = 5;
 const grouped = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
 const percent = new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 1 });
@@ -116,7 +125,7 @@ function useReducedMotionSafe() {
   return !!useReducedMotion() && hydrated;
 }
 
-export function Treemap({ data, label, formatValue = value => grouped.format(value), colorLabel, formatColor = value => grouped.format(value), colorDomain, focus, defaultFocus, onFocusChange, height = 420, emptyLabel = "No data yet", ref, className }: TreemapProps) {
+export function Treemap({ data, label, formatValue = value => grouped.format(value), colorLabel, formatColor = value => grouped.format(value), colorDomain, palette, focus, defaultFocus, onFocusChange, height = 420, emptyLabel = "No data yet", ref, className }: TreemapProps) {
   const reduced = useReducedMotionSafe();
   const figure = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -156,7 +165,7 @@ export function Treemap({ data, label, formatValue = value => grouped.format(val
   const leaves = nodes.filter(node => !node.children.length && node.color !== null);
   const [lo, hi] = colorDomain ?? (leaves.length ? [Math.min(...leaves.map(node => node.color!)), Math.max(...leaves.map(node => node.color!))] : [0, 1]);
   const colored = colorLabel !== undefined && leaves.length > 0;
-  const shade = (value: number | null) => { if (!colored || value === null) return 34; const t = clamp((value - lo) / (hi - lo || 1), 0, 1); return Math.round(14 + Math.round(t * (STEPS - 1)) / (STEPS - 1) * 44); };
+  const shade = (value: number | null) => { if (!colored || value === null) return 58; const t = clamp((value - lo) / (hi - lo || 1), 0, 1); return Math.round(32 + Math.round(t * (STEPS - 1)) / (STEPS - 1) * 50); };
   const branchOf = useMemo(() => { const map = new Map<string, number>(); root.children.forEach((id, index) => { const walk = (at: string) => { map.set(at, index); flat.get(at)?.children.forEach(walk); }; walk(id); }); return map; }, [flat, root]);
 
   // Every tile keeps its on screen rect; a spring carries it to the new layout. Tiles entering or leaving ride the same zoom as the tile they belong to.
@@ -304,7 +313,7 @@ export function Treemap({ data, label, formatValue = value => grouped.format(val
       onKeyDown={onKeyDown} onBlur={() => setActive(null)} onPointerLeave={() => { setActive(null); setPointer(null); }}>
       {nodes.map(node => { const top = topOf(node); return <div key={node.id} ref={element => { if (element) tiles.current.set(node.id, element); else tiles.current.delete(node.id); }} className={styles.tile}
         data-branch={node.children.length > 0 || undefined} data-active={active === node.id || undefined} data-lineage={focusTop?.id === node.id && active !== node.id || undefined} data-dim={focusTop !== null && top !== null && focusTop.id !== top.id || undefined}
-        style={{ "--hue": hueOf(branchOf.get(node.id) ?? -1), "--fill": `color-mix(in oklab, ${hueOf(branchOf.get(node.id) ?? -1)} ${shade(node.color)}%, var(--surface))`, zIndex: node.depth } as CSSProperties}
+        style={{ "--hue": colorOf(palette, branchOf.get(node.id) ?? -1), "--fill": `color-mix(in oklab, ${colorOf(palette, branchOf.get(node.id) ?? -1)} ${shade(node.color)}%, var(--surface))`, zIndex: node.depth } as CSSProperties}
         onPointerMove={event => { event.stopPropagation(); onPointerMove(event, node.id); }} onClick={event => { event.stopPropagation(); onTileClick(node); }}>
         <span className={styles.tileLabel}>{node.label}</span>
         <span className={styles.tileValue}>{formatValue(node.value)}</span>
@@ -322,7 +331,7 @@ export function Treemap({ data, label, formatValue = value => grouped.format(val
     {colored && <div className={styles.scale} aria-hidden="true">
       <span className={styles.scaleLabel}>{colorLabel}</span>
       <span className={styles.scaleEnd}>{formatColor(lo)}</span>
-      <span className={styles.steps}>{Array.from({ length: STEPS }, (_, i) => <span key={i} className={styles.step} style={{ "--fill": `color-mix(in oklab, ${center.depth === 0 ? "var(--foreground)" : hueOf(branchOf.get(center.id) ?? -1)} ${Math.round(14 + (i / (STEPS - 1)) * 44)}%, var(--surface))` } as CSSProperties} />)}</span>
+      <span className={styles.steps}>{Array.from({ length: STEPS }, (_, i) => <span key={i} className={styles.step} style={{ "--fill": `color-mix(in oklab, ${center.depth === 0 ? "var(--foreground)" : colorOf(palette, branchOf.get(center.id) ?? -1)} ${Math.round(14 + (i / (STEPS - 1)) * 44)}%, var(--surface))` } as CSSProperties} />)}</span>
       <span className={styles.scaleEnd}>{formatColor(hi)}</span>
     </div>}
     <p className={styles.srOnly} aria-live="polite" aria-atomic="true">{activeNode ? describe(activeNode) : `${center.label}, ${formatValue(center.value)}`}</p>

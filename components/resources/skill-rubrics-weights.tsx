@@ -7,6 +7,19 @@ import { Treemap, type TreemapNode } from "@/components/arc/treemap/treemap";
 import { rubricRoles } from "./skill-rubrics-content";
 
 /**
+ * One real data colour per role. These carry their own light/dark values, so
+ * the four groups are distinguishable at a glance in either theme instead of
+ * relying on four almost identical washes. The Treemap component mixes them
+ * with the surface for the tiles, keeping the labels readable.
+ */
+const roleColors = [
+  "var(--data-blue)",
+  "var(--data-teal)",
+  "var(--data-green)",
+  "var(--data-amber)",
+] as const;
+
+/**
  * How the rubric divides each role: every competency is sized by its share of
  * the role, so a reader sees where the expectations sit.
  */
@@ -45,6 +58,7 @@ export function SkillRubricsWeights() {
       label="Share of role by competency area"
       height={height}
       formatValue={(value) => `${value}%`}
+      palette={roleColors}
     />
   );
 }

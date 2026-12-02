@@ -27,7 +27,7 @@
   align-items: center;
   border-bottom: 1px solid var(--border);
   background: var(--surface);
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: var(--text-xs);
 }
 .headerCell { display: flex; min-width: 0; height: 100%; align-items: center; gap: 2px; padding: 0 12px; }

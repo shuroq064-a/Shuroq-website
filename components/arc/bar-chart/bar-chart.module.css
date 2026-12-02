@@ -22,15 +22,18 @@
 .grid { stroke: var(--border); stroke-width: 1; shape-rendering: crispEdges; }
 .baseline { stroke: var(--border-strong); stroke-width: 1; shape-rendering: crispEdges; }
 .cursor { stroke: var(--border-strong); stroke-width: 1; shape-rendering: crispEdges; }
-.mean { stroke: var(--text-secondary); stroke-width: 1; stroke-dasharray: 3 3; shape-rendering: crispEdges; }
-/* The series is drawn in a soft step of the accent; the scrubbed bar takes the full accent while its neighbours step back. */
-.bar { fill: color-mix(in oklab, var(--accent) 62%, var(--surface)); transition: fill var(--duration-fast) var(--ease-standard); }
-.chart[data-scrubbing] .bar { fill: color-mix(in oklab, var(--accent) 24%, var(--surface)); }
+.mean { stroke: var(--chart-mean-color, var(--text-secondary)); stroke-width: 1; stroke-dasharray: 3 3; shape-rendering: crispEdges; }
+/* The series is drawn in a soft step of the chart colour (the accent by
+   default); the scrubbed bar takes the full colour while its neighbours step
+   back. A page can colour the mean separately without touching its controls. */
+.bar { fill: color-mix(in oklab, var(--chart-bar-color, var(--accent)) 82%, var(--surface)); transition: fill var(--duration-fast) var(--ease-standard); }
+.chart[data-scrubbing] .bar { fill: color-mix(in oklab, var(--chart-bar-color, var(--accent)) 34%, var(--surface)); }
 /* On a dark surface a lighter mix keeps the hue clear instead of turning muddy. */
-:global([data-theme="dark"]) .bar { fill: color-mix(in oklab, var(--accent) 76%, var(--surface)); }
-:global([data-theme="dark"]) .chart[data-scrubbing] .bar { fill: color-mix(in oklab, var(--accent) 34%, var(--surface)); }
-:global([data-theme="dark"]) .chart .bar[data-active] { fill: var(--accent); }
-.chart .bar[data-active] { fill: var(--accent); }
+:global(.dark) .bar { fill: color-mix(in oklab, var(--chart-bar-color, var(--accent)) 88%, var(--surface)); }
+:global(.dark) .chart[data-scrubbing] .bar { fill: color-mix(in oklab, var(--chart-bar-color, var(--accent)) 44%, var(--surface)); }
+:global(.dark) .chart .bar[data-active] { fill: var(--chart-bar-active, var(--accent)); }
+.chart .bar[data-active] { fill: var(--chart-bar-active, var(--accent)); }
+.meanLabel .tickText { color: var(--chart-mean-color, var(--foreground)); }
 
 .gutter { position: relative; grid-area: 1 / 2; min-width: 0; }
 .tick, .meanLabel { position: absolute; top: 0; left: 10px; display: block; height: 0; white-space: nowrap; pointer-events: none; }

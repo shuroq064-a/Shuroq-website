@@ -90,7 +90,7 @@
   padding: 26px 24px;
   border: 1px solid var(--border);
   border-radius: 14px;
-  background: color-mix(in srgb, var(--fg) 3%, var(--bg));
+  background: color-mix(in srgb, var(--tint-sand) 54%, var(--bg));
 }
 
 .scorecard h2 {
@@ -145,7 +145,19 @@
 
 .audienceItem {
   padding: 22px 24px;
-  background: var(--bg);
+  background: color-mix(in srgb, var(--tint-sky) 54%, var(--bg));
+}
+
+.audienceItem:nth-child(2) {
+  background: color-mix(in srgb, var(--tint-lilac) 54%, var(--bg));
+}
+
+.audienceItem:nth-child(3) {
+  background: color-mix(in srgb, var(--tint-sage) 54%, var(--bg));
+}
+
+.audienceItem:nth-child(4) {
+  background: color-mix(in srgb, var(--tint-sand) 58%, var(--bg));
 }
 
 .audienceItem strong {
@@ -187,7 +199,7 @@
 
 .benefits {
   padding: clamp(80px, 9vw, 136px) 0;
-  background: color-mix(in srgb, var(--fg) 3%, var(--bg));
+  background: color-mix(in srgb, var(--tint-teal) 30%, var(--bg));
 }
 
 .benefitGrid {
@@ -201,7 +213,15 @@
   padding: 28px;
   border: 1px solid var(--border);
   border-radius: 14px;
-  background: var(--bg);
+  background: color-mix(in srgb, var(--tint-teal) 52%, var(--bg));
+}
+
+.benefit:nth-child(2) {
+  background: color-mix(in srgb, var(--tint-sky) 58%, var(--bg));
+}
+
+.benefit:nth-child(3) {
+  background: color-mix(in srgb, var(--tint-lilac) 56%, var(--bg));
 }
 
 .benefitIndex {
@@ -254,14 +274,15 @@
   padding: clamp(14px, 1.6vw, 22px);
   border: 1px solid var(--border);
   border-radius: 14px;
-  background: var(--bg);
+  background: color-mix(in srgb, var(--tint-lilac) 30%, var(--bg));
+  --surface-muted: color-mix(in srgb, var(--tint-lilac) 48%, var(--bg));
 }
 
 /* ---------------------------------------------------------------- weights */
 
 .weights {
   padding: clamp(80px, 9vw, 136px) 0;
-  background: color-mix(in srgb, var(--fg) 3%, var(--bg));
+  background: color-mix(in srgb, var(--tint-sky) 28%, var(--bg));
 }
 
 .weightsInner {
@@ -277,7 +298,8 @@
   padding: clamp(16px, 2vw, 26px);
   border: 1px solid var(--border);
   border-radius: 14px;
-  background: var(--bg);
+  background: color-mix(in srgb, var(--tint-sage) 42%, var(--bg));
+  --surface-muted: color-mix(in srgb, var(--tint-sage) 54%, var(--bg));
 }
 
 /* -------------------------------------------------------------------- faq */
@@ -378,6 +400,13 @@
 }
 
 .ctaActions :global(.btn-black) {
+  background: #fff;
+  color: #0a0a0a;
+}
+
+/* On the black CTA the "glass" action needs a solid paper face; a translucent
+   white fill drops its dark label below readable contrast. */
+.ctaActions :global(.btn-glass-light) {
   background: #fff;
   color: #0a0a0a;
 }

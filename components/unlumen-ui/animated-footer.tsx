@@ -2,9 +2,11 @@
 
 import * as React from "react";
 import { useEffect, useMemo, useRef } from "react";
+import type { CSSProperties } from "react";
 import gsap from "gsap";
 import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
+import styles from "./animated-footer.module.css";
 
 /**
  * Animated Footer
@@ -276,6 +278,9 @@ export function AnimatedFooter({
     const reducedMotion =
       typeof window.matchMedia === "function" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const compactScreen =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(max-width: 640px)");
 
     const hands: Hand[] = [];
     const wrappers = [leftWrap, rightWrap];
@@ -403,7 +408,9 @@ export function AnimatedFooter({
       drift.x += (pointer.x - drift.x) * PARALLAX_EASE;
       drift.y += (pointer.y - drift.y) * PARALLAX_EASE;
       const strength = liveRef.current.parallaxStrength;
-      const scale = 1 + (strength * 2) / 200;
+      const scale = compactScreen && compactScreen.matches
+        ? 1
+        : 1 + (strength * 2) / 200;
 
       wrappers.forEach((wrapper, i) => {
         const dir = i === 0 ? 1 : -1;
@@ -545,39 +552,39 @@ export function AnimatedFooter({
     >
       {/* ASCII hands */}
       <div
-        className="pointer-events-none absolute inset-0 flex items-center justify-between pb-[12%]"
+        className={styles.hands}
+        style={{ "--hand-width": handWidth } as CSSProperties}
         aria-hidden="true"
       >
         <div
           ref={leftWrapRef}
-          className="relative min-w-[200px] max-w-[560px] will-change-transform"
-          style={{ width: handWidth, transform: `translateX(-${offEdge}%)` }}
+          className={styles.hand}
+          style={{ transform: `translateX(-${offEdge}%)` }}
         >
-          <canvas ref={leftCanvasRef} className="block h-auto w-full" />
+          <canvas ref={leftCanvasRef} className={styles.canvas} />
         </div>
         <div
           ref={rightWrapRef}
-          className="relative min-w-[200px] max-w-[560px] will-change-transform"
-          style={{ width: handWidth, transform: `translateX(${offEdge}%)` }}
+          className={styles.hand}
+          style={{ transform: `translateX(${offEdge}%)` }}
         >
-          <canvas ref={rightCanvasRef} className="block h-auto w-full" />
+          <canvas ref={rightCanvasRef} className={styles.canvas} />
         </div>
       </div>
 
       {/* Display headings */}
       <div
-        className="absolute inset-x-0 bottom-0 flex items-end justify-center gap-4 p-8"
-        style={{ paddingBottom: headingBottomPadding }}
+        className={styles.heading}
+        style={{ "--heading-bottom": headingBottomPadding } as CSSProperties}
       >
         {headingLines.map((word, wi) => (
           <h2
             key={`${word}-${wi}`}
             aria-label={word}
-            className="overflow-hidden pb-[0.15em] -mb-[0.15em] font-medium leading-none tracking-tight"
-            style={{ fontSize: "clamp(2rem, 13cqw, 11rem)" }}
+            className={styles.word}
           >
             {Array.from(word).map((ch, ci) => (
-              <span key={ci} data-af-char aria-hidden="true" className="inline-block">
+              <span key={ci} data-af-char aria-hidden="true" className={styles.char}>
                 {ch === " " ? " " : ch}
               </span>
             ))}

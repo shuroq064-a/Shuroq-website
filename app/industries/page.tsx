@@ -43,14 +43,17 @@ const approach = [
   {
     title: "Understand the sector",
     text: "We start with the constraints that make an industry different — its regulations, its systems of record, its pace of change.",
+    tint: "var(--tint-sky)",
   },
   {
     title: "Build for the real workflow",
     text: "Platforms and automation are shaped around how teams actually work, not around a generic template.",
+    tint: "var(--tint-sand)",
   },
   {
     title: "Measure what changed",
     text: "Every engagement has outcomes you can see: less downtime, faster decisions, clearer data, lower cost.",
+    tint: "var(--tint-sage)",
   },
 ];
 
@@ -138,7 +141,11 @@ export default function IndustriesPage() {
       <SectionDivider />
 
       {/* Sector index — the same expanding rows used on the home page. */}
-      <section className="section" id="sectors" style={{ background: "var(--surface-warm)" }}>
+      <section
+        className="section"
+        id="sectors"
+        style={{ background: "color-mix(in srgb, var(--tint-teal) 34%, var(--bg))" }}
+      >
         <div className="container grid-2" style={{ alignItems: "start" }}>
           <div className="sticky-col">
             <h2 className="section-title">Where we work</h2>
@@ -174,7 +181,7 @@ export default function IndustriesPage() {
                   padding: 24,
                   borderRadius: 8,
                   border: "1px solid var(--border)",
-                  background: "var(--bg)",
+                  background: item.tint,
                 }}
               >
                 <span
@@ -200,10 +207,15 @@ export default function IndustriesPage() {
       </section>
 
       {/* Platforms — the shared stack across every sector. */}
-      <section className="section" style={{ background: "var(--surface-warm)" }}>
+      <section
+        className="section"
+        style={{ background: "color-mix(in srgb, var(--tint-lilac) 34%, var(--bg))" }}
+      >
         <div
           className="container arc-industry-tokens"
-          style={{ "--surface": "var(--surface-warm)" } as CSSProperties}
+          style={{
+            "--surface": "color-mix(in srgb, var(--tint-lilac) 34%, var(--bg))",
+          } as CSSProperties}
         >
           <LogoMarquee
             title="The platforms behind the work"
@@ -216,14 +228,14 @@ export default function IndustriesPage() {
 
       {/* CTA. */}
       <section
-        className="section"
+        className="section section-inverted"
         style={{ background: "var(--fg)", color: "var(--bg)", textAlign: "center" }}
       >
         <div className="container">
           <h2 className="section-title" style={{ color: "var(--bg)" }}>
             Your sector, our engineering
           </h2>
-          <p className="body-lg" style={{ marginTop: 16, color: "rgba(255,255,255,0.7)" }}>
+          <p className="body-lg" style={{ marginTop: 16, color: "color-mix(in srgb, var(--bg) 70%, transparent)" }}>
             Tell us what you are trying to change. We will tell you what we
             would build.
           </p>

@@ -192,7 +192,12 @@ export default function CareersPage() {
       <SectionDivider />
 
       {/* Application Process — real ordered steps, numbers from a list, no icon chips */}
-      <section className="section" style={{ background: "var(--surface-warm)" }}>
+      <section
+        className="section"
+        style={{
+          background: "color-mix(in srgb, var(--tint-sage) 28%, var(--bg))",
+        }}
+      >
         <div className="container grid-2" style={{ alignItems: "start" }}>
           <div className="sticky-col">
             <h2 className="section-title">Application Process</h2>
@@ -252,7 +257,7 @@ export default function CareersPage() {
 
       {/* CTA — same closing block as home and about */}
       <section
-        className="section"
+        className="section section-inverted"
         style={{ background: "var(--fg)", color: "var(--bg)", textAlign: "center" }}
       >
         <div className="container">
@@ -261,7 +266,7 @@ export default function CareersPage() {
           </h2>
           <p
             className="body-lg"
-            style={{ marginTop: 16, color: "rgba(255,255,255,0.7)" }}
+            style={{ marginTop: 16, color: "color-mix(in srgb, var(--bg) 70%, transparent)" }}
           >
             Join Shuroq and be part of innovative technology solutions that shape the
             future.

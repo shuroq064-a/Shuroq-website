@@ -110,6 +110,25 @@
   --bg: #ffffff;
   --surface: #ffffff;
   --surface-warm: var(--surface);
+  /* Functional surface tints. These are deliberately low-chroma washes used to
+     tell content groups apart, not brand or action colours. Every surface keeps
+     the same ink, border and typography; only the paper changes. */
+  --tint-sky: #e7eff5;
+  --tint-teal: #e3efed;
+  --tint-sage: #e8efe4;
+  --tint-sand: #f3ecdd;
+  --tint-rose: #f4e7e5;
+  --tint-lilac: #eeebf3;
+  --tint-slate: #e9edef;
+  /* Vivid data-ink colours for charts. These are intentionally stronger than
+     the soft surface tints above: bars, lines, arcs and heatmap cells must read
+     as data at a glance, not as another pale card. */
+  --data-blue: #2563eb;
+  --data-teal: #0f8f83;
+  --data-green: #238b45;
+  --data-amber: #c86f00;
+  --data-rose: #d9365f;
+  --data-violet: #7451d8;
   --fg: #000000;
   --fg-2: #000000;
   --muted: rgba(0, 0, 0, 0.55);
@@ -321,6 +340,23 @@
   --bg: #0a0a0a;
   --surface: #111111;
   --surface-warm: #111111;
+  /* Dark counterparts are colour casts within the same charcoal family, not
+     lighter grey cards. White text remains above 15:1 on each of them. */
+  --tint-sky: #17232d;
+  --tint-teal: #152524;
+  --tint-sage: #1b251a;
+  --tint-sand: #282218;
+  --tint-rose: #291d1d;
+  --tint-lilac: #231d2b;
+  --tint-slate: #1d2327;
+  /* Same hues lifted for dark surfaces, so the data keeps its meaning without
+     the muddy look of a pale tint mixed into white ink. */
+  --data-blue: #70a5ff;
+  --data-teal: #42c7b6;
+  --data-green: #63cf7a;
+  --data-amber: #f2b34c;
+  --data-rose: #ff7d98;
+  --data-violet: #b69cff;
   --fg: #ffffff;
   --fg-2: #ffffff;
   --muted: rgba(255, 255, 255, 0.6);
@@ -396,7 +432,12 @@ html, body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-a { color: inherit; text-decoration: none; }
+/* Base link reset lives in the cascade's base layer so Tailwind's text-color
+   utilities keep winning over it; unlayered, it silently greyed out any
+   coloured anchor (e.g. the service dialog CTA). */
+@layer base {
+  a { color: inherit; text-decoration: none; }
+}
 img { max-width: 100%; display: block; }
 
 .container {
@@ -481,9 +522,17 @@ img { max-width: 100%; display: block; }
 .btn-black { background: var(--fg); color: var(--bg); }
 .btn-black:hover { background: var(--accent-hover); }
 .btn-white { background: var(--bg); color: var(--fg); }
-.btn-white:hover { background: rgba(0,0,0,0.04); }
+/* Hover keeps the pill on-theme: it is the paper inked 4% toward the page ink,
+   so it never fades into the band it sits on (an inverted band included). */
+.btn-white:hover { background: color-mix(in srgb, var(--fg) 4%, var(--bg)); }
 .btn-glass-dark { background: rgba(0,0,0,0.08); color: var(--fg); }
-.btn-glass-light { background: rgba(255,255,255,0.16); color: var(--bg); }
+.btn-glass-light { background: rgba(255,255,255,0.16); color: #fff; }
+/* On theme-inverting bands the glass action follows the ink: white on the
+   light theme's black band, black on the dark theme's paper band. */
+.section-inverted .btn-glass-light {
+  background: color-mix(in srgb, var(--bg) 16%, transparent);
+  color: var(--bg);
+}
 
 /* Nav */
 .nav {
@@ -731,10 +780,10 @@ img { max-width: 100%; display: block; }
 @media (max-width: 1024px) {
   .hero-ascii-word {
     top: auto;
-    bottom: 4%;
+    bottom: 0;
     right: 0;
     width: 100%;
-    height: 40%;
+    height: 120px;
     opacity: 0.5;
   }
 }
@@ -819,12 +868,15 @@ img { max-width: 100%; display: block; }
   padding: 250px 0 160px;
 }
 
+/* Below the desktop breakpoint the flare wordmark moves beneath the copy, so
+   the hero reserves a clear signature strip for it. The 120px canvas sits at
+   the bottom and the extra padding keeps it from touching the CTA row. */
 @media (max-width: 1024px) {
-  .hero-band { padding: 200px 0 120px; }
+  .hero-band { padding: 200px 0 150px; }
 }
 
 @media (max-width: 640px) {
-  .hero-band { padding: 146px 0 72px; }
+  .hero-band { padding: 146px 0 150px; }
 }
 
 /* The heading column of a two-column section keeps its place beside the

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import { AnimatePresence, animate, cancelFrame, frame, motion, useInView, useMotionValue, usePresence, useReducedMotion, useTransform, type MotionValue, type Variants } from "motion/react";
 import { motionTokens } from "../lib/motion-tokens";
 import styles from "./bar-chart.module.css";
@@ -35,6 +35,10 @@ export interface BarChartProps {
   /** Plot height in pixels. */
   height?: number;
   formatValue?: (value: number) => string;
+  /** Colours for the bars and average line. Defaults to the theme accent. */
+  color?: string;
+  /** Colour of the scrubbed bar and average line. Defaults to the theme accent. */
+  accentColor?: string;
 }
 
 const { spring, duration, ease, blur, stagger } = motionTokens;
@@ -226,7 +230,7 @@ function useReducedMotionSafe() {
   return !!useReducedMotion() && hydrated;
 }
 
-export function BarChart({ data, label, period, unit = "", averageLabel = "Daily average", valueLabel = "Total", categoryLabel = "Day", showAverage = true, height = 176, formatValue = value => grouped.format(value) }: BarChartProps) {
+export function BarChart({ data, label, period, unit = "", averageLabel = "Daily average", valueLabel = "Total", categoryLabel = "Day", showAverage = true, height = 176, formatValue = value => grouped.format(value), color, accentColor }: BarChartProps) {
   const reduced = useReducedMotionSafe();
   const figure = useRef<HTMLElement>(null);
   const plot = useRef<HTMLDivElement>(null);
@@ -348,7 +352,10 @@ export function BarChart({ data, label, period, unit = "", averageLabel = "Daily
   const shown = inView || reduced;
   const avoid = showAverage ? meanY : null;
 
-  return <figure ref={figure} className={styles.figure} aria-labelledby={titleId}>
+  const chartColors = color || accentColor
+    ? { "--chart-bar-color": color, "--chart-bar-active": accentColor ?? color, "--chart-mean-color": accentColor ?? color } as CSSProperties
+    : undefined;
+  return <figure ref={figure} className={styles.figure} style={chartColors} aria-labelledby={titleId}>
     <figcaption id={titleId} className={styles.srOnly}>{label}, {period}</figcaption>
     <div className={styles.header} aria-hidden="true">
       <span className={styles.kind}><Swap text={scrubbing ? valueLabel : averageLabel} direction={1} reduced={reduced} /></span>

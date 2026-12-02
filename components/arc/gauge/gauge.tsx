@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { AnimatePresence, animate, motion, useInView, useMotionValue, useMotionValueEvent, useReducedMotion, useTransform, type Variants } from "motion/react";
 import { motionTokens } from "../lib/motion-tokens";
 import styles from "./gauge.module.css";
@@ -8,7 +8,17 @@ import styles from "./gauge.module.css";
 type GaugeTone = "accent" | "success" | "warning" | "danger";
 /** A band that starts at `from`: the highest band the value reaches sets the tone and names the state, so it never rests on color alone. */
 export interface GaugeThreshold { from: number; tone: GaugeTone; label: string; }
-export interface GaugeProps { value: number; min?: number; max?: number; label: string; detail?: string; tone?: GaugeTone; thresholds?: GaugeThreshold[]; }
+export interface GaugeProps {
+  value: number;
+  min?: number;
+  max?: number;
+  label: string;
+  detail?: string;
+  tone?: GaugeTone;
+  /** Any CSS colour for the default (non-threshold) ring. Tone colours still win when thresholds set a state. */
+  color?: string;
+  thresholds?: GaugeThreshold[];
+}
 
 /** Copy enters from the side the value moved toward: a rise comes up from below, a fall drops from above. */
 const rise: Variants = { hidden: (direction: number) => ({ opacity: 0, y: `${.3 * direction}em`, filter: `blur(${motionTokens.blur.soft}px)` }), shown: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: motionTokens.duration.standard, ease: [...motionTokens.ease.enter] } }, gone: (direction: number) => ({ opacity: 0, y: `${-.3 * direction}em`, filter: `blur(${motionTokens.blur.subtle}px)`, transition: { duration: motionTokens.duration.fast, ease: [...motionTokens.ease.standard] } }) };
@@ -32,7 +42,7 @@ function arcFor(sweep: number) {
 }
 const track = arcFor(1);
 
-export function Gauge({ value, min = 0, max = 100, label, detail, tone = "accent", thresholds }: GaugeProps) {
+export function Gauge({ value, min = 0, max = 100, label, detail, tone = "accent", color, thresholds }: GaugeProps) {
   const safeMax = max > min ? max : min + 1;
   const percentage = Math.min(1, Math.max(0, (value - min) / (safeMax - min)));
   const displayValue = Math.round(percentage * 100);
@@ -74,6 +84,11 @@ export function Gauge({ value, min = 0, max = 100, label, detail, tone = "accent
   });
   const shown = reduceMotion || !filled ? band : live;
   const activeTone = shown?.tone ?? tone;
+  // A custom ring colour is only for the plain accent state; threshold states
+  // keep their semantic success/warning/danger colours.
+  const customTone = color && activeTone === "accent"
+    ? { "--gauge-color": color, "--gauge-text": `color-mix(in oklab, ${color} 68%, var(--foreground))` } as CSSProperties
+    : undefined;
 
   // Digits are right aligned in a box sized to the target number, so the ones column never jumps while counting and the group recentres on a spring.
   useEffect(() => {
@@ -91,7 +106,7 @@ export function Gauge({ value, min = 0, max = 100, label, detail, tone = "accent
     return () => observer.disconnect();
   }, [digitsWidth, reduceMotion]);
 
-  return <figure ref={ref} className={[styles.figure, styles[activeTone]].join(" ")} aria-label={`${label}: ${value} of ${safeMax}${band ? `, ${band.label}` : ""}`}>
+  return <figure ref={ref} className={[styles.figure, styles[activeTone]].join(" ")} style={customTone} aria-label={`${label}: ${value} of ${safeMax}${band ? `, ${band.label}` : ""}`}>
     <div className={styles.visual} role="meter" aria-label={label} aria-valuemin={min} aria-valuemax={safeMax} aria-valuenow={Math.min(safeMax, Math.max(min, value))} aria-valuetext={`${displayValue}%${band ? `, ${band.label}` : ""}`}>
       <svg viewBox="0 0 100 90" aria-hidden="true" focusable="false"><path className={styles.track} d={track} /><motion.path className={styles.arc} d={path} style={{ opacity: arcOpacity }} /></svg>
       <div className={styles.readout} aria-hidden="true">

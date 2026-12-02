@@ -20,7 +20,7 @@
 .centered .title { max-width: 18ch; }
 .centered .description { max-width: 34rem; }
 .centered .actions { justify-content: center; margin-top: var(--space-4); }
-.note { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-3); margin: var(--space-3) 0 0; color: var(--text-muted); font-size: var(--text-sm); }
+.note { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-3); margin: var(--space-3) 0 0; color: var(--text-secondary); font-size: var(--text-sm); }
 .faces { display: flex; padding-left: 6px; }
 .faces img { display: block; width: 26px; height: 26px; margin-left: -6px; border: 2px solid var(--surface); border-radius: 50%; object-fit: cover; }
 

@@ -128,14 +128,14 @@ export function ServiceClosing({
       </section>
 
       <section
-        className="section"
+        className="section section-inverted"
         style={{ background: "var(--fg)", color: "var(--bg)", textAlign: "center" }}
       >
         <div className="container">
           <h2 className="section-title" style={{ color: "var(--bg)" }}>
             {cta.title}
           </h2>
-          <p className="body-lg" style={{ marginTop: 16, color: "rgba(255,255,255,0.7)" }}>
+          <p className="body-lg" style={{ marginTop: 16, color: "color-mix(in srgb, var(--bg) 70%, transparent)" }}>
             {cta.text}
           </p>
           <div style={{ marginTop: 32 }}>

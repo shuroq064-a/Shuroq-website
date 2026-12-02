@@ -1,10 +1,11 @@
 .page {
+  --product-tint: var(--tint-lilac);
   width: 100%;
   overflow: clip;
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-display);
-  --card: color-mix(in srgb, var(--fg) 10%, var(--bg));
+  --card: color-mix(in srgb, var(--product-tint) 58%, var(--bg));
   --muted: color-mix(in srgb, var(--fg) 68%, var(--bg));
   --border: color-mix(in srgb, var(--fg) 14%, var(--bg));
 }
@@ -25,10 +26,11 @@
 /* Fission opens on a tinted band with a matching bar: the page is a product
    you use, not a service you read about. */
 
+/* The marketplace uses a pale violet paper; action controls stay monochrome. */
 .hero {
   margin-top: -80px;
   padding: 176px 0 88px;
-  background: color-mix(in srgb, var(--fg) 5%, var(--bg));
+  background: color-mix(in srgb, var(--tint-lilac) 48%, var(--bg));
 }
 
 .heroInner {
@@ -77,7 +79,7 @@
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 14px;
-  background: var(--bg);
+  background: color-mix(in srgb, var(--tint-lilac) 18%, var(--bg));
   text-align: left;
 }
 
@@ -208,7 +210,7 @@
 
 .experts {
   padding: clamp(80px, 9vw, 136px) 0;
-  background: color-mix(in srgb, var(--fg) 3%, var(--bg));
+  background: color-mix(in srgb, var(--tint-sky) 34%, var(--bg));
 }
 
 .expertsHead {
@@ -227,13 +229,16 @@
 }
 
 /* The table is the point of the section, so it runs the full width of the
-   page rather than the width of the text column. */
+   page rather than the width of the text column. The shared Arc controls use a
+   50px radius on service pages, so tighten them here to the site's 8px panel
+   radius instead of letting the table and filter controls read as pills. */
 .expertTable {
+  --radius-control: 8px;
   margin-top: 20px;
   padding: clamp(16px, 2vw, 26px);
   border: 1px solid var(--border);
-  border-radius: 14px;
-  background: var(--bg);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tint-sky) 26%, var(--bg));
 }
 
 /* --------------------------------------------------------------- benefits */
@@ -256,7 +261,20 @@
 
 .benefit {
   padding: clamp(22px, 2.4vw, 30px);
-  background: var(--bg);
+  background: color-mix(in srgb, var(--tint-lilac) 56%, var(--bg));
+}
+
+.benefit:nth-child(2),
+.benefit:nth-child(4) {
+  background: color-mix(in srgb, var(--tint-teal) 52%, var(--bg));
+}
+
+.benefit:nth-child(3) {
+  background: color-mix(in srgb, var(--tint-sand) 58%, var(--bg));
+}
+
+.benefit:nth-child(5) {
+  background: color-mix(in srgb, var(--tint-rose) 52%, var(--bg));
 }
 
 .benefit h3 {

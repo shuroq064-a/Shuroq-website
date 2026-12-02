@@ -13,6 +13,8 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     "public/**",
+    // Local-only tooling scripts, never committed (see .gitignore).
+    ".stitch/**",
   ]),
 ]);
 
