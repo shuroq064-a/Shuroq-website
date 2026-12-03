@@ -82,8 +82,8 @@
 .band:not([data-in-view]) .bar { transform: scaleY(0); }
 .band:not([data-in-view]) :is(.endDot) { opacity: 0; }
 .band:not([data-in-view]) .endDot { transform: scale(.3); }
-.draw { clip-path: inset(0 -4px 0 0); transition: clip-path 1100ms var(--ease-in-out) var(--start); }
-.band[data-in-view] .bar { transition-delay: 0ms, calc(var(--start) + var(--j) * 420ms); }
+.draw { clip-path: inset(0 -4px 0 0); transition: clip-path 720ms var(--ease-in-out) var(--start); }
+.band[data-in-view] .bar { transition-delay: 0ms, calc(var(--start) + var(--bar-delay, 0ms)); }
 .band[data-in-view] .endDot { transition-delay: 0ms, calc(var(--start) + 1000ms), calc(var(--start) + 1000ms); }
 
 /* Divided: a hairline grid. Rules draw across the band, then hairlines grow between stats. */

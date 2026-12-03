@@ -276,7 +276,11 @@
 
 .serviceSection {
   padding: 44px 0;
-  scroll-margin-top: 36px;
+  scroll-margin-top: 96px;
+}
+
+.catalog {
+  scroll-margin-top: 96px;
 }
 
 .warmSection {

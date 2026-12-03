@@ -64,6 +64,11 @@
   --chart-panel-tint-a: var(--tint-rose);
   --chart-panel-tint-b: var(--tint-lilac);
 }
+
+.page[data-service="devsec-ops"] .devsecChecklist {
+  --accent: var(--neon);
+  --accent-foreground: #06240b;
+}
 .page[data-service="observability-consult"] {
   --service-tint: var(--tint-teal);
   --chart-tint-1: var(--data-teal);
@@ -126,6 +131,10 @@
   grid-template-columns: minmax(0, 1fr) minmax(350px, 0.78fr);
   align-items: center;
   gap: clamp(48px, 8vw, 120px);
+}
+
+.hero[data-hero="pipeline"] .heroInner {
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 0.9fr);
 }
 
 .heroCopy {
@@ -438,6 +447,10 @@
   margin-bottom: clamp(28px, 4vw, 56px);
 }
 
+.statsWrap :global(.visual) {
+  min-height: 88px;
+}
+
 /* ----------------------------------------------------------- capabilities */
 
 .capabilities {
@@ -449,6 +462,131 @@
   display: grid;
   gap: clamp(56px, 7vw, 104px);
   margin-top: clamp(48px, 6vw, 88px);
+}
+
+/* A workflow illustration lets the service story read at a glance without
+   turning it into an implementation snippet. */
+.workflowSection {
+  padding: clamp(72px, 8vw, 120px) 0;
+  background: var(--bg);
+}
+
+.workflowInner {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.62fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 76px);
+}
+
+.workflowInner .codeCopy h2 {
+  max-width: 13ch;
+}
+
+.workflowInner .codeCopy p {
+  max-width: 48ch;
+}
+
+.workflowFigure {
+  --workflow-paper: color-mix(in srgb, var(--service-tint) 40%, var(--bg));
+  --workflow-ink: var(--fg);
+  --workflow-muted: color-mix(in srgb, var(--fg) 68%, transparent);
+  --workflow-accent: var(--chart-tint-1);
+  display: grid;
+  min-width: 0;
+  gap: 24px;
+  margin: 0;
+  padding: clamp(22px, 3vw, 36px);
+  background: var(--workflow-paper);
+  color: var(--workflow-ink);
+}
+
+.workflowFigureHeader p {
+  margin: 0 0 8px;
+  color: var(--workflow-muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.workflowFigureHeader h3 {
+  max-width: 24ch;
+  margin: 0;
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 550;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.workflowSteps {
+  position: relative;
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workflowStep {
+  position: relative;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+  padding-block: 12px;
+}
+
+.workflowStepNumber {
+  display: block;
+  padding-top: 1px;
+  color: var(--workflow-accent);
+  font-size: clamp(28px, 3vw, 38px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 300;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.workflowStepCopy {
+  min-width: 0;
+  padding-top: 2px;
+}
+
+.workflowStepCopy h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.workflowStepCopy p {
+  margin: 3px 0 0;
+  color: var(--workflow-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.workflowFigure[data-appearance="dark"] {
+  --workflow-paper: #151719;
+  --workflow-ink: #fff;
+  --workflow-muted: rgb(255 255 255 / 68%);
+  --workflow-accent: #77e68b;
+}
+
+.workflowFigureFoot {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-top: 8px;
+  color: var(--workflow-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.workflowFootSignal {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--workflow-accent);
 }
 
 .capabilityBlock {
@@ -525,6 +663,37 @@
 
 .capabilityItems li > * {
   width: 100%;
+}
+
+.capabilityTileGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-content: start;
+}
+
+.capabilityTile {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 8px;
+  padding: 20px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--bg) 70%, var(--service-tint));
+}
+
+.capabilityTile h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 550;
+  line-height: 1.3;
+}
+
+.capabilityTile p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 /* ------------------------------------------------------------- code block */
@@ -701,7 +870,7 @@
   align-items: start;
   /* Bring the cards back toward the copy; the old 9vw gap left the right
      column stranded on wide screens. */
-  gap: clamp(28px, 4vw, 64px);
+  gap: clamp(20px, 3vw, 44px);
 }
 
 /* The deck is its own column, so the cards can be read without competing with
@@ -759,9 +928,9 @@
 }
 
 .faqSection {
-  --faq-card-radius: 36px;
-  --faq-contact-radius: 40px;
-  --faq-category-radius: 26px;
+  --faq-card-radius: 42px;
+  --faq-contact-radius: 48px;
+  --faq-category-radius: 30px;
   max-width: 880px;
   margin: 0 auto;
 }
@@ -1410,10 +1579,15 @@
   .engagementInner,
   .useCasesInner,
   .codeInner,
+  .workflowInner,
   .chartInner,
   .heroInnerReverse {
     grid-template-columns: 1fr;
     gap: 36px;
+  }
+
+  .hero[data-hero="pipeline"] .heroInner {
+    grid-template-columns: 1fr;
   }
 
   .heroInnerReverse .heroArtwork {
@@ -1492,6 +1666,7 @@
   .intro,
   .capabilities,
   .codeWrap,
+  .workflowSection,
   .metrics,
   .comparison,
   .engagement,
@@ -1508,6 +1683,10 @@
 
   .statsWrap {
     padding-bottom: 64px;
+  }
+
+  .workflowFigure {
+    padding: 20px;
   }
 
   .sectionHeading h2,
@@ -1554,7 +1733,8 @@
     gap: 14px;
   }
 
-  .capabilityItems {
+  .capabilityItems,
+  .capabilityTileGrid {
     grid-template-columns: 1fr;
     gap: 8px;
   }

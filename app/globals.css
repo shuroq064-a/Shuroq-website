@@ -665,6 +665,16 @@ img { max-width: 100%; display: block; }
   color: var(--nav-fg);
 }
 
+/* Standalone links (notably Home) carry fixed dark utility classes in the
+   motion-menu primitive. Keep them in sync with the measured glass tone. */
+.nav-glass [data-slot="navigation-menu-link"],
+.nav-glass [data-slot="navigation-menu-link"]:hover,
+.nav-glass [data-slot="navigation-menu-link"]:focus-visible,
+.nav-glass [data-slot="navigation-menu-link"][data-active="true"] {
+  color: var(--nav-fg);
+  transition: color 0.35s ease;
+}
+
 .nav-logo { font-weight: 700; font-size: 20px; letter-spacing: -0.26px; }
 .nav-links { display: flex; gap: 24px; align-items: center; }
 .nav-links a { font-size: 16px; font-weight: 330; letter-spacing: -0.14px; }

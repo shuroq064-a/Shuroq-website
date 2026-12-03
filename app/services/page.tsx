@@ -245,9 +245,9 @@ export default function ServicesPage() {
             <Link href="/contact/" className="btn btn-pill btn-black">
               Talk to our team
             </Link>
-            <a href="#service-catalog" className={styles.secondaryAction}>
+            <Link href="#service-catalog" className={styles.secondaryAction}>
               Explore our services <span aria-hidden="true">↓</span>
-            </a>
+            </Link>
           </div>
         </div>
       </section>

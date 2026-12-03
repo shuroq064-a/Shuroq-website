@@ -6,7 +6,6 @@ import { ActivityHeatmap } from "@/components/arc/activity-heatmap/activity-heat
 import { Badge } from "@/components/arc/badge/badge";
 import { BarChart } from "@/components/arc/bar-chart/bar-chart";
 import { Card } from "@/components/arc/card/card";
-import { CodeBlock } from "@/components/arc/code-block/code-block";
 import { ComparisonTable } from "@/components/arc/blocks/comparison-table/comparison-table";
 import { CtaSection } from "@/components/arc/blocks/cta-section/cta-section";
 import { FaqSection } from "@/components/arc/blocks/faq-section/faq-section";
@@ -37,6 +36,7 @@ import { ServiceIcon } from "./service-icons";
 import { SlopeFigure } from "./slope-figure";
 import { ToolsChipFilter } from "./tools-chip-filter";
 import { UseCaseDeck } from "./use-case-deck";
+import { ServiceWorkflowFigure, type ServiceWorkflowKind } from "./service-workflow-figure";
 import styles from "./platform-service-page.module.css";
 
 /**
@@ -205,24 +205,35 @@ function ServiceSection({
                     <p>{capability.description}</p>
                     <p>{capability.detail}</p>
                   </div>
-                  <ul className={styles.capabilityItems}>
-                    {capability.items.map((item) => (
-                      <li key={item.title}>
-                        <Card
-                          title={item.title}
-                          description={item.description}
-                          details={
-                            <p>
-                              Delivered as part of{" "}
-                              {capability.title.toLowerCase()}, with the
-                              configuration, the runbook and the handover
-                              included in the same stage.
-                            </p>
-                          }
-                        />
-                      </li>
-                    ))}
-                  </ul>
+                  {service.slug === "platform-engineering" ? (
+                    <div className={styles.capabilityTileGrid}>
+                      {capability.items.map((item) => (
+                        <article className={styles.capabilityTile} key={item.title}>
+                          <h4>{item.title}</h4>
+                          <p>{item.description}</p>
+                        </article>
+                      ))}
+                    </div>
+                  ) : (
+                    <ul className={styles.capabilityItems}>
+                      {capability.items.map((item) => (
+                        <li key={item.title}>
+                          <Card
+                            title={item.title}
+                            description={item.description}
+                            details={
+                              <p>
+                                Delivered as part of{" "}
+                                {capability.title.toLowerCase()}, with the
+                                configuration, the runbook and the handover
+                                included in the same stage.
+                              </p>
+                            }
+                          />
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </TabsContent>
               ))}
             </Tabs>
@@ -372,7 +383,7 @@ function ServiceSection({
             <div className={styles.catalogPanel}>
               <TreeView
                 nodes={nodes}
-                defaultExpandedIds={catalog.roots.map((root) => root.id)}
+                defaultExpandedIds={[]}
                 aria-label={`${catalog.title} — ${service.title}`}
               />
             </div>
@@ -503,26 +514,25 @@ function ServiceSection({
       );
     }
 
-    /* ------------------------------------------------------------- code */
-    case "code":
+    /* ---------------------------------------------------------- workflow */
+    case "workflow": {
+      const kind: ServiceWorkflowKind = service.slug === "platform-engineering"
+        ? "golden-path"
+        : service.slug === "devsec-ops"
+          ? "security"
+          : "delivery";
       return (
-        <section className={styles.codeWrap} aria-labelledby={`${service.slug}-code`}>
-          <div className={`container ${styles.codeInner}`}>
+        <section className={styles.workflowSection} aria-labelledby={`${service.slug}-workflow`}>
+          <div className={`container ${styles.workflowInner}`}>
             <div className={styles.codeCopy}>
-              <h2 id={`${service.slug}-code`}>Shape, not just scripts</h2>
+              <h2 id={`${service.slug}-workflow`}>A dependable path from idea to production</h2>
               <p>{service.code.caption}</p>
             </div>
-            <div className={styles.codeBlock}>
-              <CodeBlock
-                code={service.code.code}
-                filename={service.code.filename}
-                language={service.code.language}
-                maxLines={26}
-              />
-            </div>
+            <ServiceWorkflowFigure kind={kind} description={service.code.caption} />
           </div>
         </section>
       );
+    }
 
     /* -------------------------------------------------------- metric cards */
     case "metrics":
@@ -1043,6 +1053,7 @@ function ServiceSection({
                 title="Delivery plan"
                 doneTitle={checklist.doneTitle}
                 steps={checklist.steps}
+                className={styles.devsecChecklist}
               />
             </div>
           </div>

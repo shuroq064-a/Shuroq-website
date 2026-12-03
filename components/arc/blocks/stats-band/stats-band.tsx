@@ -124,7 +124,7 @@ function Trend({ values }: { values: number[] }) {
 function Uptime({ days }: { days: number[] }) {
   return <div className={styles.bars} data-dense="">
     {days.map((uptime, index) => <span key={index} className={styles.bar} data-ink={uptime < 100 ? "" : undefined}
-      style={{ "--j": index / days.length, "--h": Math.min(1, Math.max(.3, 1 - (100 - uptime) * .7)) } as CSSProperties} />)}
+      style={{ "--bar-delay": `${(index / Math.max(1, days.length - 1)) * 420}ms`, "--h": Math.min(1, Math.max(.3, 1 - (100 - uptime) * .7)) } as CSSProperties} />)}
   </div>;
 }
 
@@ -133,7 +133,7 @@ function Distribution({ bins, max, marker }: { bins: number[]; max: number; mark
   const width = max / bins.length;
   return <div className={styles.bars}>
     {bins.map((count, index) => <span key={index} className={styles.bar} data-ink={index * width < marker ? "" : undefined}
-      style={{ "--j": index / bins.length, "--h": Math.max(.04, count / peak) } as CSSProperties} />)}
+      style={{ "--bar-delay": `${(index / Math.max(1, bins.length - 1)) * 420}ms`, "--h": Math.max(.04, count / peak) } as CSSProperties} />)}
   </div>;
 }
 
@@ -193,7 +193,9 @@ export const StatsBand = forwardRef<HTMLElement, StatsBandProps>(function StatsB
 }, ref) {
   const id = useId();
   const list = useRef<HTMLDListElement>(null);
-  const inView = useInView(list, { once: true, amount: .4 });
+  // A four-stat band can be taller than a phone viewport. Start counting as
+  // soon as a useful part of the grid is visible instead of waiting for 40%.
+  const inView = useInView(list, { once: true, amount: .12 });
   const reduced = useReducedMotionSafe();
   const withVisuals = stats.some(stat => stat.visual);
   return <section ref={ref} className={[styles.band, className].filter(Boolean).join(" ")} data-layout={layout} data-in-view={inView || reduced ? "" : undefined}
@@ -204,7 +206,7 @@ export const StatsBand = forwardRef<HTMLElement, StatsBandProps>(function StatsB
         {description && <p className={styles.description}>{description}</p>}
       </header>}
       <dl ref={list} className={styles.stats} data-count={Math.min(stats.length, 4)} data-visuals={withVisuals ? "" : undefined}
-        style={{ "--count": Math.min(stats.length, 4), "--draw": `${Math.round(duration * 420)}ms` } as CSSProperties}>
+         style={{ "--count": Math.min(stats.length, 4), "--draw": `${Math.round(Math.min(duration * 360, 600))}ms` } as CSSProperties}>
         {stats.map((stat, index) => <div key={`${stat.label}-${index}`} className={styles.stat} style={{ "--i": index, "--stat-ink": palette?.length ? palette[index % palette.length] : undefined } as CSSProperties}
           tabIndex={stat.context ? 0 : undefined} data-context={stat.context && stat.detail ? "" : undefined}>
           <dt className={styles.label}>{stat.label}</dt>

@@ -244,7 +244,6 @@ export default function Home() {
       <section className="section" style={{ paddingBottom: 0 }}>
         <div className="container">
           <div style={{ textAlign: "center", marginBottom: 24 }}>
-            <div className="mono-label" style={{ marginBottom: 16 }}>Our Services</div>
             <h2 className="section-title">Our Services</h2>
           </div>
         </div>

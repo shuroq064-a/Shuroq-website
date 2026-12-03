@@ -16,6 +16,8 @@ export function SmoothScroll() {
     const lenis = new Lenis({
       autoRaf: true,
       duration: 3,
+      // Lenis prevents native anchor clicks unless this is enabled.
+      anchors: true,
       orientation: "vertical",
       gestureOrientation: "vertical",
       smoothWheel: true,

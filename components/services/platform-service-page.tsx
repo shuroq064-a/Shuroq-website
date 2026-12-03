@@ -8,7 +8,7 @@ import {
   type SiteFooterColumn,
   type SiteFooterLink,
 } from "@/components/arc/blocks/site-footer/site-footer";
-import { CodeBlock } from "@/components/arc/code-block/code-block";
+import { ServiceWorkflowFigure } from "./service-workflow-figure";
 
 import type { PlatformServiceData } from "./platform-service-content";
 import { ServiceSections } from "./service-sections";
@@ -119,23 +119,20 @@ function ServiceHero({ service }: { service: PlatformServiceData }) {
     );
   }
 
-  if (service.heroVariant === "panel") {
+  if (service.heroVariant === "pipeline") {
     return (
       <section
         className={styles.hero}
-        data-hero="panel"
+        data-hero="pipeline"
         aria-labelledby={`${service.slug}-title`}
       >
         <div className={`container ${styles.heroInner}`}>
           {copy}
-          <div className={styles.heroPanel}>
-            <CodeBlock
-              code={service.code.code}
-              filename={service.code.filename}
-              language={service.code.language}
-              maxLines={16}
-            />
-          </div>
+          <ServiceWorkflowFigure
+            kind="delivery"
+            description={service.code.caption}
+            appearance="dark"
+          />
         </div>
       </section>
     );

@@ -14,9 +14,9 @@ import { rubricRoles } from "./skill-rubrics-content";
  */
 const roleColors = [
   "var(--data-blue)",
-  "var(--data-teal)",
-  "var(--data-green)",
+  "var(--data-violet)",
   "var(--data-amber)",
+  "var(--data-teal)",
 ] as const;
 
 /**
@@ -43,10 +43,10 @@ export function SkillRubricsWeights() {
 
   // A narrow tile stack needs a deeper stage, or the small tiles lose their
   // labels entirely.
-  const [height, setHeight] = useState(440);
+  const [height, setHeight] = useState(520);
   useEffect(() => {
     const narrow = window.matchMedia("(max-width: 640px)");
-    const apply = () => setHeight(narrow.matches ? 360 : 440);
+    const apply = () => setHeight(narrow.matches ? 420 : 520);
     apply();
     narrow.addEventListener("change", apply);
     return () => narrow.removeEventListener("change", apply);

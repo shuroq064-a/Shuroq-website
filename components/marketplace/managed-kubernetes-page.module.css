@@ -258,6 +258,7 @@
   --surface-muted: color-mix(in srgb, var(--tint-sand) 68%, var(--bg));
   padding: clamp(80px, 9vw, 136px) 0;
   background: var(--bg);
+  scroll-margin-top: 96px;
 }
 
 .modelsHead {
@@ -296,6 +297,10 @@
   border-radius: 14px;
   background: color-mix(in srgb, var(--tint-teal) 42%, var(--bg));
   --surface-muted: color-mix(in srgb, var(--tint-teal) 58%, var(--bg));
+  --usage-segment-0: var(--data-blue);
+  --usage-segment-1: var(--data-green);
+  --usage-segment-2: var(--data-violet);
+  --usage-segment-3: var(--data-amber);
 }
 
 .effortNote {

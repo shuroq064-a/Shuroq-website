@@ -113,7 +113,7 @@ export type ServiceSectionKind =
   | "capabilityAccordion"
   | "capabilitySpec"
   | "capabilityColumns"
-  | "code"
+  | "workflow"
   | "metrics"
   | "sparklines"
   | "progress"
@@ -148,7 +148,8 @@ export type ServiceHeroVariant =
   | "centered"
   | "image"
   | "imageLeft"
-  | "panel";
+  | "panel"
+  | "pipeline";
 
 export type ServiceChartLineSeries = {
   key: string;
@@ -364,9 +365,9 @@ export const platformServiceDetails: Record<string, PlatformServiceData> = {
     sections: [
       "highlights",
       "stats",
-      "capabilityCards",
+      "capabilityTabs",
       "catalog",
-      "code",
+      "workflow",
       "metrics",
       "engagement",
       "approach",
@@ -941,7 +942,7 @@ spec:
     image: "/images/services/generated/automation-workflow.webp",
     imageAlt:
       "A continuous delivery pipeline moving a change from commit to production through gated stages",
-    heroVariant: "panel",
+    heroVariant: "pipeline",
     sections: [
       "highlights",
       "barChart",
@@ -2152,7 +2153,7 @@ data:
       "capabilitySpec",
       "donut",
       "waffle",
-      "code",
+      "workflow",
       "comparison",
       "toolChips",
       "faq",

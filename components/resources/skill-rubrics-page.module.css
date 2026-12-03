@@ -252,6 +252,7 @@
 .rubrics {
   padding: clamp(80px, 9vw, 136px) 0;
   background: var(--bg);
+  scroll-margin-top: 96px;
 }
 
 .rubricsHead {

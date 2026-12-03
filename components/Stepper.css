@@ -120,9 +120,9 @@
 }
 
 .stepper__badge[data-status='complete'] {
-  background: var(--stepper-solid);
+  background: var(--stepper-complete);
   box-shadow: none;
-  color: var(--stepper-solid-ink);
+  color: var(--stepper-complete-ink);
 }
 
 .stepper__glyph,
