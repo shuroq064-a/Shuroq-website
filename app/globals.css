@@ -665,12 +665,13 @@ img { max-width: 100%; display: block; }
   color: var(--nav-fg);
 }
 
-/* Standalone links (notably Home) carry fixed dark utility classes in the
-   motion-menu primitive. Keep them in sync with the measured glass tone. */
-.nav-glass [data-slot="navigation-menu-link"],
-.nav-glass [data-slot="navigation-menu-link"]:hover,
-.nav-glass [data-slot="navigation-menu-link"]:focus-visible,
-.nav-glass [data-slot="navigation-menu-link"][data-active="true"] {
+/* Home carries fixed dark utility classes in the motion-menu primitive. Keep
+   that standalone link in sync with the glass tone without recoloring links
+   inside the white dropdown panels. */
+.nav-glass [data-slot="navigation-menu-item"][data-value="home"] [data-slot="navigation-menu-link"],
+.nav-glass [data-slot="navigation-menu-item"][data-value="home"] [data-slot="navigation-menu-link"]:hover,
+.nav-glass [data-slot="navigation-menu-item"][data-value="home"] [data-slot="navigation-menu-link"]:focus-visible,
+.nav-glass [data-slot="navigation-menu-item"][data-value="home"] [data-slot="navigation-menu-link"][data-active="true"] {
   color: var(--nav-fg);
   transition: color 0.35s ease;
 }
