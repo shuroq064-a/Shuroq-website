@@ -707,6 +707,17 @@ img { max-width: 100%; display: block; }
   outline-offset: 2px;
 }
 
+/* These two rules live outside Tailwind's layers, so the unlayered
+   `display` above outranks the `lg:hidden` utility and the button stays on
+   the bar at desktop widths. Hide both explicitly from the lg breakpoint
+   up: the bar of five menus is the desktop menu, the hamburger is not. */
+@media (min-width: 1024px) {
+  .mobile-menu-btn,
+  .mobile-menu {
+    display: none;
+  }
+}
+
 /* The mobile menu is the same menu as the bar, laid out down the page: the
    same white panel, the same rows, the same chevron, the same links. It
    hangs from the glass pill rather than replacing it, so the bar the
