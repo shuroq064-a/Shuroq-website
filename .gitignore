@@ -54,7 +54,6 @@ DEEPAI-OPENCODE-INTEGRATION.md
 # docs stay local; only README.md is published in the repository
 *.md
 !README.md
-!DEPLOYMENT.md
 
 # editor / local agent folders (keep on disk, not in git)
 .vscode/
