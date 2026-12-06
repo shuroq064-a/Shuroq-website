@@ -55,6 +55,7 @@ DEEPAI-OPENCODE-INTEGRATION.md
 *.md
 !README.md
 !DEPLOYMENT.md
+!main2homepage-deploy.md
 
 # editor / local agent folders (keep on disk, not in git)
 .vscode/
