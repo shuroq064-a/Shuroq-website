@@ -1,3 +1,5 @@
+import { withBasePath } from "@/lib/base-path";
+
 import { ArrowUpRight } from "lucide-react";
 
 import SiteNav from "@/components/nav/site-nav";
@@ -62,7 +64,7 @@ export function ServiceHero({
             <a href="#services" className="btn btn-pill btn-white">
               What we do
             </a>
-            <a href="/contact/" className="btn btn-pill btn-glass-light">
+            <a href={withBasePath("/contact/")} className="btn btn-pill btn-glass-light">
               Talk to us
             </a>
           </div>
@@ -101,7 +103,7 @@ export function ServiceClosing({
             </h2>
           </div>
           <a
-            href={crossLink.href}
+            href={withBasePath(crossLink.href)}
             style={{
               display: "flex",
               alignItems: "flex-start",
@@ -139,7 +141,7 @@ export function ServiceClosing({
             {cta.text}
           </p>
           <div style={{ marginTop: 32 }}>
-            <a href="/contact/" className="btn btn-pill btn-white">
+            <a href={withBasePath("/contact/")} className="btn btn-pill btn-white">
               Contact Us
             </a>
           </div>
@@ -164,8 +166,8 @@ export function ServiceClosing({
       >
         <AnimatedFooter
           headingLines={["Shuroq"]}
-          leftImage="/animated-footer/hand-left.jpg"
-          rightImage="/animated-footer/hand-right.jpg"
+          leftImage={withBasePath("/animated-footer/hand-left.jpg")}
+          rightImage={withBasePath("/animated-footer/hand-right.jpg")}
           columns={80}
           cellSize={20}
           fontSize={18}

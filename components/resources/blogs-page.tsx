@@ -1,3 +1,5 @@
+import { withBasePath } from "@/lib/base-path";
+
 import { AnimatedFooter } from "@/components/unlumen-ui/animated-footer";
 import { SiteFooter } from "@/components/arc/blocks/site-footer/site-footer";
 import { NewsletterSignup } from "@/components/arc/blocks/newsletter-signup/newsletter-signup";
@@ -95,8 +97,8 @@ export default function BlogsPage() {
       <section className={styles.animatedFooter} aria-label="Shuroq closing hands animation">
         <AnimatedFooter
           headingLines={["Shuroq"]}
-          leftImage="/animated-footer/hand-left.jpg"
-          rightImage="/animated-footer/hand-right.jpg"
+          leftImage={withBasePath("/animated-footer/hand-left.jpg")}
+          rightImage={withBasePath("/animated-footer/hand-right.jpg")}
           background="#000"
           textColor="#fff"
           handWidth="clamp(200px, 25vw, 360px)"

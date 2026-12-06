@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Check } from "lucide-react";
 import { Button } from "../../button/button";
 import { BrandIcon, BrandWordmark } from "@/components/brand/brand";
+import { withBasePath } from "@/lib/base-path";
 import SegmentedControl from "../../segmented-control/segmented-control";
 import { motionTokens } from "../../lib/motion-tokens";
 import styles from "./site-footer.module.css";
@@ -71,7 +72,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 function FooterLink({ link, onNavigate, className }: { link: SiteFooterLink; onNavigate?: (link: SiteFooterLink) => void; className?: string }) {
   const content = <>{link.label}{link.external && <ArrowUpRight className={styles.external} size={13} strokeWidth={2} aria-hidden="true" />}</>;
   const onClick = () => onNavigate?.(link);
-  if (link.href) return <a className={className ?? styles.link} href={link.href} onClick={onClick} {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{content}</a>;
+  if (link.href) return <a className={className ?? styles.link} href={withBasePath(link.href)} onClick={onClick} {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{content}</a>;
   return <button type="button" className={className ?? styles.link} onClick={onClick}>{content}</button>;
 }
 
@@ -163,7 +164,7 @@ export const SiteFooter = forwardRef<HTMLElement, SiteFooterProps>(function Site
   const brandNode = <FooterLink link={{ label: brand.name, href: brand.href }} onNavigate={onNavigate} className={styles.brand} />;
   const wordmarkNode = brand.wordmark === null ? brandNode : (
     <a
-      href={brand.href ?? "/"}
+      href={withBasePath(brand.href ?? "/")}
       className={styles.brand}
       aria-label={brand.name}
       onClick={() => onNavigate?.({ label: brand.name, href: brand.href })}
@@ -173,7 +174,7 @@ export const SiteFooter = forwardRef<HTMLElement, SiteFooterProps>(function Site
   );
   const brandWithMark = <span className={styles.brandRow}>{brand.mark ?? <BrandIcon />}{wordmarkNode}</span>;
   const statusNode = status && (status.href
-    ? <a className={styles.status} href={status.href} data-tone={status.tone ?? "success"} onClick={() => onNavigate?.({ label: status.label, href: status.href })}><span className={styles.statusDot} aria-hidden="true" />{status.label}</a>
+    ? <a className={styles.status} href={withBasePath(status.href)} data-tone={status.tone ?? "success"} onClick={() => onNavigate?.({ label: status.label, href: status.href })}><span className={styles.statusDot} aria-hidden="true" />{status.label}</a>
     : <button type="button" className={styles.status} data-tone={status.tone ?? "success"} onClick={() => onNavigate?.({ label: status.label })}><span className={styles.statusDot} aria-hidden="true" />{status.label}</button>);
   const socialNode = socials.length > 0 && <ul className={styles.inline} aria-label="Social">{socials.map(link => <li key={link.label}><FooterLink link={link} onNavigate={onNavigate} /></li>)}</ul>;
   const legalRow = <div className={styles.bottom}>

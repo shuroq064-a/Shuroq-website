@@ -10,6 +10,7 @@ import AnimatedCounter from "../../animated-counter/animated-counter";
 import SegmentedControl from "../../segmented-control/segmented-control";
 import { Switch } from "../../switch/switch";
 import { motionTokens } from "../../lib/motion-tokens";
+import { withBasePath } from "@/lib/base-path";
 import { newsletterCopy, newsletterPublication, newsletterReaders } from "./newsletter-signup-data";
 import type { NewsletterIssue, NewsletterPublication } from "./newsletter-signup-data";
 import styles from "./newsletter-signup.module.css";
@@ -247,7 +248,7 @@ export const NewsletterSignup = forwardRef<HTMLElement, NewsletterSignupProps>(f
   };
 
   const doneText = "Check your inbox to confirm.";
-  const note = <>{privacyNote}{privacyLink && <> <a className={styles.link} href={privacyLink.href}>{privacyLink.label}</a></>}</>;
+  const note = <>{privacyNote}{privacyLink && <> <a className={styles.link} href={withBasePath(privacyLink.href)}>{privacyLink.label}</a></>}</>;
   // Plain copies of the note and the confirmation, used only to reserve the line's height.
   const measures = [<>{privacyNote}{privacyLink && ` ${privacyLink.label}`}</>, `${doneText} Use a different email`, MESSAGES.empty, MESSAGES.format, MESSAGES.failed];
   const form = <form className={styles.form} onSubmit={submit} noValidate aria-label={title ?? copy.title}>

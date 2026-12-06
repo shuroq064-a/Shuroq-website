@@ -1,3 +1,5 @@
+import { withBasePath } from "@/lib/base-path";
+
 export type ServiceDetailData = {
   slug: string;
   title: string;
@@ -20,7 +22,7 @@ export const serviceDetails: Record<string, ServiceDetailData> = {
     title: "Products built for work",
     description:
       "From enterprise platforms to new digital products, Shuroq helps teams modernize essential systems and turn complex needs into dependable technology.",
-    image: "/images/services/generated/product-engineering.svg",
+    image: withBasePath("/images/services/generated/product-engineering.svg"),
     imageAlt: "Layered digital product interface being assembled from modular components",
     capabilitiesTitle: "Build what the work needs",
     capabilitiesIntro:
@@ -81,7 +83,7 @@ export const serviceDetails: Record<string, ServiceDetailData> = {
     title: "Quality for every release",
     description:
       "Quality engineering brings testing, risk reduction, and user needs into the full software lifecycle—not just the final check before launch.",
-    image: "/images/services/generated/assurance-quality.svg",
+    image: withBasePath("/images/services/generated/assurance-quality.svg"),
     imageAlt: "Precision inspection instrument testing a circuit board, representing software quality engineering",
     capabilitiesTitle: "Test the things that matter",
     capabilitiesIntro:
@@ -147,7 +149,7 @@ export const serviceDetails: Record<string, ServiceDetailData> = {
     title: "Make complex work flow",
     description:
       "Connect teams, tools, and workflows with practical automation—from software delivery pipelines and infrastructure to repeatable business processes.",
-    image: "/images/services/generated/automation-workflow.webp",
+    image: withBasePath("/images/services/generated/automation-workflow.webp"),
     imageAlt: "A precise robotic arm guiding a component along an automated path",
     capabilitiesTitle: "Automate across the operation",
     capabilitiesIntro:
@@ -213,7 +215,7 @@ export const serviceDetails: Record<string, ServiceDetailData> = {
     title: "Data teams can trust",
     description:
       "Build the pipelines, platforms, and reporting foundations that turn scattered business data into information teams can use with confidence.",
-    image: "/images/services/generated/data-analytics-insight.webp",
+    image: withBasePath("/images/services/generated/data-analytics-insight.webp"),
     imageAlt: "Connected data points and flowing paths representing a unified data ecosystem",
     capabilitiesTitle: "A trusted data foundation",
     capabilitiesIntro:

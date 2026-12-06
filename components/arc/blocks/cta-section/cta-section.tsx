@@ -7,6 +7,7 @@ import { ArrowRight, Check, X } from "lucide-react";
 import { Button } from "../../button/button";
 import SegmentedControl from "../../segmented-control/segmented-control";
 import { motionTokens } from "../../lib/motion-tokens";
+import { withBasePath } from "@/lib/base-path";
 import { ctaCopy, ctaFaces, ctaSetup, type CtaAction } from "./cta-section-data";
 import styles from "./cta-section.module.css";
 
@@ -42,7 +43,7 @@ const standard = [...motionTokens.ease.standard] as Bezier;
 function Action({ action, variant, size = "lg", arrow }: { action: CtaAction; variant: "primary" | "secondary"; size?: "sm" | "md" | "lg"; arrow?: boolean }) {
   const [confirmed, setConfirmed] = useState(false);
   if (action.href) {
-    return <a className={styles.linkAction} data-variant={variant} data-size={size} href={action.href}>
+    return <a className={styles.linkAction} data-variant={variant} data-size={size} href={withBasePath(action.href)}>
       {action.label}{arrow && <ArrowRight className={styles.arrow} size={16} strokeWidth={2} aria-hidden="true" />}
     </a>;
   }

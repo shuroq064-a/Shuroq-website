@@ -1,3 +1,5 @@
+import { withBasePath } from "@/lib/base-path";
+
 import type { LogoMarqueeBrand } from "@/components/arc/blocks/logo-marquee/logo-marquee";
 
 /**
@@ -7,7 +9,7 @@ import type { LogoMarqueeBrand } from "@/components/arc/blocks/logo-marquee/logo
  */
 const mark = (name: string, file: string): LogoMarqueeBrand => ({
   name,
-  icon: `/icons/${file}.svg`,
+  icon: withBasePath(`/icons/${file}.svg`),
 });
 
 export const overviewStack: LogoMarqueeBrand[] = [

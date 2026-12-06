@@ -1,14 +1,22 @@
 import type { NextConfig } from "next";
 import { wgslTurbopackRule } from "@vgpu/wgsl/next";
 
-// GitHub Pages builds a static site with PAGES_EXPORT=1. The site is published
-// from the user site repo (shuroq064-a.github.io), so it is served from the
-// domain root and needs no basePath. Vercel builds keep the normal output.
+// GitHub Pages builds a static site with PAGES_EXPORT=1.
+//
+// A GitHub Pages *project* site (shuroq064-a/Shuroqq) is served from a
+// sub-path instead of the domain root, so NEXT_PUBLIC_BASE_PATH carries that
+// prefix ("/Shuroqq"). Next.js inlines it into the client bundle, so it must
+// be set at build time. It is empty for the domain-root deployments (Vercel
+// and the shuroq064-a.github.io user site), which need no basePath.
 const isPagesExport = process.env.PAGES_EXPORT === "1";
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 const nextConfig: NextConfig = {
   /* config options here */
   ...(isPagesExport ? { output: "export" as const } : {}),
+  // Serve the site under a sub-path when one is configured (GitHub Pages
+  // project sites). Empty for the domain-root deployments.
+  ...(basePath ? { basePath } : {}),
   // PPR/partial prefetching need a server; static export must opt out.
   cacheComponents: !isPagesExport,
   partialPrefetching: !isPagesExport,

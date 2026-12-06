@@ -1,3 +1,5 @@
+import { withBasePath } from "@/lib/base-path";
+
 import Image from "next/image";
 import Link from "next/link";
 
@@ -19,7 +21,7 @@ export function BrandIcon({ className = "", source = "png" }: { className?: stri
   const jpg = source === "jpg";
   return (
     <Image
-      src={jpg ? "/branding/brand-icon.jpg" : "/branding/brand-icon.png"}
+      src={jpg ? withBasePath("/branding/brand-icon.jpg") : withBasePath("/branding/brand-icon.png")}
       alt=""
       aria-hidden="true"
       width={jpg ? 343 : 248}
@@ -32,7 +34,7 @@ export function BrandIcon({ className = "", source = "png" }: { className?: stri
 export function BrandWordmark({ className = "" }: { className?: string }) {
   return (
     <Image
-      src="/branding/brand-logo.png"
+      src={withBasePath("/branding/brand-logo.png")}
       alt="Shuroq — Tech Redefined"
       width={756}
       height={255}

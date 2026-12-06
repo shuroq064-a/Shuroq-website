@@ -1,3 +1,5 @@
+import { withBasePath } from "@/lib/base-path";
+
 import { BrandIcon } from "@/components/brand/brand";
 import type { Metadata } from "next";
 import SiteNav from "@/components/nav/site-nav";
@@ -75,15 +77,15 @@ const footerSocials: SiteFooterLink[] = [
 const footerBrandMark = <BrandIcon />;
 
 const whyWork: CarouselSlide[] = [
-  { src: "/images/careers/career-1.png", alt: "Life at Shuroq" },
-  { src: "/images/careers/career-2.png", alt: "Life at Shuroq" },
-  { src: "/images/careers/career-3.png", alt: "Life at Shuroq" },
-  { src: "/images/careers/career-4.png", alt: "Life at Shuroq" },
-  { src: "/images/careers/career-5.png", alt: "Life at Shuroq" },
-  { src: "/images/careers/career-6.png", alt: "Life at Shuroq" },
-  { src: "/images/careers/career-7.png", alt: "Life at Shuroq" },
-  { src: "/images/careers/career-8.png", alt: "Life at Shuroq" },
-  { src: "/images/careers/career-9.png", alt: "Life at Shuroq" },
+  { src: withBasePath("/images/careers/career-1.png"), alt: "Life at Shuroq" },
+  { src: withBasePath("/images/careers/career-2.png"), alt: "Life at Shuroq" },
+  { src: withBasePath("/images/careers/career-3.png"), alt: "Life at Shuroq" },
+  { src: withBasePath("/images/careers/career-4.png"), alt: "Life at Shuroq" },
+  { src: withBasePath("/images/careers/career-5.png"), alt: "Life at Shuroq" },
+  { src: withBasePath("/images/careers/career-6.png"), alt: "Life at Shuroq" },
+  { src: withBasePath("/images/careers/career-7.png"), alt: "Life at Shuroq" },
+  { src: withBasePath("/images/careers/career-8.png"), alt: "Life at Shuroq" },
+  { src: withBasePath("/images/careers/career-9.png"), alt: "Life at Shuroq" },
 ];
 
 const steps = [
@@ -160,7 +162,7 @@ export default function CareersPage() {
             >
               Apply now
             </a>
-            <a href="/about/" className="btn btn-pill btn-glass-dark">
+            <a href={withBasePath("/about/")} className="btn btn-pill btn-glass-dark">
               About Shuroq
             </a>
           </div>
@@ -245,7 +247,7 @@ export default function CareersPage() {
             category="Careers"
             date="Open"
             href="mailto:hr-team@shuroq.com?subject=Application"
-            image="/images/careers/how-to-apply.png"
+            image={withBasePath("/images/careers/how-to-apply.png")}
             imageAlt="Shuroq team collaborating around a table"
             title="Send your resume to hr-team@shuroq.com"
             cta="Send your resume"
@@ -272,7 +274,7 @@ export default function CareersPage() {
             future.
           </p>
           <div style={{ marginTop: 32 }}>
-            <a href="/contact/" className="btn btn-pill btn-white">
+            <a href={withBasePath("/contact/")} className="btn btn-pill btn-white">
               Contact Us
             </a>
           </div>
@@ -297,8 +299,8 @@ export default function CareersPage() {
       >
         <AnimatedFooter
           headingLines={["Shuroq"]}
-          leftImage="/animated-footer/hand-left.jpg"
-          rightImage="/animated-footer/hand-right.jpg"
+          leftImage={withBasePath("/animated-footer/hand-left.jpg")}
+          rightImage={withBasePath("/animated-footer/hand-right.jpg")}
           columns={80}
           cellSize={20}
           fontSize={18}

@@ -1,3 +1,5 @@
+import { withBasePath } from "@/lib/base-path";
+
 import { BrandIcon } from "@/components/brand/brand";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -72,7 +74,7 @@ const footerSocials: SiteFooterLink[] = [
 const services = [
   {
     id: "product-engineering",
-    image: "/images/services/generated/product-engineering.svg",
+    image: withBasePath("/images/services/generated/product-engineering.svg"),
     imageWidth: 640,
     imageHeight: 800,
     imageAlt: "Modern product engineering service poster",
@@ -94,7 +96,7 @@ const services = [
   },
   {
     id: "assurance",
-    image: "/images/services/generated/assurance-devsecops.webp",
+    image: withBasePath("/images/services/generated/assurance-devsecops.webp"),
     imageWidth: 768,
     imageHeight: 960,
     imageAlt: "Abstract layered planes protecting a bright center, representing software assurance and security",
@@ -114,7 +116,7 @@ const services = [
   },
   {
     id: "automation",
-    image: "/images/services/generated/intelligent-automation.webp",
+    image: withBasePath("/images/services/generated/intelligent-automation.webp"),
     imageWidth: 768,
     imageHeight: 960,
     imageAlt: "Robotic arm guiding components along a precise automated path",
@@ -131,7 +133,7 @@ const services = [
   },
   {
     id: "data-analytics",
-    image: "/images/services/generated/data-analytics.webp",
+    image: withBasePath("/images/services/generated/data-analytics.webp"),
     imageWidth: 768,
     imageHeight: 960,
     imageAlt: "Connected data points and flowing light paths representing analytics",
@@ -148,7 +150,7 @@ const services = [
   },
   {
     id: "delivery",
-    image: "/images/services/generated/platform-cicd.webp",
+    image: withBasePath("/images/services/generated/platform-cicd.webp"),
     imageWidth: 768,
     imageHeight: 960,
     imageAlt: "Organized server rack and modular deployment blocks representing platform engineering and CI/CD",
@@ -165,7 +167,7 @@ const services = [
   },
   {
     id: "reliability",
-    image: "/images/services/generated/site-reliability.webp",
+    image: withBasePath("/images/services/generated/site-reliability.webp"),
     imageWidth: 768,
     imageHeight: 960,
     imageAlt: "Resilient bridge structure spanning a deep gap, representing dependable infrastructure",
@@ -266,7 +268,7 @@ export default function ServicesPage() {
             {services.map((service) => (
               <a
                 key={service.id}
-                href={detailRoutes[service.id] ?? `#${service.id}`}
+                href={withBasePath(detailRoutes[service.id] ?? `#${service.id}`)}
               >
                 {service.title}
               </a>
@@ -379,8 +381,8 @@ export default function ServicesPage() {
       <section className={styles.animatedFooter} aria-label="Shuroq closing footer">
         <AnimatedFooter
           headingLines={["Shuroq"]}
-          leftImage="/animated-footer/hand-left.jpg"
-          rightImage="/animated-footer/hand-right.jpg"
+          leftImage={withBasePath("/animated-footer/hand-left.jpg")}
+          rightImage={withBasePath("/animated-footer/hand-right.jpg")}
           background="#000"
           textColor="#fff"
           columns={80}

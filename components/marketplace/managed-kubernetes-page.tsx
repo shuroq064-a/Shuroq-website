@@ -1,3 +1,5 @@
+import { withBasePath } from "@/lib/base-path";
+
 import Link from "next/link";
 
 import SiteNav from "@/components/nav/site-nav";
@@ -312,8 +314,8 @@ export default function ManagedKubernetesPage() {
       <section className={styles.animatedFooter} aria-label="Shuroq closing hands animation">
         <AnimatedFooter
           headingLines={["Shuroq"]}
-          leftImage="/animated-footer/hand-left.jpg"
-          rightImage="/animated-footer/hand-right.jpg"
+          leftImage={withBasePath("/animated-footer/hand-left.jpg")}
+          rightImage={withBasePath("/animated-footer/hand-right.jpg")}
           background="#000"
           textColor="#fff"
           handWidth="clamp(200px, 25vw, 360px)"

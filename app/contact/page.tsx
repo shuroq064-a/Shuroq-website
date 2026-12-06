@@ -1,3 +1,5 @@
+import { withBasePath } from "@/lib/base-path";
+
 import { BrandIcon } from "@/components/brand/brand";
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
@@ -204,8 +206,8 @@ export default function ContactPage() {
       >
         <AnimatedFooter
           headingLines={["Shuroq"]}
-          leftImage="/animated-footer/hand-left.jpg"
-          rightImage="/animated-footer/hand-right.jpg"
+          leftImage={withBasePath("/animated-footer/hand-left.jpg")}
+          rightImage={withBasePath("/animated-footer/hand-right.jpg")}
           columns={80}
           cellSize={20}
           fontSize={18}

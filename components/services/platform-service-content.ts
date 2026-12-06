@@ -1,3 +1,5 @@
+import { withBasePath } from "@/lib/base-path";
+
 import type { Stat } from "@/components/arc/blocks/stats-band/stats-band-data";
 
 /**
@@ -358,7 +360,7 @@ export const platformServiceDetails: Record<string, PlatformServiceData> = {
     title: "Platform Engineering",
     subtitle:
       "Building robust internal developer platforms that accelerate engineering velocity.",
-    image: "/images/services/generated/platform-cicd.webp",
+    image: withBasePath("/images/services/generated/platform-cicd.webp"),
     imageAlt:
       "A modular internal developer platform assembling golden paths from reusable components",
     heroVariant: "split",
@@ -939,7 +941,7 @@ spec:
     title: "CI/CD & Dev Experience",
     subtitle:
       "Optimize developer workflows with modern CI/CD pipelines and enhanced developer experience.",
-    image: "/images/services/generated/automation-workflow.webp",
+    image: withBasePath("/images/services/generated/automation-workflow.webp"),
     imageAlt:
       "A continuous delivery pipeline moving a change from commit to production through gated stages",
     heroVariant: "pipeline",
@@ -1557,7 +1559,7 @@ jobs:
     title: "SRE Consultancy",
     subtitle:
       "Build a practical SRE program with SLO frameworks, incident processes, and reliability roadmaps aligned to business priorities.",
-    image: "/images/services/generated/site-reliability.webp",
+    image: withBasePath("/images/services/generated/site-reliability.webp"),
     imageAlt:
       "A reliability control room wall of service health signals with an active error budget gauge",
     heroVariant: "image",
@@ -2143,7 +2145,7 @@ data:
     title: "DevSecOps",
     subtitle:
       "Integrate security controls across the software lifecycle without slowing engineering velocity.",
-    image: "/images/services/generated/assurance-devsecops.webp",
+    image: withBasePath("/images/services/generated/assurance-devsecops.webp"),
     imageAlt:
       "Security controls built into each stage of a delivery pipeline from planning to runtime",
     heroVariant: "centered",
@@ -2754,7 +2756,7 @@ jobs:
     title: "Observability",
     subtitle:
       "Define observability standards and operating models that help teams detect and resolve issues faster.",
-    image: "/images/services/generated/observability.webp",
+    image: withBasePath("/images/services/generated/observability.webp"),
     imageAlt:
       "Connected telemetry surfaces where metrics, logs and traces converge on one service map",
     heroVariant: "imageLeft",

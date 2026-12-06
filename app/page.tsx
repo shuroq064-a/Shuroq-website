@@ -1,3 +1,5 @@
+import { withBasePath } from "@/lib/base-path";
+
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -32,7 +34,7 @@ type Card = {
    rail of two smaller stories on the right. */
 const featuredCards: Card[] = [
   {
-    image: "/images/home/product-engineering.webp",
+    image: withBasePath("/images/home/product-engineering.webp"),
     href: "/product-engineering/",
     alt: "Product engineering: one senior team takes an idea all the way to a shipped product.",
     tag: "Service",
@@ -41,7 +43,7 @@ const featuredCards: Card[] = [
       "Product thinking, platform work and delivery handled by the same senior engineers.",
   },
   {
-    image: "/images/home/cicd-pipelines.webp",
+    image: withBasePath("/images/home/cicd-pipelines.webp"),
     href: "/ci-cd-dev/",
     alt: "CI/CD and developer experience: build, test and release stages running continuously.",
     tag: "Delivery",
@@ -49,7 +51,7 @@ const featuredCards: Card[] = [
     description: "Pipelines reshaped so shipping stays fast, repeatable and low risk.",
   },
   {
-    image: "/images/home/devsecops.webp",
+    image: withBasePath("/images/home/devsecops.webp"),
     href: "/devsec-ops/",
     alt: "DevSecOps: application security monitored and enforced inside the delivery pipeline.",
     tag: "Security",
@@ -60,7 +62,7 @@ const featuredCards: Card[] = [
 
 const serviceCards: Card[] = [
   {
-    image: "/images/home/site-reliability-engineering.webp",
+    image: withBasePath("/images/home/site-reliability-engineering.webp"),
     href: "/sre-consultancy/",
     alt: "Site reliability engineering: a control room running live service health and scaling dashboards.",
     tag: "Service",
@@ -69,7 +71,7 @@ const serviceCards: Card[] = [
       "The runbooks, tooling and on-call discipline that keep critical systems healthy.",
   },
   {
-    image: "/images/home/data-and-analytics.webp",
+    image: withBasePath("/images/home/data-and-analytics.webp"),
     href: "/data-analytics/",
     alt: "Data and analytics: live dashboards turning operational data into decisions.",
     tag: "Data",
@@ -77,7 +79,7 @@ const serviceCards: Card[] = [
     description: "Live data shaped into something your teams can act on this quarter.",
   },
   {
-    image: "/images/home/intelligent-automation.webp",
+    image: withBasePath("/images/home/intelligent-automation.webp"),
     href: "/automate/",
     alt: "Intelligent automation: a robotic production line working through a repeatable workflow.",
     tag: "Automation",
@@ -88,7 +90,7 @@ const serviceCards: Card[] = [
 
 const practiceCards: Card[] = [
   {
-    image: "/images/home/platform-engineering.webp",
+    image: withBasePath("/images/home/platform-engineering.webp"),
     href: "/platformengineering/",
     alt: "Platform engineering: a team diagramming the internal platform their engineers will build on.",
     tag: "Practice",
@@ -96,7 +98,7 @@ const practiceCards: Card[] = [
     description: "An internal platform teams can build and ship on without waiting on a ticket.",
   },
   {
-    image: "/images/home/observability.webp",
+    image: withBasePath("/images/home/observability.webp"),
     href: "/observability-consult/",
     alt: "Observability: request traces and service health read from a wall of live monitors.",
     tag: "Practice",
@@ -104,7 +106,7 @@ const practiceCards: Card[] = [
     description: "One place for service health, slow requests and the signals worth acting on.",
   },
   {
-    image: "/images/home/secure-software-delivery.webp",
+    image: withBasePath("/images/home/secure-software-delivery.webp"),
     href: "/devsec-ops/",
     alt: "Secure software delivery: build, scan and deploy stages verified before a release ships.",
     tag: "Practice",
@@ -115,7 +117,7 @@ const practiceCards: Card[] = [
 
 const engagementCards: Card[] = [
   {
-    image: "/images/home/project-based-delivery.webp",
+    image: withBasePath("/images/home/project-based-delivery.webp"),
     href: "/about/",
     alt: "Project-based delivery: a scoped team planning a defined piece of work with the client.",
     tag: "Engagement",
@@ -123,7 +125,7 @@ const engagementCards: Card[] = [
     description: "A scoped team, agreed milestones and a clean hand-off at the end.",
   },
   {
-    image: "/images/home/managed-services.webp",
+    image: withBasePath("/images/home/managed-services.webp"),
     href: "/about/",
     alt: "Managed services: an operations team monitoring and tuning cloud infrastructure around the clock.",
     tag: "Engagement",
@@ -131,7 +133,7 @@ const engagementCards: Card[] = [
     description: "We operate, monitor and tune your platform every day of the year.",
   },
   {
-    image: "/images/home/dedicated-engineering-teams.webp",
+    image: withBasePath("/images/home/dedicated-engineering-teams.webp"),
     href: "/about/",
     alt: "Dedicated engineering teams: engineers working together around a shared laptop.",
     tag: "Engagement",

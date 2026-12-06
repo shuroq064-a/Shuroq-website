@@ -1,13 +1,14 @@
 # Deployment Guide — Shuroq Website
 
-_Last updated: 2026-12-01_
+_Last updated: 2026-12-07_
 
 Everything needed to push, deploy and recover this project. No passwords or
 tokens are stored in this file — only where to find them.
 
 **Live sites**
 - Production (Vercel): https://shuroq.vercel.app (alias https://shuroq-sigma.vercel.app)
-- Static mirror (GitHub Pages): https://shuroq064-a.github.io/
+- GitHub Pages (project site): https://shuroq064-a.github.io/Shuroqq/
+- Static mirror (GitHub Pages user site): https://shuroq064-a.github.io/
 
 ---
 
@@ -30,13 +31,17 @@ tokens are stored in this file — only where to find them.
 
 | Purpose | Remote name | URL | Branches |
 | --- | --- | --- | --- |
-| **Primary — deploy source** | `shuroq-website` | https://github.com/shuroq064-a/Shuroq-website.git | `main` (production), `variation-1` (working) |
+| **Primary — deploy source** | `shuroq-website` | https://github.com/shuroq064-a/Shuroq-website.git | `main` (production), `variation-1` (working), `main2homepage` (homepage source) |
+| **GitHub Pages site (published files)** | `Shuroqq` | https://github.com/shuroq064-a/Shuroqq.git | `main` (site output only) |
+| GitHub Pages mirror (published files) | — | https://github.com/shuroq064-a/shuroq064-a.github.io | `main` (site output only) |
 | Legacy — code migrated out | `origin` | https://github.com/shuroq064-a/shuroq-static-website.git | `main` only (`variation-1` deleted after migration) |
 | Original source | `upstream` | https://github.com/Shuroq-Tech/shuroq-static-website.git | read reference |
-| **GitHub Pages site (published files)** | — | https://github.com/shuroq064-a/shuroq064-a.github.io | `main` (site output only) |
 
 The site is built from **`Shuroq-website`**. Do not push production work to
 `shuroq-static-website`.
+
+`Shuroqq` holds the built static export only — it is the repository GitHub
+Pages serves from `https://shuroq064-a.github.io/Shuroqq/`.
 
 ```bash
 git remote -v
@@ -182,6 +187,58 @@ curl -I https://shuroq.vercel.app/careers/index.html  # 307 → /careers
 ---
 
 ## 7. GitHub Pages (static mirror)
+
+### 7.1 Project site — https://shuroq064-a.github.io/Shuroqq/
+
+**Live:** https://shuroq064-a.github.io/Shuroqq/
+
+| Item | Value |
+| --- | --- |
+| Site repo | `shuroq064-a/Shuroqq` (public project site → served from `/Shuroqq/`) |
+| Pages source | `main` branch, `/` root, Jekyll disabled with `.nojekyll` |
+| Source of truth | this repo (`main2homepage`), same as Vercel |
+| Build script | `npm run build:pages` → `PAGES_EXPORT=1` + `NEXT_PUBLIC_BASE_PATH=/Shuroqq` |
+| Publish script | `npm run publish:pages` → clone, replace, commit, push |
+
+A project site is served from `/<repo>/` and not from the domain root, so
+every root-absolute URL the app renders has to carry that prefix:
+
+- `next.config.ts` reads `NEXT_PUBLIC_BASE_PATH` and sets `basePath`, which
+  covers `next/link` and the generated `/_next/...` URLs.
+- `lib/base-path.ts` exports `withBasePath()`, which covers everything the app
+  points at by hand: `<img>` and `next/image` sources from `public/`, raw
+  `<a href>` elements, the navigation and footer links, and the two API
+  calls. `NEXT_PUBLIC_BASE_PATH` is inlined at build time, so the same
+  helper works in client components and in the browser bundle.
+- `scripts/build-pages.mjs` rebases the legacy static pages that live in
+  `public/`, adds the `foo/index.html` aliases so both `/foo` and `/foo/`
+  resolve, and copies the per-segment RSC payloads to the flat file names
+  the client router asks for, so link prefetching finds them.
+
+Publish after landing changes on `main2homepage`:
+
+```powershell
+npm run build:pages    # -> out/ (with .nojekyll and the aliases)
+npm run publish:pages  # fresh clone, replace, commit, push to Shuroqq main
+```
+
+`npm run publish:pages` always clones fresh — the remote can move between
+publishes, and publishing over a stale clone would silently revert files.
+Override the target with `PAGES_REPO` / `PAGES_BRANCH` if needed.
+
+Verify after ~1 minute:
+
+```bash
+curl -I https://shuroq064-a.github.io/Shuroqq/          # 200
+curl -I https://shuroq064-a.github.io/Shuroqq/about/    # 200
+```
+
+Static limitations: GitHub Pages has no server runtime, so the redirects in
+`next.config.ts` do not run and `/api/assistant` and `/api/contact` have no
+backend — the assistant and the contact form only work on the Vercel
+deployment.
+
+### 7.2 User site mirror — https://shuroq064-a.github.io/
 
 **Live:** https://shuroq064-a.github.io/
 

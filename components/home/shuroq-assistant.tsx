@@ -1,5 +1,7 @@
 "use client";
 
+import { withBasePath } from "@/lib/base-path";
+
 import { FormEvent, KeyboardEvent, UIEvent, useId, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
@@ -148,7 +150,7 @@ export function ShuroqAssistant({ compact = false }: ShuroqAssistantProps) {
     };
 
     try {
-      const response = await fetch("/api/assistant", {
+      const response = await fetch(withBasePath("/api/assistant"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         /* Only the newest part of the conversation is carried to the model.
@@ -346,7 +348,7 @@ export function ShuroqAssistant({ compact = false }: ShuroqAssistantProps) {
                               data-pending={pending ? "" : undefined}
                               aria-hidden="true"
                             >
-                              <Image src="/branding/brand-icon.jpg" alt="" width={343} height={351} />
+                              <Image src={withBasePath("/branding/brand-icon.jpg")} alt="" width={343} height={351} />
                             </span>
                           )}
                           {waiting ? (
@@ -453,7 +455,7 @@ export function ShuroqAssistant({ compact = false }: ShuroqAssistantProps) {
       </AnimatePresence>
 
       {error && <p className={styles.error} role="alert">{error}</p>}
-      <p className={styles.disclaimer}>Answers are about Shuroq’s services. For project-specific advice, <a href="/contact/">talk with our team</a>.</p>
+      <p className={styles.disclaimer}>Answers are about Shuroq’s services. For project-specific advice, <a href={withBasePath("/contact/")}>talk with our team</a>.</p>
     </div>
   );
 }

@@ -1,3 +1,5 @@
+import { withBasePath } from "@/lib/base-path";
+
 import type { BlogPost } from "@/components/arc/blocks/blog-grid/blog-grid";
 import type {
   SiteFooterColumn,
@@ -30,7 +32,7 @@ const articlecloud_native_product_development: BlogArticle = {
   category: "Product Engineering",
   date: "2026-02-05",
   readTime: 5,
-  author: { name: "Engineering Team", role: "Cloud Architects", avatar: "/media/people/nathan-cole.svg" },
+  author: { name: "Engineering Team", role: "Cloud Architects", avatar: withBasePath("/media/people/nathan-cole.svg") },
   blocks: [
     { kind: "h2", text: "Introduction" },
     { kind: "p", text: "Cloud-native development enables scalable and resilient systems that can adapt to changing business requirements. In this comprehensive guide, we'll explore the key principles and best practices for building cloud-native applications that deliver exceptional performance and reliability." },
@@ -56,7 +58,7 @@ const articlefrom_monolith_to_microservices: BlogArticle = {
   category: "Architecture",
   date: "2026-02-12",
   readTime: 8,
-  author: { name: "Platform Engineering Team", role: "Backend & Cloud Engineers", avatar: "/media/people/marcus-johnson.svg" },
+  author: { name: "Platform Engineering Team", role: "Backend & Cloud Engineers", avatar: withBasePath("/media/people/marcus-johnson.svg") },
   blocks: [
     { kind: "h2", text: "Understanding the Monolith Challenge" },
     { kind: "p", text: "For years, monolithic architecture has been the foundation of enterprise software systems. It offers simplicity, faster initial development, and easier deployment pipelines in early stages." },
@@ -131,7 +133,7 @@ const articlesite_reliability_engineering_in_practice: BlogArticle = {
   category: "SRE",
   date: "2026-02-19",
   readTime: 7,
-  author: { name: "SRE Team", role: "Reliability Engineers", avatar: "/media/people/sofia-ramirez.svg" },
+  author: { name: "SRE Team", role: "Reliability Engineers", avatar: withBasePath("/media/people/sofia-ramirez.svg") },
   blocks: [
     { kind: "h2", text: "What is Site Reliability Engineering?" },
     { kind: "p", text: "Site Reliability Engineering (SRE) is a discipline that incorporates aspects of software engineering and applies them to infrastructure and operations problems. The goal is to create ultra-reliable and scalable software systems." },
@@ -167,7 +169,7 @@ const articledevsecops_security_first_approach: BlogArticle = {
   category: "DevSecOps",
   date: "2026-02-26",
   readTime: 5,
-  author: { name: "Security Team", role: "Security Engineers", avatar: "/media/people/daniel-kim.svg" },
+  author: { name: "Security Team", role: "Security Engineers", avatar: withBasePath("/media/people/daniel-kim.svg") },
   blocks: [
     { kind: "h2", text: "The Evolution of DevSecOps" },
     { kind: "p", text: "DevSecOps represents the evolution of DevOps, integrating security into every phase of the software development lifecycle. This approach ensures that security is not an afterthought but a fundamental component of the development process." },
@@ -204,7 +206,7 @@ const articleobservability_with_prometheus_and_grafana: BlogArticle = {
   category: "Observability",
   date: "2026-03-05",
   readTime: 6,
-  author: { name: "Observability Team", role: "Monitoring Engineers", avatar: "/media/people/emma-collins.svg" },
+  author: { name: "Observability Team", role: "Monitoring Engineers", avatar: withBasePath("/media/people/emma-collins.svg") },
   blocks: [
     { kind: "h2", text: "Understanding Observability" },
     { kind: "p", text: "Observability goes beyond traditional monitoring by providing deep insights into system behavior. It's the ability to understand a system's internal state from its external outputs, enabling you to ask questions about your system that you haven't anticipated." },

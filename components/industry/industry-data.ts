@@ -1,3 +1,5 @@
+import { withBasePath } from "@/lib/base-path";
+
 /**
  * Content for the industries section. Ported from the legacy static page and
  * shaped for the design-system routes. Nothing here renders library names.
@@ -46,7 +48,7 @@ export const industries: Industry[] = [
     introTitle: "Built for the connected era",
     intro:
       "We support telecom providers with scalable digital solutions that enhance network operations, optimise customer experiences, and enable data-driven decision-making. Our comprehensive telecom expertise covers 5G implementation, network optimisation, and digital transformation strategies.",
-    image: "/images/telecom.png",
+    image: withBasePath("/images/telecom.png"),
     imageAlt: "Telecommunications network infrastructure",
     solutions: [
       {
@@ -111,7 +113,7 @@ export const industries: Industry[] = [
     introTitle: "Innovation at every link",
     intro:
       "We enable greater efficiency, visibility, and agility throughout the automotive value chain. From connected vehicles to manufacturing automation, we deliver solutions that drive innovation and operational excellence in the automotive sector.",
-    image: "/images/automotive.png",
+    image: withBasePath("/images/automotive.png"),
     imageAlt: "Automotive manufacturing and connected vehicles",
     solutions: [
       {
@@ -176,7 +178,7 @@ export const industries: Industry[] = [
     introTitle: "Modern finance, without compromise",
     intro:
       "Our expertise supports digital banking, risk management, data analytics, and operational automation while ensuring regulatory adherence and customer trust. We help financial institutions modernise their infrastructure and enhance customer experiences.",
-    image: "/images/bfsi.png",
+    image: withBasePath("/images/bfsi.png"),
     imageAlt: "Banking and financial services infrastructure",
     solutions: [
       {
@@ -241,7 +243,7 @@ export const industries: Industry[] = [
     introTitle: "Care, supported by better systems",
     intro:
       "We enable healthcare organisations to improve patient outcomes and operational efficiency through secure, data-driven solutions. Our approach supports interoperability, digital workflows, analytics, and compliance with healthcare standards.",
-    image: "/images/healthcare.png",
+    image: withBasePath("/images/healthcare.png"),
     imageAlt: "Healthcare operations and digital patient care",
     solutions: [
       {
@@ -306,7 +308,7 @@ export const industries: Industry[] = [
     introTitle: "Clarity at financial speed",
     intro:
       "We help financial enterprises modernise systems, streamline operations, and gain real-time insights through scalable and secure technology solutions. Our services include fintech development, blockchain integration, and financial analytics.",
-    image: "/images/finance.png",
+    image: withBasePath("/images/finance.png"),
     imageAlt: "Financial analytics and trading systems",
     solutions: [
       {

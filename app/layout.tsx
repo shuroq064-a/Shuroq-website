@@ -1,3 +1,5 @@
+import { withBasePath } from "@/lib/base-path";
+
 import type { Metadata } from "next";
 
 import "./globals.css";
@@ -9,8 +11,8 @@ export const metadata: Metadata = {
   title: "Shuroq — Tech Redefined",
   description: "Empowering businesses with cutting-edge technology solutions, cloud infrastructure, and digital transformation services.",
   icons: {
-    icon: "/branding/brand-icon.png",
-    apple: "/branding/brand-icon.png",
+    icon: withBasePath("/branding/brand-icon.png"),
+    apple: withBasePath("/branding/brand-icon.png"),
   },
 };
 

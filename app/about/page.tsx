@@ -1,3 +1,5 @@
+import { withBasePath } from "@/lib/base-path";
+
 import { BrandIcon } from "@/components/brand/brand";
 import type { Metadata } from "next";
 import SiteNav from "@/components/nav/site-nav";
@@ -145,10 +147,10 @@ export default function AboutPage() {
             intelligent digital solutions.
           </p>
           <div className="action-row">
-            <a href="/contact/" className="btn btn-pill btn-black">
+            <a href={withBasePath("/contact/")} className="btn btn-pill btn-black">
               Get Started
             </a>
-            <a href="/shuroq-way/" className="btn btn-pill btn-glass-dark">
+            <a href={withBasePath("/shuroq-way/")} className="btn btn-pill btn-glass-dark">
               The Shuroq Way
             </a>
           </div>
@@ -339,7 +341,7 @@ export default function AboutPage() {
             goals.
           </p>
           <div style={{ marginTop: 32 }}>
-            <a href="/contact/" className="btn btn-pill btn-white">
+            <a href={withBasePath("/contact/")} className="btn btn-pill btn-white">
               Contact Us
             </a>
           </div>
@@ -364,8 +366,8 @@ export default function AboutPage() {
       >
         <AnimatedFooter
           headingLines={["Shuroq"]}
-          leftImage="/animated-footer/hand-left.jpg"
-          rightImage="/animated-footer/hand-right.jpg"
+          leftImage={withBasePath("/animated-footer/hand-left.jpg")}
+          rightImage={withBasePath("/animated-footer/hand-right.jpg")}
           columns={80}
           cellSize={20}
           fontSize={18}

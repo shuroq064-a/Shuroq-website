@@ -23,6 +23,7 @@
 import * as React from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
+import { withBasePath } from "@/lib/base-path";
 
 export interface CardStampArcItem {
   /** Bold heading on the stamp. */
@@ -255,7 +256,7 @@ export const CardStampArc = React.memo(function CardStampArc({
           >
             {item?.href ? (
               <a
-                href={item.href}
+                href={withBasePath(item.href)}
                 className={`flex w-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
                   stacked ? "" : "h-full"
                 }`}

@@ -1,5 +1,7 @@
 "use client";
 
+import { withBasePath } from "@/lib/base-path";
+
 import {
   AnimatedBeam,
   AnimatedBeamBeams,
@@ -45,24 +47,24 @@ const nodes: AnimatedBeamNode[] = [
       // Vendored ui:inference; <img> cannot inherit currentColor, hence dark:invert.
       // eslint-disable-next-line @next/next/no-img-element
       <img
-        src="/icons/ui-inference.svg"
+        src={withBasePath("/icons/ui-inference.svg")}
         alt=""
         draggable={false}
         className="size-8 object-contain select-none dark:invert"
       />
     ),
   },
-  { id: "n8n", label: "n8n", icon: <Mark src="/icons/n8n-legacy.svg" variant="wordmark" /> },
-  { id: "langgraph", label: "LangGraph", icon: <Mark src="/icons/langgraph.svg" variant="mono" /> },
-  { id: "openai", label: "OpenAI", icon: <Mark src="/icons/openai-badge.svg" /> },
-  { id: "pinecone", label: "Pinecone", icon: <Mark src="/icons/pinecone.svg" variant="mono" /> },
-  { id: "redis", label: "Redis", src: "/icons/redis.svg" },
-  { id: "kafka", label: "Apache Kafka", icon: <Mark src="/icons/apache-kafka.svg" variant="mono" /> },
-  { id: "datadog", label: "Datadog", src: "/icons/datadog.svg" },
-  { id: "hubspot", label: "HubSpot", src: "/icons/hubspot.svg" },
-  { id: "slack", label: "Slack", src: "/icons/slack.svg" },
-  { id: "github", label: "GitHub", icon: <Mark src="/icons/github.svg" variant="mono" /> },
-  { id: "jira", label: "Jira", src: "/icons/jira.svg" },
+  { id: "n8n", label: "n8n", icon: <Mark src={withBasePath("/icons/n8n-legacy.svg")} variant="wordmark" /> },
+  { id: "langgraph", label: "LangGraph", icon: <Mark src={withBasePath("/icons/langgraph.svg")} variant="mono" /> },
+  { id: "openai", label: "OpenAI", icon: <Mark src={withBasePath("/icons/openai-badge.svg")} /> },
+  { id: "pinecone", label: "Pinecone", icon: <Mark src={withBasePath("/icons/pinecone.svg")} variant="mono" /> },
+  { id: "redis", label: "Redis", src: withBasePath("/icons/redis.svg") },
+  { id: "kafka", label: "Apache Kafka", icon: <Mark src={withBasePath("/icons/apache-kafka.svg")} variant="mono" /> },
+  { id: "datadog", label: "Datadog", src: withBasePath("/icons/datadog.svg") },
+  { id: "hubspot", label: "HubSpot", src: withBasePath("/icons/hubspot.svg") },
+  { id: "slack", label: "Slack", src: withBasePath("/icons/slack.svg") },
+  { id: "github", label: "GitHub", icon: <Mark src={withBasePath("/icons/github.svg")} variant="mono" /> },
+  { id: "jira", label: "Jira", src: withBasePath("/icons/jira.svg") },
 ];
 
 /** One pulse starts every 300 ms, so the eleven beams fill the 3.2 s travel time. */

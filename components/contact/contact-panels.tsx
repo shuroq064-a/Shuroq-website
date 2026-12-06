@@ -12,6 +12,7 @@ import {
   type ContactChannel,
   type ContactMessage,
 } from "@/components/arc/blocks/contact-section/contact-section";
+import { withBasePath } from "@/lib/base-path";
 
 const ICON = { size: 18, strokeWidth: 1.75, "aria-hidden": true } as const;
 
@@ -102,7 +103,7 @@ export function ContactFormSection() {
       topics={["New business", "Partnerships", "Support", "Careers"]}
       onSubmit={async (message: ContactMessage) => {
         try {
-          const response = await fetch("/api/contact", {
+          const response = await fetch(withBasePath("/api/contact"), {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(message),

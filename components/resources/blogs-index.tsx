@@ -1,6 +1,7 @@
 "use client";
 
 import { BlogGrid } from "@/components/arc/blocks/blog-grid/blog-grid";
+import { withBasePath } from "@/lib/base-path";
 
 import { blogCategories, blogIndexPosts } from "./blogs-content";
 
@@ -15,7 +16,7 @@ export function BlogsIndex() {
       description="Product engineering, platform engineering, SRE, DevSecOps and observability — written by the teams that run this in production."
       posts={blogIndexPosts}
       categories={blogCategories}
-      getHref={(post) => `/blogs/${post.id}`}
+      getHref={(post) => withBasePath(`/blogs/${post.id}`)}
       pageSize={6}
     />
   );

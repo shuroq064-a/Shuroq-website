@@ -1,3 +1,5 @@
+import { withBasePath } from "@/lib/base-path";
+
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 
@@ -104,7 +106,7 @@ export default function IndustriesPage() {
             <a href="#sectors" className="btn btn-pill btn-white">
               Explore industries
             </a>
-            <a href="/contact/" className="btn btn-pill btn-glass-light">
+            <a href={withBasePath("/contact/")} className="btn btn-pill btn-glass-light">
               Talk to us
             </a>
           </div>
@@ -240,7 +242,7 @@ export default function IndustriesPage() {
             would build.
           </p>
           <div style={{ marginTop: 32 }}>
-            <a href="/contact/" className="btn btn-pill btn-white">
+            <a href={withBasePath("/contact/")} className="btn btn-pill btn-white">
               Contact Us
             </a>
           </div>
@@ -265,8 +267,8 @@ export default function IndustriesPage() {
       >
         <AnimatedFooter
           headingLines={["Shuroq"]}
-          leftImage="/animated-footer/hand-left.jpg"
-          rightImage="/animated-footer/hand-right.jpg"
+          leftImage={withBasePath("/animated-footer/hand-left.jpg")}
+          rightImage={withBasePath("/animated-footer/hand-right.jpg")}
           columns={80}
           cellSize={20}
           fontSize={18}

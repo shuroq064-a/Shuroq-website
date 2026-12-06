@@ -8,6 +8,7 @@ import { ArrowRight, Plus } from "lucide-react";
 import { SearchField } from "../../search-field/search-field";
 import SegmentedControl from "../../segmented-control/segmented-control";
 import { motionTokens } from "../../lib/motion-tokens";
+import { withBasePath } from "@/lib/base-path";
 import styles from "./faq-section.module.css";
 
 export type FaqSectionVariant = "accordion" | "columns" | "search";
@@ -144,7 +145,7 @@ function Question({ item, open, onToggle, query = "", reduced, baseId, layout }:
 function Contact({ contact }: { contact: NonNullable<FaqSectionProps["contact"]> }) {
   const inner = <><span className={styles.contactText}><span>{contact.label}</span>{contact.description && <span>{contact.description}</span>}</span><ArrowRight className={styles.contactArrow} size={16} strokeWidth={1.75} aria-hidden="true" /></>;
   return contact.href
-    ? <a className={styles.contact} href={contact.href} onClick={contact.onClick}>{inner}</a>
+    ? <a className={styles.contact} href={withBasePath(contact.href)} onClick={contact.onClick}>{inner}</a>
     : <button type="button" className={styles.contact} onClick={contact.onClick}>{inner}</button>;
 }
 

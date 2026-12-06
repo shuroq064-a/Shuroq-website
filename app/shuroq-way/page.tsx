@@ -1,3 +1,5 @@
+import { withBasePath } from "@/lib/base-path";
+
 import { BrandIcon } from "@/components/brand/brand";
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
@@ -83,34 +85,34 @@ const differences: CardStampArcItem[] = [
     title: "Consulting with Engineering Depth",
     description:
       "We read the goal, find the bottleneck, draw the architecture and plan the automation — before writing a line of code.",
-    image: `/images/stamp/consulting.webp${POSTER_VERSION}`,
+    image: withBasePath(`/images/stamp/consulting.webp${POSTER_VERSION}`),
   },
   {
     eyebrow: "02 — Automation",
     title: "Automation-First Execution",
     description:
       "Infrastructure, pipelines, tests, deployments and monitoring ship with the product — never as a follow-up ticket.",
-    image: `/images/stamp/automation.webp${POSTER_VERSION}`,
+    image: withBasePath(`/images/stamp/automation.webp${POSTER_VERSION}`),
   },
   {
     eyebrow: "03 — Delivery",
     title: "Agile & Iterative Delivery",
     description:
       "Short sprints, fast feedback, quick turns and milestones you can actually see.",
-    image: `/images/stamp/delivery.webp${POSTER_VERSION}`,
+    image: withBasePath(`/images/stamp/delivery.webp${POSTER_VERSION}`),
   },
   {
     eyebrow: "04 — Precision",
     title: "Project-Based Precision",
     description:
       "Clear scope, honest timelines, no surprise invoices and results we can measure.",
-    image: `/images/stamp/next.webp${POSTER_VERSION}`,
+    image: withBasePath(`/images/stamp/next.webp${POSTER_VERSION}`),
   },
   {
     eyebrow: "05 — Next",
     title: "Partner With Shuroq",
     description: "Bring us the messy part — we will bring the plan.",
-    image: `/images/stamp/precision.webp${POSTER_VERSION}`,
+    image: withBasePath(`/images/stamp/precision.webp${POSTER_VERSION}`),
     href: "/contact/",
   },
 ];
@@ -154,115 +156,115 @@ const expertise: Array<{
   invert?: boolean;
 }> = [
   // Frontend frameworks and styling
-  { label: "React", light: `/icons/react.svg${ICON_VERSION}` },
-  { label: "Next.js", light: `/icons/nextjs.svg${ICON_VERSION}`, invert: true },
-  { label: "Vue", light: `/icons/vue.svg${ICON_VERSION}` },
-  { label: "Angular", light: `/icons/angular.svg${ICON_VERSION}` },
-  { label: "Svelte", light: `/icons/svelte.svg${ICON_VERSION}` },
-  { label: "Astro", light: `/icons/astro.svg${ICON_VERSION}`, invert: true },
-  { label: "Tailwind CSS", light: `/icons/tailwind-css.svg${ICON_VERSION}` },
-  { label: "Redux", light: `/icons/redux.svg${ICON_VERSION}` },
-  { label: "Vite", light: `/icons/vite.svg${ICON_VERSION}` },
-  { label: "TypeScript", light: `/icons/typescript.svg${ICON_VERSION}` },
-  { label: "Flutter", light: `/icons/flutter.svg${ICON_VERSION}` },
+  { label: "React", light: withBasePath(`/icons/react.svg${ICON_VERSION}`) },
+  { label: "Next.js", light: withBasePath(`/icons/nextjs.svg${ICON_VERSION}`), invert: true },
+  { label: "Vue", light: withBasePath(`/icons/vue.svg${ICON_VERSION}`) },
+  { label: "Angular", light: withBasePath(`/icons/angular.svg${ICON_VERSION}`) },
+  { label: "Svelte", light: withBasePath(`/icons/svelte.svg${ICON_VERSION}`) },
+  { label: "Astro", light: withBasePath(`/icons/astro.svg${ICON_VERSION}`), invert: true },
+  { label: "Tailwind CSS", light: withBasePath(`/icons/tailwind-css.svg${ICON_VERSION}`) },
+  { label: "Redux", light: withBasePath(`/icons/redux.svg${ICON_VERSION}`) },
+  { label: "Vite", light: withBasePath(`/icons/vite.svg${ICON_VERSION}`) },
+  { label: "TypeScript", light: withBasePath(`/icons/typescript.svg${ICON_VERSION}`) },
+  { label: "Flutter", light: withBasePath(`/icons/flutter.svg${ICON_VERSION}`) },
   // Backend languages and frameworks
-  { label: "Node.js", light: `/icons/nodejs.svg${ICON_VERSION}` },
-  { label: "Python", light: `/icons/python.svg${ICON_VERSION}` },
+  { label: "Node.js", light: withBasePath(`/icons/nodejs.svg${ICON_VERSION}`) },
+  { label: "Python", light: withBasePath(`/icons/python.svg${ICON_VERSION}`) },
   {
     label: "Go",
-    light: `/icons/go.svg${ICON_VERSION}`,
-    dark: `/icons/go-dark.svg${ICON_VERSION}`,
+    light: withBasePath(`/icons/go.svg${ICON_VERSION}`),
+    dark: withBasePath(`/icons/go-dark.svg${ICON_VERSION}`),
   },
   {
     label: "Rust",
-    light: `/icons/rust.svg${ICON_VERSION}`,
-    dark: `/icons/rust-dark.svg${ICON_VERSION}`,
+    light: withBasePath(`/icons/rust.svg${ICON_VERSION}`),
+    dark: withBasePath(`/icons/rust-dark.svg${ICON_VERSION}`),
   },
   {
     label: "PHP",
-    light: `/icons/php.svg${ICON_VERSION}`,
-    dark: `/icons/php-dark.svg${ICON_VERSION}`,
+    light: withBasePath(`/icons/php.svg${ICON_VERSION}`),
+    dark: withBasePath(`/icons/php-dark.svg${ICON_VERSION}`),
   },
-  { label: "Laravel", light: `/icons/laravel.svg${ICON_VERSION}` },
-  { label: "Django", light: `/icons/django.svg${ICON_VERSION}` },
-  { label: "FastAPI", light: `/icons/fastapi.svg${ICON_VERSION}` },
-  { label: "NestJS", light: `/icons/nestjs.svg${ICON_VERSION}` },
-  { label: "Spring Boot", light: `/icons/spring-boot.svg${ICON_VERSION}` },
-  { label: ".NET", light: `/icons/dotnet.svg${ICON_VERSION}` },
+  { label: "Laravel", light: withBasePath(`/icons/laravel.svg${ICON_VERSION}`) },
+  { label: "Django", light: withBasePath(`/icons/django.svg${ICON_VERSION}`) },
+  { label: "FastAPI", light: withBasePath(`/icons/fastapi.svg${ICON_VERSION}`) },
+  { label: "NestJS", light: withBasePath(`/icons/nestjs.svg${ICON_VERSION}`) },
+  { label: "Spring Boot", light: withBasePath(`/icons/spring-boot.svg${ICON_VERSION}`) },
+  { label: ".NET", light: withBasePath(`/icons/dotnet.svg${ICON_VERSION}`) },
   // Databases and APIs
-  { label: "PostgreSQL", light: `/icons/postgresql.svg${ICON_VERSION}` },
-  { label: "MongoDB", light: `/icons/mongodb.svg${ICON_VERSION}` },
-  { label: "Redis", light: `/icons/redis.svg${ICON_VERSION}` },
-  { label: "GraphQL", light: `/icons/graphql.svg${ICON_VERSION}` },
-  { label: "Apache Kafka", light: `/icons/apache-kafka.svg${ICON_VERSION}`, invert: true },
+  { label: "PostgreSQL", light: withBasePath(`/icons/postgresql.svg${ICON_VERSION}`) },
+  { label: "MongoDB", light: withBasePath(`/icons/mongodb.svg${ICON_VERSION}`) },
+  { label: "Redis", light: withBasePath(`/icons/redis.svg${ICON_VERSION}`) },
+  { label: "GraphQL", light: withBasePath(`/icons/graphql.svg${ICON_VERSION}`) },
+  { label: "Apache Kafka", light: withBasePath(`/icons/apache-kafka.svg${ICON_VERSION}`), invert: true },
   // Cloud
   {
     label: "AWS",
-    light: `/icons/amazon-web-services.svg${ICON_VERSION}`,
-    dark: `/icons/amazon-web-services-dark.svg${ICON_VERSION}`,
+    light: withBasePath(`/icons/amazon-web-services.svg${ICON_VERSION}`),
+    dark: withBasePath(`/icons/amazon-web-services-dark.svg${ICON_VERSION}`),
   },
-  { label: "Google Cloud", light: `/icons/google-cloud.svg${ICON_VERSION}` },
-  { label: "Microsoft Azure", light: `/icons/microsoft-azure.svg${ICON_VERSION}`, invert: true },
-  { label: "Cloudflare", light: `/icons/cloudflare.svg${ICON_VERSION}`, invert: true },
-  { label: "DigitalOcean", light: `/icons/digitalocean.svg${ICON_VERSION}` },
-  { label: "Firebase", light: `/icons/firebase.svg${ICON_VERSION}` },
+  { label: "Google Cloud", light: withBasePath(`/icons/google-cloud.svg${ICON_VERSION}`) },
+  { label: "Microsoft Azure", light: withBasePath(`/icons/microsoft-azure.svg${ICON_VERSION}`), invert: true },
+  { label: "Cloudflare", light: withBasePath(`/icons/cloudflare.svg${ICON_VERSION}`), invert: true },
+  { label: "DigitalOcean", light: withBasePath(`/icons/digitalocean.svg${ICON_VERSION}`) },
+  { label: "Firebase", light: withBasePath(`/icons/firebase.svg${ICON_VERSION}`) },
   {
     label: "Vercel",
-    light: `/icons/vercel.svg${ICON_VERSION}`,
-    dark: `/icons/vercel-dark.svg${ICON_VERSION}`,
+    light: withBasePath(`/icons/vercel.svg${ICON_VERSION}`),
+    dark: withBasePath(`/icons/vercel-dark.svg${ICON_VERSION}`),
   },
   // Kubernetes and platform engineering
-  { label: "Docker", light: `/icons/docker.svg${ICON_VERSION}` },
-  { label: "Kubernetes", light: `/icons/kubernetes.svg${ICON_VERSION}`, invert: true },
-  { label: "Helm", light: `/icons/helm-mono.svg${ICON_VERSION}`, invert: true },
-  { label: "Terraform", light: `/icons/terraform.svg${ICON_VERSION}`, invert: true },
-  { label: "ArgoCD", light: `/icons/argocd.svg${ICON_VERSION}` },
-  { label: "Istio", light: `/icons/istio.svg${ICON_VERSION}` },
-  { label: "Rancher", light: `/icons/rancher.svg${ICON_VERSION}` },
-  { label: "Backstage", light: `/icons/backstage.svg${ICON_VERSION}`, invert: true },
-  { label: "GitHub", light: `/icons/github.svg${ICON_VERSION}`, invert: true },
-  { label: "GitLab", light: `/icons/gitlab.svg${ICON_VERSION}` },
-  { label: "Jenkins", light: `/icons/jenkins.svg${ICON_VERSION}` },
+  { label: "Docker", light: withBasePath(`/icons/docker.svg${ICON_VERSION}`) },
+  { label: "Kubernetes", light: withBasePath(`/icons/kubernetes.svg${ICON_VERSION}`), invert: true },
+  { label: "Helm", light: withBasePath(`/icons/helm-mono.svg${ICON_VERSION}`), invert: true },
+  { label: "Terraform", light: withBasePath(`/icons/terraform.svg${ICON_VERSION}`), invert: true },
+  { label: "ArgoCD", light: withBasePath(`/icons/argocd.svg${ICON_VERSION}`) },
+  { label: "Istio", light: withBasePath(`/icons/istio.svg${ICON_VERSION}`) },
+  { label: "Rancher", light: withBasePath(`/icons/rancher.svg${ICON_VERSION}`) },
+  { label: "Backstage", light: withBasePath(`/icons/backstage.svg${ICON_VERSION}`), invert: true },
+  { label: "GitHub", light: withBasePath(`/icons/github.svg${ICON_VERSION}`), invert: true },
+  { label: "GitLab", light: withBasePath(`/icons/gitlab.svg${ICON_VERSION}`) },
+  { label: "Jenkins", light: withBasePath(`/icons/jenkins.svg${ICON_VERSION}`) },
   // Data and observability
-  { label: "Snowflake", light: `/icons/snowflake.svg${ICON_VERSION}` },
-  { label: "Datadog", light: `/icons/datadog.svg${ICON_VERSION}` },
-  { label: "Prometheus", light: `/icons/prometheus.svg${ICON_VERSION}` },
-  { label: "Grafana", light: `/icons/grafana.svg${ICON_VERSION}` },
+  { label: "Snowflake", light: withBasePath(`/icons/snowflake.svg${ICON_VERSION}`) },
+  { label: "Datadog", light: withBasePath(`/icons/datadog.svg${ICON_VERSION}`) },
+  { label: "Prometheus", light: withBasePath(`/icons/prometheus.svg${ICON_VERSION}`) },
+  { label: "Grafana", light: withBasePath(`/icons/grafana.svg${ICON_VERSION}`) },
   // AI, ML and NLP
   {
     label: "OpenAI",
-    light: `/icons/openai.svg${ICON_VERSION}`,
-    dark: `/icons/openai-dark.svg${ICON_VERSION}`,
+    light: withBasePath(`/icons/openai.svg${ICON_VERSION}`),
+    dark: withBasePath(`/icons/openai-dark.svg${ICON_VERSION}`),
   },
-  { label: "Gemini", light: `/icons/gemini.svg${ICON_VERSION}` },
+  { label: "Gemini", light: withBasePath(`/icons/gemini.svg${ICON_VERSION}`) },
   {
     label: "Anthropic",
-    light: `/icons/anthropic.svg${ICON_VERSION}`,
-    dark: `/icons/anthropic-dark.svg${ICON_VERSION}`,
+    light: withBasePath(`/icons/anthropic.svg${ICON_VERSION}`),
+    dark: withBasePath(`/icons/anthropic-dark.svg${ICON_VERSION}`),
   },
-  { label: "LangGraph", light: `/icons/langgraph.svg${ICON_VERSION}`, invert: true },
-  { label: "LangChain", light: `/icons/langchain.svg${ICON_VERSION}`, invert: true },
-  { label: "PyTorch", light: `/icons/pytorch.svg${ICON_VERSION}` },
-  { label: "TensorFlow", light: `/icons/tensorflow.svg${ICON_VERSION}` },
-  { label: "Keras", light: `/icons/keras.svg${ICON_VERSION}` },
-  { label: "scikit-learn", light: `/icons/scikit-learn.svg${ICON_VERSION}` },
-  { label: "Hugging Face", light: `/icons/hugging-face.svg${ICON_VERSION}` },
-  { label: "spaCy", light: `/icons/spacy.svg${ICON_VERSION}` },
-  { label: "NVIDIA", light: `/icons/nvidia.svg${ICON_VERSION}` },
-  { label: "Ollama", light: `/icons/ollama.svg${ICON_VERSION}`, invert: true },
-  { label: "MLflow", light: `/icons/mlflow.svg${ICON_VERSION}`, invert: true },
-  { label: "Pinecone", light: `/icons/pinecone.svg${ICON_VERSION}`, invert: true },
+  { label: "LangGraph", light: withBasePath(`/icons/langgraph.svg${ICON_VERSION}`), invert: true },
+  { label: "LangChain", light: withBasePath(`/icons/langchain.svg${ICON_VERSION}`), invert: true },
+  { label: "PyTorch", light: withBasePath(`/icons/pytorch.svg${ICON_VERSION}`) },
+  { label: "TensorFlow", light: withBasePath(`/icons/tensorflow.svg${ICON_VERSION}`) },
+  { label: "Keras", light: withBasePath(`/icons/keras.svg${ICON_VERSION}`) },
+  { label: "scikit-learn", light: withBasePath(`/icons/scikit-learn.svg${ICON_VERSION}`) },
+  { label: "Hugging Face", light: withBasePath(`/icons/hugging-face.svg${ICON_VERSION}`) },
+  { label: "spaCy", light: withBasePath(`/icons/spacy.svg${ICON_VERSION}`) },
+  { label: "NVIDIA", light: withBasePath(`/icons/nvidia.svg${ICON_VERSION}`) },
+  { label: "Ollama", light: withBasePath(`/icons/ollama.svg${ICON_VERSION}`), invert: true },
+  { label: "MLflow", light: withBasePath(`/icons/mlflow.svg${ICON_VERSION}`), invert: true },
+  { label: "Pinecone", light: withBasePath(`/icons/pinecone.svg${ICON_VERSION}`), invert: true },
   // Applications and automation
-  { label: "Salesforce", light: `/icons/salesforce.svg${ICON_VERSION}` },
-  { label: "SAP", light: `/icons/sap.svg${ICON_VERSION}` },
-  { label: "Zapier", light: `/icons/zapier.svg${ICON_VERSION}` },
-  { label: "n8n", light: `/icons/n8n-legacy.svg${ICON_VERSION}` },
+  { label: "Salesforce", light: withBasePath(`/icons/salesforce.svg${ICON_VERSION}`) },
+  { label: "SAP", light: withBasePath(`/icons/sap.svg${ICON_VERSION}`) },
+  { label: "Zapier", light: withBasePath(`/icons/zapier.svg${ICON_VERSION}`) },
+  { label: "n8n", light: withBasePath(`/icons/n8n-legacy.svg${ICON_VERSION}`) },
   // Quality, design and collaboration
-  { label: "Cypress", light: `/icons/cypress.svg${ICON_VERSION}` },
-  { label: "Figma", light: `/icons/figma.svg${ICON_VERSION}` },
-  { label: "Jira", light: `/icons/jira.svg${ICON_VERSION}` },
-  { label: "Slack", light: `/icons/slack.svg${ICON_VERSION}` },
-  { label: "Stripe", light: `/icons/stripe.svg${ICON_VERSION}` },
+  { label: "Cypress", light: withBasePath(`/icons/cypress.svg${ICON_VERSION}`) },
+  { label: "Figma", light: withBasePath(`/icons/figma.svg${ICON_VERSION}`) },
+  { label: "Jira", light: withBasePath(`/icons/jira.svg${ICON_VERSION}`) },
+  { label: "Slack", light: withBasePath(`/icons/slack.svg${ICON_VERSION}`) },
+  { label: "Stripe", light: withBasePath(`/icons/stripe.svg${ICON_VERSION}`) },
 ];
 
 /* Small centred hairline that closes each section. */
@@ -326,7 +328,7 @@ export default function ShuroqWayPage() {
             implement and deliver scalable digital systems for startups and enterprises.
           </p>
           <div className="action-row">
-            <a href="/contact/" className="btn btn-pill btn-black">
+            <a href={withBasePath("/contact/")} className="btn btn-pill btn-black">
               Partner With Shuroq
             </a>
             <a href="#how-we-work" className="btn btn-pill btn-glass-dark">
@@ -400,7 +402,7 @@ export default function ShuroqWayPage() {
                   to the last handover.
                 </p>
                 <div style={{ marginTop: 8 }}>
-                  <a href="/contact/" className="btn btn-pill btn-black">
+                  <a href={withBasePath("/contact/")} className="btn btn-pill btn-black">
                     Partner With Shuroq
                   </a>
                 </div>
@@ -553,7 +555,7 @@ export default function ShuroqWayPage() {
             resilient digital infrastructure.
           </p>
           <div style={{ marginTop: 32 }}>
-            <a href="/contact/" className="btn btn-pill btn-white">
+            <a href={withBasePath("/contact/")} className="btn btn-pill btn-white">
               Partner With Shuroq
             </a>
           </div>
@@ -578,8 +580,8 @@ export default function ShuroqWayPage() {
       >
         <AnimatedFooter
           headingLines={["Shuroq"]}
-          leftImage="/animated-footer/hand-left.jpg"
-          rightImage="/animated-footer/hand-right.jpg"
+          leftImage={withBasePath("/animated-footer/hand-left.jpg")}
+          rightImage={withBasePath("/animated-footer/hand-right.jpg")}
           columns={80}
           cellSize={20}
           fontSize={18}

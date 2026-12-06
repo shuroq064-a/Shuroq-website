@@ -1,5 +1,7 @@
 "use client";
 
+import { withBasePath } from "@/lib/base-path";
+
 import * as React from "react";
 import { useEffect, useMemo, useRef } from "react";
 import type { CSSProperties } from "react";
@@ -190,8 +192,8 @@ function getScrollParent(node: HTMLElement | null): HTMLElement | null {
 
 export function AnimatedFooter({
   headingLines = ["Shuroq"],
-  leftImage = "/animated-footer/hand-left.jpg",
-  rightImage = "/animated-footer/hand-right.jpg",
+  leftImage = withBasePath("/animated-footer/hand-left.jpg"),
+  rightImage = withBasePath("/animated-footer/hand-right.jpg"),
   background,
   textColor,
   charColor,
