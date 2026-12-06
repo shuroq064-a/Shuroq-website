@@ -8,6 +8,12 @@
     "build:pages": "node scripts/build-pages.mjs",
     "start": "next start",
     "lint": "eslint",
+    "check:assistant-markdown": "node --experimental-strip-types scripts/check-assistant-markdown.mts",
+    "check:assistant-leak-guard": "node --experimental-strip-types scripts/check-assistant-leak-guard.mts",
+    "check:assistant-stream": "node --experimental-strip-types scripts/check-assistant-stream.mts",
+    "check:assistant-chat-store": "node --experimental-strip-types scripts/check-assistant-chat-store.mts",
+    "check:assistant-context": "node --experimental-strip-types scripts/check-assistant-context.mts",
+    "check:assistant": "npm run check:assistant-markdown && npm run check:assistant-leak-guard && npm run check:assistant-stream && npm run check:assistant-chat-store && npm run check:assistant-context",
     "mcp:design": "node .opencode/design-master-mcp.mjs",
     "agentation": "npx agentation-mcp server",
     "agentation:doctor": "npx agentation-mcp doctor"

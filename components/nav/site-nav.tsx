@@ -3,8 +3,10 @@
 import * as React from "react";
 import { flushSync } from "react-dom";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
-import { Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 
 import {
   MotionNavigationMenu,
@@ -32,7 +34,57 @@ export default function SiteNav() {
   }, []);
   const theme: "light" | "dark" = mounted && resolvedTheme === "light" ? "light" : "dark";
   const { tone, ready: toneReady } = useBackdropTone(navRef, theme);
-  const [mobileOpen, setMobileOpen] = React.useState(false);
+  const pathname = usePathname();
+
+  /* The mobile menu, and which section of it is open. Only one section is
+     open at a time, the way one dropdown is open at a time in the bar.
+
+     The page it was opened on is kept with it, so moving to another page
+     closes the menu by itself: the menu is only open on the page it was
+     opened from. That keeps the menu from having to be closed by an
+     effect, which would paint it one frame after the page has moved on. */
+  const [mobileMenu, setMobileMenu] = React.useState<{
+    open: boolean;
+    section: string | null;
+    path: string;
+  }>({ open: false, section: null, path: pathname });
+
+  const mobileOnThisPage = mobileMenu.path === pathname;
+  const mobileOpen = mobileOnThisPage && mobileMenu.open;
+  const mobileSection = mobileOnThisPage ? mobileMenu.section : null;
+
+  const setMobileOpen = React.useCallback(
+    (open: boolean) =>
+      setMobileMenu((current) => ({
+        open,
+        section: open ? current.section : null,
+        path: pathname,
+      })),
+    [pathname],
+  );
+
+  /* Opens a section of the menu, or closes it when it is already open. */
+  const toggleMobileSection = React.useCallback(
+    (section: string) =>
+      setMobileMenu((current) => ({
+        ...current,
+        section: current.section === section ? null : section,
+      })),
+    [],
+  );
+
+  /* A tap outside the menu closes it, the way a tap outside the bar closes
+     a dropdown on a wide screen. */
+  React.useEffect(() => {
+    if (!mobileOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!navRef.current?.parentElement?.contains(event.target as Node)) {
+        setMobileMenu((current) => ({ ...current, open: false, section: null }));
+      }
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [mobileOpen]);
 
   // The switch only reports the change. Stamp the variant on <html> so the
   // matching snapshot animation in globals.css runs, then clear it.
@@ -251,53 +303,155 @@ export default function SiteNav() {
 
           <button
             className="mobile-menu-btn lg:hidden"
-            onClick={() => setMobileOpen((o) => !o)}
+            onClick={() => setMobileOpen(!mobileOpen)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
-            style={{ background: "transparent", border: "none", cursor: "pointer", color: "var(--nav-fg)" }}
           >
             {mobileOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>
         </div>
       </LiquidGlass>
 
-      {/* Mobile menu */}
-      {mobileOpen && (
-        <div className="lg:hidden" style={{ borderTop: "1px solid var(--border)", padding: "12px 16px", background: "var(--bg)", maxHeight: "70vh", overflowY: "auto" }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-            <Link href="/" style={{ padding: "8px 0", fontWeight: 600 }}>Home</Link>
-            <details style={{ marginTop: 8 }}>
-              <summary style={{ padding: "8px 0", fontWeight: 600, cursor: "pointer", color: "var(--fg)" }}>Company</summary>
-              {companyLinks.map((l) => (
-                <Link key={l.href} href={l.href} style={{ padding: "6px 0 6px 16px", display: "block", color: "var(--fg)", fontSize: 14 }}>{l.label}</Link>
-              ))}
-            </details>
-            <details style={{ marginTop: 8 }}>
-              <summary style={{ padding: "8px 0", fontWeight: 600, cursor: "pointer", color: "var(--fg)" }}>Services</summary>
-              {serviceGroups.map((g) => (
-                <div key={g.title} style={{ paddingLeft: 16 }}>
-                  <div style={{ padding: "6px 0", fontWeight: 500, fontSize: 13, color: "var(--muted)" }}>{g.title}</div>
-                  {g.links.map((l) => (
-                    <Link key={l.href} href={l.href} style={{ padding: "4px 0 4px 12px", display: "block", color: "var(--fg)", fontSize: 14 }}>{l.label}</Link>
+      {/* The mobile menu. It is the same menu as the one in the bar: the same
+          labels, the same chevrons, the same panels and the same links. It
+          is laid out down the page instead of across it, because a bar of
+          five menus does not fit on a phone. */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            key="mobile-menu"
+            data-slot="mobile-menu"
+            className="mobile-menu lg:hidden"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <div className="mobile-menu-inner">
+              <Link href="/" className="mobile-menu-link mobile-menu-item">Home</Link>
+
+              {/* About Us */}
+              <MobileMenuSection
+                id="about"
+                label="About Us"
+                open={mobileSection === "about"}
+                onToggle={() => toggleMobileSection("about")}
+              >
+                <div className="nav-menu-column">
+                  {companyLinks.map((l) => (
+                    <Link key={l.href} href={l.href} className="mobile-menu-link">
+                      <span style={{ fontSize: 15 }}>{l.label}</span>
+                    </Link>
                   ))}
                 </div>
-              ))}
-            </details>
-            <details style={{ marginTop: 8 }}>
-              <summary style={{ padding: "8px 0", fontWeight: 600, cursor: "pointer", color: "var(--fg)" }}>Marketplace</summary>
-              {marketplaceLinks.map((l) => (
-                <Link key={l.href} href={l.href} style={{ padding: "6px 0 6px 16px", display: "block", color: "var(--fg)", fontSize: 14 }}>{l.label}</Link>
-              ))}
-            </details>
-            <details style={{ marginTop: 8 }}>
-              <summary style={{ padding: "8px 0", fontWeight: 600, cursor: "pointer", color: "var(--fg)" }}>Resources</summary>
-              {resourcesLinks.map((l) => (
-                <Link key={l.href} href={l.href} style={{ padding: "6px 0 6px 16px", display: "block", color: "var(--fg)", fontSize: 14 }}>{l.label}</Link>
-              ))}
-            </details>
-          </div>
-        </div>
-      )}
+              </MobileMenuSection>
+
+              {/* Services */}
+              <MobileMenuSection
+                id="services"
+                label="Services"
+                open={mobileSection === "services"}
+                onToggle={() => toggleMobileSection("services")}
+              >
+                <div className="nav-services-grid">
+                  {serviceGroups.map((g) => (
+                    <div key={g.title} style={{ display: "flex", flexDirection: "column", gap: 5 }}>
+                      <span className="mobile-menu-group-title">{g.title}</span>
+                      {g.links.map((l) => (
+                        <Link key={l.href} href={l.href} className="mobile-menu-link">
+                          <span style={{ fontSize: 13 }}>{l.label}</span>
+                        </Link>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </MobileMenuSection>
+
+              {/* Marketplace */}
+              <MobileMenuSection
+                id="marketplace"
+                label="Marketplace"
+                open={mobileSection === "marketplace"}
+                onToggle={() => toggleMobileSection("marketplace")}
+              >
+                <div className="nav-menu-column">
+                  {marketplaceLinks.map((l) => (
+                    <Link key={l.href} href={l.href} className="mobile-menu-link">
+                      <span style={{ fontSize: 15 }}>{l.label}</span>
+                    </Link>
+                  ))}
+                </div>
+              </MobileMenuSection>
+
+              {/* Resources */}
+              <MobileMenuSection
+                id="resources"
+                label="Resources"
+                open={mobileSection === "resources"}
+                onToggle={() => toggleMobileSection("resources")}
+              >
+                <div className="nav-menu-column">
+                  {resourcesLinks.map((l) => (
+                    <Link key={l.href} href={l.href} className="mobile-menu-link">
+                      <span style={{ fontSize: 15 }}>{l.label}</span>
+                    </Link>
+                  ))}
+                </div>
+              </MobileMenuSection>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
+  );
+}
+
+/**
+ * One section of the mobile menu.
+ *
+ * The row is the trigger, and it carries the same chevron the trigger in the
+ * bar carries. The panel that opens below it holds the same links the
+ * dropdown holds.
+ */
+function MobileMenuSection({
+  label,
+  open,
+  onToggle,
+  children,
+}: {
+  id: string;
+  label: string;
+  open: boolean;
+  onToggle: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="mobile-menu-section">
+      <button
+        type="button"
+        className="mobile-menu-item"
+        aria-expanded={open}
+        onClick={onToggle}
+      >
+        {label}
+        <span className="mobile-menu-chevron" data-open={open ? "true" : undefined}>
+          <ChevronDown size={15} strokeWidth={2.5} aria-hidden="true" />
+        </span>
+      </button>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            key="panel"
+            className="mobile-menu-panel"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <div className="mobile-menu-panel-inner">{children}</div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }

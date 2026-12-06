@@ -24,6 +24,7 @@
     "@skiper-ui": "https://skiper-ui.com/registry/{name}.json",
     "@amicro": "https://amicro.dev/r/{name}.json",
     "@react-bits": "https://reactbits.dev/r/{name}.json",
-    "@shoogle": "https://shoogle.dev/r/{name}.json"
+    "@shoogle": "https://shoogle.dev/r/{name}.json",
+    "@motion-lexicon": "https://motion-lexicon.pages.dev/r/{name}.json"
   }
 }

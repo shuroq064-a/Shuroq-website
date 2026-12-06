@@ -8,14 +8,22 @@ import Link from "next/link";
  * kept alongside them.
  */
 
-export function BrandIcon({ className = "" }: { className?: string }) {
+/**
+ * The sun/circuit mark.
+ *
+ * `source="jpg"` uses the original JPG artwork — a light rounded tile — which
+ * is what the homepage branding uses; `png` is the transparent cut-out that
+ * sits better on the site's own surfaces.
+ */
+export function BrandIcon({ className = "", source = "png" }: { className?: string; source?: "png" | "jpg" }) {
+  const jpg = source === "jpg";
   return (
     <Image
-      src="/branding/brand-icon.png"
+      src={jpg ? "/branding/brand-icon.jpg" : "/branding/brand-icon.png"}
       alt=""
       aria-hidden="true"
-      width={248}
-      height={218}
+      width={jpg ? 343 : 248}
+      height={jpg ? 351 : 218}
       className={`brand-icon ${className}`.trim()}
     />
   );

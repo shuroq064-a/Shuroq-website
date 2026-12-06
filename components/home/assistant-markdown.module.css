@@ -1,0 +1,62 @@
+/* The reply renderer is plain block layout: paragraphs stack, lists hang their
+   markers to the left, and nothing drifts out of alignment with the bubble
+   edge. Sizes are relative so the same styles work in the large and the
+   compact assistant. */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  margin: 0;
+  padding: 0;
+}
+
+.paragraph {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.heading {
+  margin: 0;
+  font-weight: 620;
+  letter-spacing: -.01em;
+}
+
+/* The list hangs its markers to the left of the text, so the copy itself
+   lines up with the paragraph above it. The padding is logical, so a reply
+   in a right-to-left script hangs its markers on the right instead. */
+.list {
+  margin: 0;
+  padding-inline-start: 1.35em;
+  list-style-position: outside;
+}
+
+.item {
+  margin: 0.28em 0;
+  padding-inline-start: 0.15em;
+}
+
+.item::marker { color: color-mix(in srgb, currentColor 60%, transparent); }
+
+.strong { font-weight: 640; }
+
+.italic { font-style: italic; }
+
+.code {
+  padding: 0.1em 0.35em;
+  border-radius: 6px;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+
+.link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+
+.link:hover { text-decoration-color: currentColor; }

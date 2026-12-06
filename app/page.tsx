@@ -1,95 +1,186 @@
-"use client";
-import { BrandIcon } from "@/components/brand/brand";
-
-import Script from "next/script";
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import SiteNav from "@/components/nav/site-nav";
-import { HeroHeadline } from "@/components/hero/hero-intro";
-import { FlareWord } from "@/components/hero/flare/flare-word";
-import { HoverExpand, type HoverExpandItem } from "@/components/unlumen-ui/hover-expand";
-import { OrbitalImageWheel, type OrbitalImageWheelImage } from "@/components/unlumen-ui/orbital-image-wheel";
-import { StickyCardStack, type StickyCardStackCard } from "@/components/unlumen-ui/sticky-card-stack";
-import { AnimatedFooter } from "@/components/unlumen-ui/animated-footer";
-import { ConnectedTools } from "@/components/showcase/connected-tools";
+import { ShuroqAssistant } from "@/components/home/shuroq-assistant";
+import { ScrollStack, ScrollStackItem } from "@/components/home/scroll-stack";
+import { FeaturedSpotlight } from "@/components/home/featured-spotlight";
+import { BrandIcon } from "@/components/brand/brand";
 import {
   SiteFooter,
   type SiteFooterColumn,
   type SiteFooterLink,
 } from "@/components/arc/blocks/site-footer/site-footer";
+import styles from "./home-page.module.css";
 
-const serviceImages: OrbitalImageWheelImage[] = [
+export const metadata: Metadata = {
+  title: "Shuroq — Engineering for what’s next",
+  description:
+    "Shuroq helps teams build cloud-native products, modern platforms and resilient software with product engineering, DevSecOps, SRE and automation.",
+};
+
+type Card = {
+  image: string;
+  href: string;
+  alt: string;
+  tag: string;
+  title: string;
+  description: string;
+};
+
+/* The featured block mirrors the OpenAI home: one large story on the left and a
+   rail of two smaller stories on the right. */
+const featuredCards: Card[] = [
   {
-    src: "/images/services/automation.png",
-    label: "Automation",
-    subtitle: "Workflows, simplified",
-    alt: "Intelligent Automation",
-    href: "/automate",
-  },
-  {
-    src: "/images/services/data-engineering.png",
-    label: "Data & Analytics",
-    subtitle: "Turn data into insight",
-    alt: "Data Engineering & Analytics",
-    href: "/data-analytics/",
-  },
-  {
-    src: "/images/services/product-engineering.png",
-    label: "Product",
-    subtitle: "Built to scale",
-    alt: "Product Engineering",
+    image: "/images/home/product-engineering.webp",
     href: "/product-engineering/",
+    alt: "Product engineering: one senior team takes an idea all the way to a shipped product.",
+    tag: "Service",
+    title: "One team, idea to launch",
+    description:
+      "Product thinking, platform work and delivery handled by the same senior engineers.",
   },
   {
-    src: "/images/services/devsecops.png",
-    label: "DevSecOps",
-    subtitle: "Security at every step",
-    alt: "DevSecOps",
-    href: "/devsec-ops/",
-  },
-  {
-    src: "/images/services/cicd.png",
-    label: "CI/CD",
-    subtitle: "Automated delivery",
-    alt: "CI/CD Pipelines",
+    image: "/images/home/cicd-pipelines.webp",
     href: "/ci-cd-dev/",
+    alt: "CI/CD and developer experience: build, test and release stages running continuously.",
+    tag: "Delivery",
+    title: "Releases without the drama",
+    description: "Pipelines reshaped so shipping stays fast, repeatable and low risk.",
   },
   {
-    src: "/images/services/sre.png",
-    label: "Reliability",
-    subtitle: "Always on",
-    alt: "Site Reliability Engineering",
+    image: "/images/home/devsecops.webp",
+    href: "/devsec-ops/",
+    alt: "DevSecOps: application security monitored and enforced inside the delivery pipeline.",
+    tag: "Security",
+    title: "Security inside the pipeline",
+    description: "Controls built into build, test and release rather than added at the end.",
+  },
+];
+
+const serviceCards: Card[] = [
+  {
+    image: "/images/home/site-reliability-engineering.webp",
     href: "/sre-consultancy/",
+    alt: "Site reliability engineering: a control room running live service health and scaling dashboards.",
+    tag: "Service",
+    title: "Services that hold under load",
+    description:
+      "The runbooks, tooling and on-call discipline that keep critical systems healthy.",
+  },
+  {
+    image: "/images/home/data-and-analytics.webp",
+    href: "/data-analytics/",
+    alt: "Data and analytics: live dashboards turning operational data into decisions.",
+    tag: "Data",
+    title: "Decisions, not dashboards",
+    description: "Live data shaped into something your teams can act on this quarter.",
+  },
+  {
+    image: "/images/home/intelligent-automation.webp",
+    href: "/automate/",
+    alt: "Intelligent automation: a robotic production line working through a repeatable workflow.",
+    tag: "Automation",
+    title: "Take the repetitive work away",
+    description: "Manual steps turned into reliable, monitored runbooks that keep running.",
   },
 ];
 
-/** Two cycles keep the orbital arc dense with only six unique posters. */
-const wheelImages: OrbitalImageWheelImage[] = [
-  ...serviceImages,
-  ...serviceImages,
-];
-
-const engagementCards: StickyCardStackCard[] = [
+const practiceCards: Card[] = [
   {
-    id: "project-based",
-    image: "/images/engagement/project-based-delivery.png",
-    alt: "Project Based Delivery — for clear requirements with a fixed scope and timeline",
+    image: "/images/home/platform-engineering.webp",
+    href: "/platformengineering/",
+    alt: "Platform engineering: a team diagramming the internal platform their engineers will build on.",
+    tag: "Practice",
+    title: "Platforms your engineers own",
+    description: "An internal platform teams can build and ship on without waiting on a ticket.",
   },
   {
-    id: "dedicated-teams",
-    image: "/images/engagement/dedicated-teams.png",
-    alt: "Dedicated Teams — a skilled, scalable team working exclusively on your project",
+    image: "/images/home/observability.webp",
+    href: "/observability-consult/",
+    alt: "Observability: request traces and service health read from a wall of live monitors.",
+    tag: "Practice",
+    title: "See it before customers do",
+    description: "One place for service health, slow requests and the signals worth acting on.",
   },
   {
-    id: "managed-services",
-    image: "/images/engagement/managed-services.png",
-    alt: "Managed Services — proactive management, monitoring and optimisation",
-  },
-  {
-    id: "consulting",
-    image: "/images/engagement/consulting-advisory.png",
-    alt: "Consulting & Advisory — expert guidance for technology and business decisions",
+    image: "/images/home/secure-software-delivery.webp",
+    href: "/devsec-ops/",
+    alt: "Secure software delivery: build, scan and deploy stages verified before a release ships.",
+    tag: "Practice",
+    title: "Releases that survive scrutiny",
+    description: "Signed, scanned and audited delivery that stands up to a hard review.",
   },
 ];
 
+const engagementCards: Card[] = [
+  {
+    image: "/images/home/project-based-delivery.webp",
+    href: "/about/",
+    alt: "Project-based delivery: a scoped team planning a defined piece of work with the client.",
+    tag: "Engagement",
+    title: "Defined scope, clear outcomes",
+    description: "A scoped team, agreed milestones and a clean hand-off at the end.",
+  },
+  {
+    image: "/images/home/managed-services.webp",
+    href: "/about/",
+    alt: "Managed services: an operations team monitoring and tuning cloud infrastructure around the clock.",
+    tag: "Engagement",
+    title: "Run by us, improved continuously",
+    description: "We operate, monitor and tune your platform every day of the year.",
+  },
+  {
+    image: "/images/home/dedicated-engineering-teams.webp",
+    href: "/about/",
+    alt: "Dedicated engineering teams: engineers working together around a shared laptop.",
+    tag: "Engagement",
+    title: "Engineering that scales with you",
+    description: "Skilled engineers embedded in your roadmap and the way your team works.",
+  },
+];
+
+function CardTile({
+  card,
+  sizes,
+  className,
+  layout,
+}: {
+  card: Card;
+  sizes: string;
+  className?: string;
+  layout?: "row";
+}) {
+  return (
+    <Link
+      className={`${styles.card} ${layout === "row" ? styles.cardRow : ""} ${className ?? ""}`}
+      href={card.href}
+    >
+      <div className={styles.cardMedia}>
+        <Image src={card.image} alt={card.alt} fill sizes={sizes} />
+      </div>
+      <div className={styles.cardBody}>
+        <span className={styles.cardTag}>{card.tag}</span>
+        <h3 className={styles.cardTitle}>{card.title}</h3>
+        <p className={styles.cardDescription}>{card.description}</p>
+      </div>
+    </Link>
+  );
+}
+
+function SectionHeading({ title, titleId, href, action }: { title: string; titleId: string; href: string; action: string }) {
+  return (
+    <div className={styles.sectionHeading}>
+      <h2 id={titleId}>{title}</h2>
+      <Link href={href}>
+        {action} <span aria-hidden="true">↗</span>
+      </Link>
+    </div>
+  );
+}
+
+/* The closing footer is the shared one, so the home page carries the same
+   columns, legal links and socials as every other page on the site. */
 const footerColumns: SiteFooterColumn[] = [
   {
     title: "Services",
@@ -140,170 +231,151 @@ const footerSocials: SiteFooterLink[] = [
 ];
 
 /** Shuroq company logo beside the footer wordmark. */
-const footerBrandMark = <BrandIcon />;
+const footerBrandMark = (
+  <span className={styles.footerMark}>
+    <BrandIcon source="jpg" />
+  </span>
+);
 
-const industries: HoverExpandItem[] = [
-  {
-    label: "Telecom",
-    sublabel: "Networks",
-    description: "5G core, OSS/BSS modernisation and edge-ready infrastructure",
-    image: "/images/hover/kyoto.svg",
-    imageAlt: "Abstract geometric artwork",
-  },
-  {
-    label: "Automotive",
-    sublabel: "Mobility",
-    description: "Connected vehicle platforms and software-defined manufacturing",
-    image: "/images/hover/lisbon.svg",
-    imageAlt: "Abstract geometric artwork",
-  },
-  {
-    label: "BFSI",
-    sublabel: "Financial services",
-    description: "Secure, compliant core banking and payments modernisation",
-    image: "/images/hover/marrakech.svg",
-    imageAlt: "Abstract geometric artwork",
-  },
-  {
-    label: "Healthcare",
-    sublabel: "Life sciences",
-    description: "Interoperable patient platforms and regulated cloud",
-    image: "/images/hover/reykjavik.svg",
-    imageAlt: "Abstract geometric artwork",
-  },
-  {
-    label: "Finance",
-    sublabel: "Capital markets",
-    description: "Real-time risk, reconciliation and reporting systems",
-    image: "/images/hover/oaxaca.svg",
-    imageAlt: "Abstract geometric artwork",
-  },
-];
+/** The oversized Shuroq wordmark the home page closes on. */
+const footerWordmark = <span className={styles.footerWordmark}>Shuroq</span>;
 
 export default function Home() {
   return (
-    <main>
+    <main className={styles.page}>
       <SiteNav />
 
-      {/* Hero */}
-      {/* Slightly deeper than the default 96px so the black panel runs a little
-          further down the screen, without filling the whole viewport. */}
-      <section className="hero-gradient-bg hero-band" style={{ marginTop: -80 }}>
-        <div className="hero-ascii-word" aria-hidden>
-          <FlareWord />
+      <section className={styles.hero} aria-labelledby="home-title">
+        <h1 id="home-title">Engineering for what’s next.</h1>
+        <p className={styles.heroLead}>
+          Tell us what you are building and we will point you at the right service, the right
+          approach and the right people.
+        </p>
+        <div className={styles.assistantWrap}>
+          <ShuroqAssistant />
         </div>
-        <div className="container">
-          <HeroHeadline />
-          <p className="body-lg" style={{ color: "rgba(255,255,255,0.72)", maxWidth: 560, marginTop: 12, fontSize: 16, lineHeight: 1.5 }}>
-            Shuroq partners with enterprise teams to design, build, and operate cloud-native platforms, resilient infrastructure, and intelligent automation — so every release is faster, safer, and more predictable.
-          </p>
-          <div className="action-row">
-            <a href="/contact/" className="btn btn-pill btn-black">Get Started</a>
-            <a href="/fission" className="btn btn-pill btn-glass-dark">Learn More</a>
+      </section>
+
+      <section className={styles.featureSection} aria-labelledby="featured-title">
+        <div className={styles.container}>
+          {/* The featured panel carries one continuous spotlight across the
+              tiles, so the three stories read as a single lit surface rather
+              than as three separate boxes. */}
+          <FeaturedSpotlight
+            className={`${styles.panel} ${styles.featurePanel}`}
+            lightClassName={styles.featureSpotlight}
+          >
+            <SectionHeading
+              title="Where Shuroq shows up"
+              titleId="featured-title"
+              href="/services/"
+              action="All services"
+            />
+            <div className={styles.featureGrid}>
+              <div className={styles.featureTile} data-spotlight-tile="">
+                <CardTile
+                  card={featuredCards[0]}
+                  sizes="(max-width: 900px) 100vw, 67vw"
+                  className={styles.featureLarge}
+                />
+              </div>
+              <div className={styles.featureRail}>
+                {featuredCards.slice(1).map((card) => (
+                  <div key={card.image} className={styles.featureTile} data-spotlight-tile="">
+                    <CardTile card={card} sizes="(max-width: 900px) 100vw, 31vw" />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </FeaturedSpotlight>
+        </div>
+      </section>
+
+      <section className={styles.gridSection} aria-labelledby="service-title">
+        <div className={styles.container}>
+          <div className={styles.panel}>
+            <SectionHeading title="Services" titleId="service-title" href="/services/" action="View all services" />
+            {/* The services pin and stack as the page scrolls, so the row becomes
+                one long editorial column instead of three cards side by side. */}
+            <ScrollStack
+              className={styles.stack}
+              useWindowScroll
+              stackPosition={112}
+              itemDistance={72}
+              itemStackDistance={26}
+              baseScale={0.94}
+              dimAmount={0.2}
+              holdDistance={220}
+            >
+              {serviceCards.map((card) => (
+                <ScrollStackItem key={card.image}>
+                  <CardTile card={card} layout="row" sizes="(max-width: 900px) 100vw, 48vw" />
+                </ScrollStackItem>
+              ))}
+            </ScrollStack>
           </div>
         </div>
       </section>
 
-      {/* AI Automation */}
-      <section className="section">
-        <div className="container grid-2" style={{ alignItems: "center" }}>
-          <div>
-            <div className="mono-label" style={{ marginBottom: 16 }}>Intelligent Automation</div>
-            <h2 className="section-title">Intelligent Automation for the Modern Core</h2>
-            <p className="body-lg" style={{ marginTop: 16, color: "var(--muted)" }}>
-              Empower your business with self-learning systems, predictive capabilities, and autonomous workflows to drive efficiency and innovation.
-            </p>
-            <div style={{ display: "flex", gap: 16, marginTop: 32, flexWrap: "wrap" }}>
-              <a href="/contact" className="btn btn-pill btn-black">Get Started</a>
-              <a href="/fission" className="btn btn-pill btn-glass-dark">Learn More</a>
+      <section className={styles.gridSection} aria-labelledby="practice-title">
+        <div className={styles.container}>
+          <div className={styles.panel}>
+            <SectionHeading title="How we work" titleId="practice-title" href="/shuroq-way/" action="The Shuroq Way" />
+            <div className={styles.cardGrid}>
+              {practiceCards.map((card) => (
+                <CardTile key={card.image} card={card} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" />
+              ))}
             </div>
           </div>
-          <ConnectedTools />
         </div>
       </section>
 
-      {/* DevOps */}
-      <section className="section section-inverted" style={{ background: "var(--fg)", color: "var(--bg)" }}>
-        <div className="container grid-2" style={{ alignItems: "center" }}>
-          <div>
-            <div className="mono-label" style={{ color: "color-mix(in srgb, var(--bg) 70%, transparent)", marginBottom: 16 }}>Digital Velocity</div>
-            <h2 className="section-title" style={{ color: "var(--bg)" }}>Accelerate Your Digital Velocity</h2>
-            <p className="body-lg" style={{ marginTop: 16, color: "color-mix(in srgb, var(--bg) 70%, transparent)" }}>
-              Empower your software delivery with intelligent automation, scalable infrastructure, and analytics-driven governance.
-            </p>
-            <div style={{ display: "flex", gap: 16, marginTop: 32, flexWrap: "wrap" }}>
-              <a href="/devsec-ops/" className="btn btn-pill btn-white">Explore DevOps Solutions</a>
-              <a href="/contact/" className="btn btn-pill btn-glass-light">Get Started</a>
+      <section className={styles.gridSection} aria-labelledby="engagement-title">
+        <div className={styles.container}>
+          <div className={styles.panel}>
+            <SectionHeading title="Ways to work with Shuroq" titleId="engagement-title" href="/about/" action="Meet Shuroq" />
+            <div className={styles.cardGrid}>
+              {engagementCards.map((card) => (
+                <CardTile key={card.image} card={card} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" />
+              ))}
             </div>
           </div>
-          <div style={{ minHeight: 280 }} />
         </div>
       </section>
 
-      {/* Services */}
-      <section className="section" style={{ paddingBottom: 0 }}>
-        <div className="container">
-          <div style={{ textAlign: "center", marginBottom: 24 }}>
-            <h2 className="section-title">Our Services</h2>
-          </div>
-        </div>
-        <OrbitalImageWheel
-          images={wheelImages}
-          /* Continuous rotation, 3x slower per scroll distance, so every
-             the half turn now spans ~500vh of pinned scroll instead of ~170vh. */
-          turns={0.5}
-          wheelSize={1600}
-          scrollLength={700}
-          cropRatio={0.7}
-          itemWidth={300}
-          itemHeight={400}
-          captionOffset={6}
-          scrollSensitivity={1}
-          subtitleDirection="bottom"
-          safeTop={72}
-        />
-      </section>
-
-      {/* About */}
-      <section
-        className="section"
-        style={{
-          background: "color-mix(in srgb, var(--tint-sky) 26%, var(--bg))",
-        }}
-      >
-        <div className="container">
-          <div style={{ maxWidth: 720, marginBottom: 40 }}>
-            <div className="mono-label" style={{ marginBottom: 16 }}>About Shuroq</div>
-            <h2 className="section-title">Where we make an impact</h2>
-            <p className="body-lg" style={{ marginTop: 16, color: "var(--muted)" }}>
-              We empower organizations with future-ready technology solutions and strategic insights to drive sustainable growth and innovation.
-            </p>
-          </div>
-          <HoverExpand items={industries} />
-        </div>
-      </section>
-
-      {/* Engagement Models — sticky poster stack */}
-      <section style={{ padding: 0 }}>
-        <StickyCardStack cards={engagementCards} />
-      </section>
-
-      {/* Contact CTA */}
-      <section className="section section-inverted" style={{ background: "var(--fg)", color: "var(--bg)", textAlign: "center" }}>
-        <div className="container">
-          <div className="mono-label" style={{ color: "var(--bg)", opacity: 0.7, marginBottom: 16 }}>Move Forward</div>
-          <h2 className="section-title" style={{ color: "var(--bg)" }}>From vision to execution — we deliver digital excellence</h2>
-          <div style={{ marginTop: 32 }}>
-            <a href="/contact/" className="btn btn-pill btn-white">Contact Us</a>
+      <section className={styles.chatSection} aria-labelledby="chat-title">
+        <div className={styles.container}>
+          <div className={styles.panel}>
+            <div className={styles.chatGrid}>
+              <div className={styles.chatCopy}>
+                <h2 id="chat-title">Ask Shuroq what to build next.</h2>
+                <p className={styles.chatLead}>
+                  Describe the problem you are trying to solve and the assistant will point you at
+                  the right service, the right engagement model and the right next step.
+                </p>
+              </div>
+              <div className={styles.chatComposer}>
+                <ShuroqAssistant compact />
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Site footer */}
+      <section className={styles.ctaSection}>
+        <div className={styles.container}>
+          <div className={styles.ctaCard}>
+            <h2>Get started with Shuroq</h2>
+            <p>Tell us what is slowing you down. We will tell you what we would do about it.</p>
+            <Link href="/contact/">Talk with our team <span aria-hidden="true">↗</span></Link>
+          </div>
+        </div>
+      </section>
+
       <SiteFooter
         className="site-footer-inverted"
-        brand={{ name: "Shuroq", href: "/", mark: footerBrandMark }}
-        tagline="Technology Services & Digital Engineering Company. Empowering businesses with cutting-edge technology solutions."
+        brand={{ name: "Shuroq", href: "/", mark: footerBrandMark, wordmark: footerWordmark }}
+        tagline="Technology services and digital engineering for what’s next."
         columns={footerColumns}
         legal={footerLegal}
         socials={footerSocials}
@@ -311,27 +383,6 @@ export default function Home() {
         status={null}
         year={2026}
       />
-
-      {/* Closing stage — the animated ASCII footer reveals itself once the
-          visitor scrolls past the site footer. */}
-      <section
-        className="relative h-[68vh] min-h-[520px] w-full overflow-hidden"
-        aria-label="Shuroq closing footer"
-      >
-        <AnimatedFooter
-          headingLines={["Shuroq"]}
-          leftImage="/animated-footer/hand-left.jpg"
-          rightImage="/animated-footer/hand-right.jpg"
-          columns={80}
-          cellSize={20}
-          fontSize={18}
-          parallaxStrength={18}
-          hoverRadius={8}
-        />
-      </section>
-
-      <Script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js" strategy="afterInteractive" />
-      <Script src="/js/homepage.js" strategy="afterInteractive" />
     </main>
   );
 }

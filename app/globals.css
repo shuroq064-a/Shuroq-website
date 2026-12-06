@@ -682,6 +682,151 @@ img { max-width: 100%; display: block; }
 .nav-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .nav-cta { margin-left: 16px; }
 
+/* The button that opens the mobile menu. It is a control in the glass
+   pill, so it carries the pill's ink and the same round shape as the
+   theme switch beside it. */
+.mobile-menu-btn {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--nav-fg);
+  cursor: pointer;
+  transition: background-color 150ms ease, color 0.35s ease;
+}
+
+.mobile-menu-btn:hover { background: color-mix(in srgb, var(--nav-fg) 12%, transparent); }
+
+.mobile-menu-btn:focus-visible {
+  outline: 2px solid var(--nav-fg);
+  outline-offset: 2px;
+}
+
+/* The mobile menu is the same menu as the bar, laid out down the page: the
+   same white panel, the same rows, the same chevron, the same links. It
+   hangs from the glass pill rather than replacing it, so the bar the
+   visitor tapped stays where it was, and the page behind it does not move
+   — the same way the dropdowns sit over the page on a wide screen. */
+.mobile-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  left: 0;
+  z-index: 60;
+  width: calc(100vw - 32px);
+  max-width: 900px;
+  margin: 0 auto;
+  border-radius: 24px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  background: #fff;
+  color: #111;
+  box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.mobile-menu-inner {
+  display: flex;
+  flex-direction: column;
+  max-height: min(70vh, 540px);
+  padding: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* A row in the menu. It is the trigger on a wide screen, so it carries the
+   same weight and the same height here. */
+.mobile-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #111;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+}
+
+a.mobile-menu-item { text-decoration: none; }
+
+.mobile-menu-item:hover { background: rgba(0, 0, 0, 0.05); }
+
+/* The chevron sits on the right and turns over when the section is open,
+   exactly as the one in the bar does. */
+.mobile-menu-chevron {
+  display: inline-flex;
+  flex: none;
+  color: #6b6b66;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mobile-menu-chevron[data-open="true"] { transform: rotate(180deg); }
+
+/* The panel that opens under a row holds the same links the dropdown
+   holds, on the same white ground. */
+.mobile-menu-panel { overflow: hidden; }
+
+.mobile-menu-panel-inner {
+  padding: 4px 4px 10px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.03);
+}
+
+/* A link in the panel. It is the dropdown link, so it carries the same
+   size and the same soft hover. */
+.mobile-menu-link {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: #2a2a2a;
+  font-size: 14px;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.mobile-menu-link:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: #000;
+}
+
+/* The title of a group of links, in the same small caps the dropdown
+   uses. */
+.mobile-menu-group-title {
+  display: block;
+  padding: 8px 12px 4px;
+  color: #737373;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Inside the mobile menu the services groups use two columns and fill the
+   panel, rather than the six narrow columns they use in the dropdown. */
+.mobile-menu .nav-services-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 16px;
+  max-width: none;
+  padding: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu-chevron { transition: none; }
+}
+
 /* Hero — a black surface with the floating ASCII wordmark on the right */
 .hero-gradient-bg {
   position: relative;

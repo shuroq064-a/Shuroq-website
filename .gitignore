@@ -64,3 +64,10 @@ DEEPAI-OPENCODE-INTEGRATION.md
 /0
 /Untitled blend.mp4
 *.log
+
+# design review scratch (screenshots, contact sheets, grid overlays)
+/.taste-skill/
+
+# original full-resolution banner sources; the web-ready copies live in
+# public/images/home/ and those are the files the site ships
+/images_v22/

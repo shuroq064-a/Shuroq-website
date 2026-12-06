@@ -1,0 +1,36 @@
+.root { position: relative; width: 100%; }
+
+.inner { position: relative; }
+
+.slot {
+  position: sticky;
+  will-change: transform;
+}
+
+/* Below the breakpoint the stack is switched off: the cards leave the sticky
+   flow and sit in one ordinary column, so a card taller than the screen is
+   still read whole. */
+.root[data-stack-mode="flow"] .slot {
+  position: static;
+  will-change: auto;
+}
+
+/* The card is the element the stack transforms; the dim overlay rides with it. */
+.card {
+  position: relative;
+  transform-origin: top center;
+  will-change: transform;
+}
+
+.dim {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #000;
+  opacity: var(--scroll-stack-dim, 0);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .slot { will-change: auto; }
+}
