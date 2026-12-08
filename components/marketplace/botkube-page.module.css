@@ -43,7 +43,7 @@
   align-items: center;
   gap: 10px;
   margin: 0 0 22px;
-  color: rgb(255 255 255 / 55%);
+  color: rgba(255, 255, 255, 0.55);
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.16em;
@@ -53,7 +53,7 @@
 .eyebrow::before {
   width: 28px;
   height: 1px;
-  background: rgb(255 255 255 / 40%);
+  background: rgba(255, 255, 255, 0.4);
   content: "";
 }
 
@@ -69,7 +69,7 @@
 .heroLead {
   max-width: 580px;
   margin: 26px 0 0;
-  color: rgb(255 255 255 / 74%);
+  color: rgba(255, 255, 255, 0.74);
   font-size: clamp(17px, 1.5vw, 19px);
   line-height: 1.58;
 }
@@ -92,7 +92,7 @@
 }
 
 .heroActions :global(.btn-glass-light) {
-  background: rgb(255 255 255 / 12%);
+  background: rgba(255, 255, 255, 0.12);
   color: #fff;
 }
 
@@ -101,7 +101,7 @@
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  color: rgb(255 255 255 / 72%);
+  color: rgba(255, 255, 255, 0.72);
   font-size: 15px;
   transition: color 140ms var(--ease-ui-out);
 }
@@ -150,7 +150,7 @@
 
 .heroPanel dl > div {
   padding-bottom: 16px;
-  border-bottom: 1px solid rgb(255 255 255 / 12%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .heroPanel dl > div:last-child {

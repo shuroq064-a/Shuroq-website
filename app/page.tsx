@@ -7,7 +7,7 @@ import SiteNav from "@/components/nav/site-nav";
 import { ShuroqAssistant } from "@/components/home/shuroq-assistant";
 import { ScrollStack, ScrollStackItem } from "@/components/home/scroll-stack";
 import { FeaturedSpotlight } from "@/components/home/featured-spotlight";
-import { BrandIcon } from "@/components/brand/brand";
+import { BrandWordmark } from "@/components/brand/brand";
 import {
   SiteFooter,
   type SiteFooterColumn,
@@ -232,23 +232,13 @@ const footerSocials: SiteFooterLink[] = [
   },
 ];
 
-/** Shuroq company logo beside the footer wordmark. */
-const footerBrandMark = (
-  <span className={styles.footerMark}>
-    <BrandIcon source="jpg" />
-  </span>
-);
-
-/** The oversized Shuroq wordmark the home page closes on. */
-const footerWordmark = <span className={styles.footerWordmark}>Shuroq</span>;
-
 export default function Home() {
   return (
     <main className={styles.page}>
       <SiteNav />
 
       <section className={styles.hero} aria-labelledby="home-title">
-        <h1 id="home-title">Engineering for what’s next.</h1>
+        <h1 id="home-title">We build digital products, custom software, and practical AI solutions.</h1>
         <p className={styles.heroLead}>
           Tell us what you are building and we will point you at the right service, the right
           approach and the right people.
@@ -345,25 +335,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={styles.chatSection} aria-labelledby="chat-title">
-        <div className={styles.container}>
-          <div className={styles.panel}>
-            <div className={styles.chatGrid}>
-              <div className={styles.chatCopy}>
-                <h2 id="chat-title">Ask Shuroq what to build next.</h2>
-                <p className={styles.chatLead}>
-                  Describe the problem you are trying to solve and the assistant will point you at
-                  the right service, the right engagement model and the right next step.
-                </p>
-              </div>
-              <div className={styles.chatComposer}>
-                <ShuroqAssistant compact />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section className={styles.ctaSection}>
         <div className={styles.container}>
           <div className={styles.ctaCard}>
@@ -375,8 +346,8 @@ export default function Home() {
       </section>
 
       <SiteFooter
-        className="site-footer-inverted"
-        brand={{ name: "Shuroq", href: "/", mark: footerBrandMark, wordmark: footerWordmark }}
+        className="home-theme-footer"
+        brand={{ name: "Shuroq", href: "/", wordmark: <BrandWordmark className={styles.footerLogo} /> }}
         tagline="Technology services and digital engineering for what’s next."
         columns={footerColumns}
         legal={footerLegal}

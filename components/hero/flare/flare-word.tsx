@@ -1,24 +1,11 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { createRenderer } from "./renderer";
+import { BrandWordmark } from "@/components/brand/brand";
 
-export function FlareWord() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const renderer = createRenderer({ canvas });
-    void renderer.ready;
-
-    return () => renderer.dispose();
-  }, []);
-
+export function FlareWord({ variant = "auto" }: { variant?: "auto" | "light" }) {
   return (
-    <div className="relative h-full w-full overflow-hidden bg-black">
-      <canvas ref={canvasRef} className="block h-full w-full touch-none" />
+    <div aria-hidden="true">
+      <BrandWordmark variant={variant} />
     </div>
   );
 }

@@ -123,25 +123,17 @@ export default function AboutPage() {
 
       {/* Hero — same black panel as the home page, with the floating ASCII word */}
       <section
-        className="hero-gradient-bg hero-band"
+        className="hero-gradient-bg hero-band about-hero"
         style={{ marginTop: -80 }}
       >
         <div className="hero-ascii-word" aria-hidden>
-          <FlareWord />
+          <FlareWord variant="auto" />
         </div>
         <div className="container">
           <h1 className="hero-headline">
             <span className="hero-headline-text">Technology that simplifies work</span>
           </h1>
-          <p
-            style={{
-              color: "rgba(255,255,255,0.72)",
-              maxWidth: 560,
-              marginTop: 12,
-              fontSize: 16,
-              lineHeight: 1.5,
-            }}
-          >
+          <p className="about-hero-lead">
             Shuroq is a technology solutions company focused on helping businesses
             modernize operations and solve complex operational challenges through
             intelligent digital solutions.

@@ -8,6 +8,7 @@ import type { CSSProperties } from "react";
 import gsap from "gsap";
 import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
+import { BrandWordmark } from "@/components/brand/brand";
 import styles from "./animated-footer.module.css";
 
 /**
@@ -574,24 +575,12 @@ export function AnimatedFooter({
         </div>
       </div>
 
-      {/* Display headings */}
+      {/* Official logo lockup replaces the old oversized plain-text wordmark. */}
       <div
         className={styles.heading}
         style={{ "--heading-bottom": headingBottomPadding } as CSSProperties}
       >
-        {headingLines.map((word, wi) => (
-          <h2
-            key={`${word}-${wi}`}
-            aria-label={word}
-            className={styles.word}
-          >
-            {Array.from(word).map((ch, ci) => (
-              <span key={ci} data-af-char aria-hidden="true" className={styles.char}>
-                {ch === " " ? " " : ch}
-              </span>
-            ))}
-          </h2>
-        ))}
+        <BrandWordmark variant="light" className="animated-footer-logo" />
       </div>
     </footer>
   );

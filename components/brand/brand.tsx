@@ -4,18 +4,15 @@ import Image from "next/image";
 import Link from "next/link";
 
 /**
- * The two Shuroq brand assets, prepared from the files in `branding/`:
- * the full "Shuroq — Tech Redefined" lockup and the sun/circuit icon.
- * Transparent PNG versions live in `public/branding/`; the original JPGs are
- * kept alongside them.
+ * Shuroq's full "Shuroq — Tech Redefined" lockup and sun/circuit icon.
+ * The transparent PNG versions are served from `public/branding/`.
  */
 
 /**
  * The sun/circuit mark.
  *
- * `source="jpg"` uses the original JPG artwork — a light rounded tile — which
- * is what the homepage branding uses; `png` is the transparent cut-out that
- * sits better on the site's own surfaces.
+ * `source="jpg"` uses the original JPG artwork with its rounded tile;
+ * `png` is the transparent cut-out for the site's own surfaces.
  */
 export function BrandIcon({ className = "", source = "png" }: { className?: string; source?: "png" | "jpg" }) {
   const jpg = source === "jpg";
@@ -31,15 +28,33 @@ export function BrandIcon({ className = "", source = "png" }: { className?: stri
   );
 }
 
-export function BrandWordmark({ className = "" }: { className?: string }) {
+export function BrandWordmark({
+  className = "",
+  variant = "auto",
+}: {
+  className?: string;
+  /** Use a light-ink logo on dark/inverted surfaces, regardless of site theme. */
+  variant?: "auto" | "light";
+}) {
+  if (variant === "light") {
+    return (
+      <span className={`brand-wordmark-forced-light${className ? ` ${className}` : ""}`} aria-hidden="true">
+        <Image
+          src={withBasePath("/branding/brand-logo-light.png")}
+          alt=""
+          width={756}
+          height={255}
+          className="brand-wordmark"
+        />
+      </span>
+    );
+  }
+
   return (
-    <Image
-      src={withBasePath("/branding/brand-logo.png")}
-      alt="Shuroq — Tech Redefined"
-      width={756}
-      height={255}
-      className={`brand-wordmark ${className}`.trim()}
-    />
+    <span className={`brand-wordmark-set${className ? ` ${className}` : ""}`}>
+      <Image src={withBasePath("/branding/brand-logo.png")} alt="Shuroq — Tech Redefined" width={756} height={255} className="brand-wordmark brand-wordmark-dark-ink" />
+      <Image src={withBasePath("/branding/brand-logo-light.png")} alt="" aria-hidden="true" width={756} height={255} className="brand-wordmark brand-wordmark-light-ink" />
+    </span>
   );
 }
 

@@ -5,7 +5,7 @@ import type { FormEvent, ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Check } from "lucide-react";
 import { Button } from "../../button/button";
-import { BrandIcon, BrandWordmark } from "@/components/brand/brand";
+import { BrandWordmark } from "@/components/brand/brand";
 import { withBasePath } from "@/lib/base-path";
 import SegmentedControl from "../../segmented-control/segmented-control";
 import { motionTokens } from "../../lib/motion-tokens";
@@ -161,8 +161,7 @@ export const SiteFooter = forwardRef<HTMLElement, SiteFooterProps>(function Site
 }, ref) {
   const reduced = !!useReducedMotion();
   const gradientId = useId().replace(/:/g, "");
-  const brandNode = <FooterLink link={{ label: brand.name, href: brand.href }} onNavigate={onNavigate} className={styles.brand} />;
-  const wordmarkNode = brand.wordmark === null ? brandNode : (
+  const wordmarkNode = (
     <a
       href={withBasePath(brand.href ?? "/")}
       className={styles.brand}
@@ -172,7 +171,9 @@ export const SiteFooter = forwardRef<HTMLElement, SiteFooterProps>(function Site
       {brand.wordmark ?? <BrandWordmark />}
     </a>
   );
-  const brandWithMark = <span className={styles.brandRow}>{brand.mark ?? <BrandIcon />}{wordmarkNode}</span>;
+  // The official lockup already contains the full Shuroq wordmark and symbol;
+  // placing the separate icon beside it duplicates the brand artwork.
+  const brandWithMark = <span className={styles.brandRow}>{wordmarkNode}</span>;
   const statusNode = status && (status.href
     ? <a className={styles.status} href={withBasePath(status.href)} data-tone={status.tone ?? "success"} onClick={() => onNavigate?.({ label: status.label, href: status.href })}><span className={styles.statusDot} aria-hidden="true" />{status.label}</a>
     : <button type="button" className={styles.status} data-tone={status.tone ?? "success"} onClick={() => onNavigate?.({ label: status.label })}><span className={styles.statusDot} aria-hidden="true" />{status.label}</button>);
