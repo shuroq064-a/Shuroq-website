@@ -25,6 +25,15 @@
   --home-line-strong: rgb(16 16 16 / 36%);
   --home-lift: 0 26px 50px -30px rgb(16 16 16 / 55%);
   --home-focus: rgb(16 16 16 / 55%);
+  /* The light that falls on the featured panel. These live with the rest of
+     the palette, instead of being written into the panel rules as fixed
+     whites, so the surface, the ambient pools and the travelling spotlight
+     always come from the same set. A panel can no longer sit on a dark
+     surface with a white wash on top of it, or the other way round. */
+  --home-panel-glow: rgb(255 250 235 / 90%);
+  --home-panel-shade: rgb(16 16 16 / 5%);
+  --home-pointer-glow: rgb(255 248 226 / 78%);
+  --home-pointer-mid: rgb(255 248 226 / 26%);
   /* The borders are drawn a touch heavier than a hairline so the boxes read
      as solid panels rather than as faint rules. */
   --home-border: 1.5px solid var(--home-line);
@@ -44,6 +53,10 @@
   --home-line-strong: rgb(255 255 255 / 32%);
   --home-lift: 0 26px 50px -30px rgb(0 0 0 / 90%);
   --home-focus: rgb(255 255 255 / 60%);
+  --home-panel-glow: rgb(255 255 255 / 8%);
+  --home-panel-shade: rgb(255 255 255 / 5%);
+  --home-pointer-glow: rgb(255 255 255 / 13%);
+  --home-pointer-mid: rgb(255 255 255 / 5%);
 }
 
 .container {
@@ -119,15 +132,8 @@
   isolation: isolate;
   padding: clamp(18px, 2.1vw, 36px);
   background:
-    radial-gradient(76% 58% at 86% 2%, rgb(255 255 255 / 82%) 0%, transparent 58%),
-    radial-gradient(60% 56% at 2% 98%, rgb(16 16 16 / 7%) 0%, transparent 60%),
-    var(--home-surface);
-}
-
-:global(.dark) .featurePanel {
-  background:
-    radial-gradient(76% 58% at 86% 2%, rgb(255 255 255 / 8%) 0%, transparent 58%),
-    radial-gradient(60% 56% at 2% 98%, rgb(255 255 255 / 5%) 0%, transparent 60%),
+    radial-gradient(76% 58% at 86% 2%, var(--home-panel-glow) 0%, transparent 58%),
+    radial-gradient(60% 56% at 2% 98%, var(--home-panel-shade) 0%, transparent 60%),
     var(--home-surface);
 }
 
@@ -175,20 +181,11 @@
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgb(255 255 255 / 92%) 0%,
-    rgb(255 255 255 / 34%) 42%,
+    var(--home-pointer-glow) 0%,
+    var(--home-pointer-mid) 42%,
     rgb(255 255 255 / 0%) 74%
   );
   will-change: transform;
-}
-
-:global(.dark) .featureSpotlight {
-  background: radial-gradient(
-    circle,
-    rgb(255 255 255 / 13%) 0%,
-    rgb(255 255 255 / 5%) 42%,
-    rgb(255 255 255 / 0%) 74%
-  );
 }
 
 /* The tiles the spotlight can land on. The tile the light is over lifts a

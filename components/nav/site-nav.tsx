@@ -175,10 +175,13 @@ export default function SiteNav() {
     },
   ];
 
+  /* The three Shuroq products. Only the products that have a live page get
+     one here: Shuroqx and Nizam still carry the pages they were launched
+     with, and Rise has its own. */
   const marketplaceLinks = [
-    { href: "/shuroqx", label: "Shuroqx" },
-    { href: "/nizam", label: "Nizam" },
-    { href: "/rise", label: "Rise" },
+    { href: "/botkube", label: "Shuroqx - An AI Market Place" },
+    { href: "/kubernetes-services", label: "Nizam - AI EMS" },
+    { href: "/rise", label: "Rise - Market Mind app" },
   ];
 
   const resourcesLinks = [
