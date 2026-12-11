@@ -30,10 +30,10 @@
      whites, so the surface, the ambient pools and the travelling spotlight
      always come from the same set. A panel can no longer sit on a dark
      surface with a white wash on top of it, or the other way round. */
-  --home-panel-glow: rgb(255 250 235 / 90%);
-  --home-panel-shade: rgb(16 16 16 / 5%);
-  --home-pointer-glow: rgb(255 248 226 / 78%);
-  --home-pointer-mid: rgb(255 248 226 / 26%);
+  --home-panel-glow: rgb(255 255 255 / 82%);
+  --home-panel-shade: rgb(16 16 16 / 7%);
+  --home-pointer-glow: rgb(255 255 255 / 92%);
+  --home-pointer-mid: rgb(255 255 255 / 34%);
   /* The borders are drawn a touch heavier than a hairline so the boxes read
      as solid panels rather than as faint rules. */
   --home-border: 1.5px solid var(--home-line);
