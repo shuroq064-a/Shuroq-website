@@ -11,15 +11,15 @@ import {
 } from "@/components/arc/blocks/site-footer/site-footer";
 
 import { FissionMatching } from "./fission-matching";
-import styles from "./fission-page.module.css";
+import styles from "./product-page.module.css";
 
 const footerColumns: SiteFooterColumn[] = [
   {
     title: "Marketplace",
     links: [
-      { label: "Botkube Enterprise", href: "/botkube" },
-      { label: "Managed Services for Kubernetes", href: "/kubernetes-services" },
-      { label: "Fission", href: "/fission" },
+      { label: "Shuroqx", href: "/shuroqx" },
+      { label: "Nizam", href: "/nizam" },
+      { label: "Rise", href: "/rise" },
     ],
   },
   {

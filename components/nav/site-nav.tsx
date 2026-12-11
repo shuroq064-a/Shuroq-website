@@ -176,9 +176,9 @@ export default function SiteNav() {
   ];
 
   const marketplaceLinks = [
-    { href: "/botkube", label: "Botkube Enterprise" },
-    { href: "/kubernetes-services", label: "Managed Services for Kubernetes" },
-    { href: "/fission", label: "Fission" },
+    { href: "/shuroqx", label: "Shuroqx" },
+    { href: "/nizam", label: "Nizam" },
+    { href: "/rise", label: "Rise" },
   ];
 
   const resourcesLinks = [

@@ -1,5 +1,9 @@
+/* Shared shell for the marketplace product pages (Shuroqx, Nizam, Rise).
+   Each product only changes --product-tint; the layout, rhythm and controls
+   stay identical so the three read as one family. */
 .page {
   --product-tint: var(--tint-lilac);
+  --band-tint: var(--tint-sky);
   width: 100%;
   overflow: clip;
   background: var(--bg);
@@ -22,6 +26,21 @@
   --border-strong: rgb(255 255 255 / 30%);
 }
 
+.pageShuroqx {
+  --product-tint: var(--tint-teal);
+  --band-tint: var(--tint-teal);
+}
+
+.pageNizam {
+  --product-tint: var(--tint-sand);
+  --band-tint: var(--tint-sand);
+}
+
+.pageRise {
+  --product-tint: var(--tint-lilac);
+  --band-tint: var(--tint-lilac);
+}
+
 /* -------------------------------------------------------------------- hero */
 /* Fission opens on a tinted band with a matching bar: the page is a product
    you use, not a service you read about. */
@@ -30,7 +49,7 @@
 .hero {
   margin-top: -80px;
   padding: 176px 0 88px;
-  background: color-mix(in srgb, var(--tint-lilac) 48%, var(--bg));
+  background: color-mix(in srgb, var(--product-tint) 48%, var(--bg));
 }
 
 .heroInner {
@@ -79,7 +98,7 @@
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 14px;
-  background: color-mix(in srgb, var(--tint-lilac) 18%, var(--bg));
+  background: color-mix(in srgb, var(--product-tint) 18%, var(--bg));
   text-align: left;
 }
 
@@ -114,6 +133,7 @@
   font-family: inherit;
   font-size: 15px;
   font-weight: 500;
+  text-decoration: none;
   cursor: pointer;
   transition: background-color 140ms var(--ease-ui-out);
 }
@@ -210,7 +230,7 @@
 
 .experts {
   padding: clamp(80px, 9vw, 136px) 0;
-  background: color-mix(in srgb, var(--tint-sky) 34%, var(--bg));
+  background: color-mix(in srgb, var(--band-tint) 34%, var(--bg));
 }
 
 .expertsHead {
@@ -238,7 +258,70 @@
   padding: clamp(16px, 2vw, 26px);
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: color-mix(in srgb, var(--tint-sky) 26%, var(--bg));
+  background: color-mix(in srgb, var(--band-tint) 26%, var(--bg));
+}
+
+/* Agent fleet / module cards. Same bordered grid as the benefits strip, but
+   each cell carries a label, a name and one line of scope. */
+.agentGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 20px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--border);
+}
+
+.agentCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: clamp(18px, 2vw, 26px);
+  background: color-mix(in srgb, var(--product-tint) 22%, var(--bg));
+}
+
+.agentCard span {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.agentCard h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+
+.agentCard p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Channel chips: a compact, scannable list rather than a second step grid. */
+.channelList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: clamp(32px, 4vw, 48px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.channelList li {
+  padding: 10px 18px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--product-tint) 30%, var(--bg));
+  font-size: 15px;
+  letter-spacing: -0.01em;
 }
 
 /* --------------------------------------------------------------- benefits */
@@ -384,6 +467,10 @@
   .benefitStrip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .agentGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 900px) {
@@ -429,7 +516,8 @@
   }
 
   .steps,
-  .benefitStrip {
+  .benefitStrip,
+  .agentGrid {
     grid-template-columns: 1fr;
   }
 
