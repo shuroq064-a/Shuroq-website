@@ -1,9 +1,24 @@
 import { withBasePath } from "@/lib/base-path";
 
 import Link from "next/link";
+import type { CSSProperties, ReactNode } from "react";
+import {
+  ChartColumn,
+  CodeXml,
+  Crown,
+  LifeBuoy,
+  Megaphone,
+  TrendingUp,
+  Users,
+  Workflow,
+} from "lucide-react";
 
 import SiteNav from "@/components/nav/site-nav";
+import { Card } from "@/components/arc/card/card";
 import { AnimatedFooter } from "@/components/unlumen-ui/animated-footer";
+import { FaqSection, type FaqItem } from "@/components/arc/blocks/faq-section/faq-section";
+import { StatsBand } from "@/components/arc/blocks/stats-band/stats-band";
+import type { Stat } from "@/components/arc/blocks/stats-band/stats-band-data";
 import {
   SiteFooter,
   type SiteFooterColumn,
@@ -14,7 +29,7 @@ import styles from "./product-page.module.css";
 
 const footerColumns: SiteFooterColumn[] = [
   {
-    title: "Marketplace",
+    title: "Products",
     links: [
       { label: "Shuroqx", href: "/botkube" },
       { label: "Nizam", href: "/kubernetes-services" },
@@ -118,6 +133,18 @@ const agents = [
   },
 ];
 
+/** One glyph per agent, drawn from the icon set the rest of the site uses. */
+const agentIcons: Record<string, ReactNode> = {
+  ceo: <Crown size={18} strokeWidth={1.5} aria-hidden />,
+  marketing: <Megaphone size={18} strokeWidth={1.5} aria-hidden />,
+  sales: <TrendingUp size={18} strokeWidth={1.5} aria-hidden />,
+  engineering: <CodeXml size={18} strokeWidth={1.5} aria-hidden />,
+  operations: <Workflow size={18} strokeWidth={1.5} aria-hidden />,
+  hr: <Users size={18} strokeWidth={1.5} aria-hidden />,
+  support: <LifeBuoy size={18} strokeWidth={1.5} aria-hidden />,
+  analytics: <ChartColumn size={18} strokeWidth={1.5} aria-hidden />,
+};
+
 const channels = [
   "LinkedIn",
   "X",
@@ -127,6 +154,65 @@ const channels = [
   "Blog",
   "Newsletter",
   "Ad copy",
+];
+
+/** Numbers behind the claim: the fleet, its channel reach and the approval gate. */
+const riseStats: Stat[] = [
+  {
+    value: 8,
+    label: "Specialist agents",
+    detail: "One shared task matrix",
+    context: "From orchestration through analytics",
+    visual: { kind: "distribution", bins: [2, 4, 6, 8, 6, 4, 2, 1], max: 8, marker: 8 },
+  },
+  {
+    value: 8,
+    label: "First-class channels",
+    detail: "Each with its own format",
+    context: "Social, blog, email and ads",
+    visual: { kind: "uptime", days: Array.from({ length: 90 }, () => 100) },
+  },
+  {
+    value: 100,
+    suffix: "%",
+    label: "Drafts gated before publish",
+    detail: "Brand, claims and clarity scored",
+    context: "A named human approves every draft",
+    visual: { kind: "trend", values: [12, 24, 36, 48, 60, 72, 84, 96, 100] },
+  },
+];
+
+const riseFaq: FaqItem[] = [
+  {
+    question: "What is Rise?",
+    answer: "Rise is Market Mind, an AI marketing operating system. A fleet of specialist agents researches the market, writes the strategy, produces every channel and queues the work for your approval.",
+    category: "Product",
+  },
+  {
+    question: "Does Rise publish on its own?",
+    answer: "No. Every draft passes a quality gate for brand, claims and clarity, then waits for a named human approval before it enters the publishing queue.",
+    category: "Product",
+  },
+  {
+    question: "Which channels does Rise write for?",
+    answer: "LinkedIn, X, Instagram, Facebook, Threads, the blog, newsletters and ad copy. Each is a first-class target with its own length, structure and publishing path.",
+    category: "Channels",
+  },
+  {
+    question: "Can I use the channels I already own?",
+    answer: "Yes. Connect the accounts you already own; Rise writes into their existing formats rather than asking you to move to a new stack.",
+    category: "Channels",
+  },
+  {
+    question: "How does the agent fleet coordinate?",
+    answer: "You brief the CEO Orchestrator. It splits the goal into tasks, routes them to the eight specialists and brings the output back for sign-off, with one brand context and one approval trail.",
+    category: "Working",
+  },
+  {
+    question: "What stops off-brand output?",
+    answer: "Voice, positioning, assets and approved claims live in one place. Every draft is written against that brand context and scored before a person is asked to approve it.",
+    category: "Working",
+  },
 ];
 
 const benefits = [
@@ -205,6 +291,23 @@ export default function RisePage() {
         </div>
       </section>
 
+      <section className={styles.statsWrap} aria-label="Rise by the numbers">
+        <div className="container">
+          <StatsBand
+            layout="divided"
+            title="A full marketing team in one workspace"
+            description="Eight specialists, eight channels and a review gate on every draft."
+            stats={riseStats}
+            palette={[
+              "var(--chart-tint-1)",
+              "var(--chart-tint-2)",
+              "var(--chart-tint-3)",
+              "var(--chart-tint-4)",
+            ]}
+          />
+        </div>
+      </section>
+
       <section className={styles.experts} id="rise-agents" aria-labelledby="rise-agents-title">
         <div className="container">
           <div className={styles.expertsHead}>
@@ -220,16 +323,28 @@ export default function RisePage() {
               specialists, and brings the output back for sign-off.
             </p>
           </div>
-          <div className={styles.expertTable}>
-            <div className={styles.agentGrid}>
-              {agents.map((agent) => (
-                <article className={styles.agentCard} key={agent.id}>
-                  <span>{agent.role}</span>
-                  <h3>{agent.name}</h3>
-                  <p>{agent.text}</p>
-                </article>
-              ))}
-            </div>
+          <div className={styles.agentGrid}>
+            {agents.map((agent, index) => (
+              <Card
+                key={agent.id}
+                className={styles.agentCard}
+                title={agent.name}
+                description={agent.text}
+                media={
+                  <span
+                    className={styles.agentGlyph}
+                    style={
+                      {
+                        "--glyph-tint": `var(--chart-tint-${(index % 4) + 1})`,
+                      } as CSSProperties
+                    }
+                  >
+                    {agentIcons[agent.id]}
+                  </span>
+                }
+                meta={<span className={styles.agentRole}>{agent.role}</span>}
+              />
+            ))}
           </div>
         </div>
       </section>
@@ -268,6 +383,23 @@ export default function RisePage() {
               <li key={channel}>{channel}</li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section className={styles.faq} id="rise-faq" aria-labelledby="rise-faq-title">
+        <div className="container">
+          <FaqSection
+            variant="accordion"
+            title="Questions about Rise"
+            description="What the workspace does, how the fleet works and where the approval gate sits."
+            items={riseFaq}
+            contact={{
+              label: "Ask us directly",
+              description: "If your question is not here, we would rather hear it.",
+              href: "/contact/",
+            }}
+            className={styles.faqSection}
+          />
         </div>
       </section>
 

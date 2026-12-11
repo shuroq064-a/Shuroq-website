@@ -39,6 +39,12 @@
 .pageRise {
   --product-tint: var(--tint-lilac);
   --band-tint: var(--tint-lilac);
+  /* Rise's chart-led blocks use the same data palette as the service pages:
+     the numbers and visuals carry colour while typography stays monochrome. */
+  --chart-tint-1: var(--data-violet);
+  --chart-tint-2: var(--data-teal);
+  --chart-tint-3: var(--data-rose);
+  --chart-tint-4: var(--data-blue);
 }
 
 /* -------------------------------------------------------------------- hero */
@@ -140,6 +146,38 @@
 
 .matchButton:hover {
   background: #1f1f1f;
+}
+
+/* ------------------------------------------------- stats band and FAQ blocks */
+/* The two Arc blocks read the site's semantic tokens. Scope them to the
+   product tint so they sit in the same tinted band family as the rest of the
+   page, while the components keep their own motion and typography. */
+.statsWrap,
+.faq {
+  padding: clamp(64px, 7vw, 104px) 0;
+  background: color-mix(in srgb, var(--band-tint) 34%, var(--bg));
+  color: var(--fg);
+  --background: transparent;
+  --foreground: var(--fg);
+  --surface: var(--card);
+  --text-secondary: var(--muted);
+  --border: var(--border);
+  --border-strong: color-mix(in srgb, var(--fg) 24%, var(--bg));
+  --accent: var(--fg);
+}
+
+.faq {
+  background: color-mix(in srgb, var(--product-tint) 22%, var(--bg));
+}
+
+.statsWrap :global(.stats-band__stat),
+.faq :global(.faq__item) {
+  color: var(--fg);
+}
+
+.faqSection {
+  max-width: 860px;
+  margin: 0 auto;
 }
 
 /* ------------------------------------------------------------------- flow */
@@ -261,48 +299,83 @@
   background: color-mix(in srgb, var(--band-tint) 26%, var(--bg));
 }
 
-/* Agent fleet / module cards. Same bordered grid as the benefits strip, but
-   each cell carries a label, a name and one line of scope. */
+/* Agent fleet: the Arc "Card" block from the Design Master registry
+   (vendored unchanged at components/arc/card). The component reads its surface,
+   border and type from the Arc tokens, so the grid only remaps those onto the
+   page's tints and gives each agent one glyph from the data palette. */
 .agentGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
+  gap: 12px;
   margin-top: 20px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--border);
 }
 
 .agentCard {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: clamp(18px, 2vw, 26px);
-  background: color-mix(in srgb, var(--product-tint) 22%, var(--bg));
+  --surface: color-mix(in srgb, var(--product-tint) 18%, var(--bg));
+  --surface-muted: color-mix(in srgb, var(--product-tint) 62%, var(--bg));
+  --surface-raised: color-mix(in srgb, var(--product-tint) 28%, var(--bg));
+  --border: color-mix(in srgb, var(--fg) 12%, var(--bg));
+  --border-strong: color-mix(in srgb, var(--fg) 24%, var(--bg));
+  /* A softer, rounder tile than the registry default so the fleet reads as
+     cards rather than table cells. */
+  --radius-panel: 18px;
+  height: 100%;
+  transition:
+    border-radius 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 240ms ease,
+    box-shadow 240ms ease;
 }
 
-.agentCard span {
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+/* Pointing at a card thickens the outline and rounds it further; the ring adds
+   weight without changing the border width, so no text moves. The selector is
+   doubled so it wins over the component's own [data-hover] rule regardless of
+   stylesheet order. */
+.agentCard.agentCard:hover,
+.agentCard.agentCard:focus-within {
+  border-radius: 26px;
+  border-color: color-mix(in srgb, var(--fg) 32%, var(--bg));
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--fg) 30%, var(--bg)),
+    0 14px 30px -20px rgb(0 0 0 / 32%);
 }
 
-.agentCard h3 {
-  margin: 0;
-  font-size: 17px;
-  font-weight: 500;
-  line-height: 1.25;
+.agentCard :global(h3) {
+  font-size: 16px;
   letter-spacing: -0.03em;
 }
 
-.agentCard p {
-  margin: 0;
-  color: var(--muted);
+/* The card keeps the page's type scale rather than the component's 16px body. */
+.agentCard :global(p) {
   font-size: 14px;
   line-height: 1.5;
+}
+
+/* A slimmer media band: the glyph is the subject, not a photo. */
+.agentCard :global([class*="__zoom"]) {
+  min-height: 84px;
+}
+
+/* The media slot is the card's colour: a tinted band with one glyph disc, so
+   the fleet reads as eight distinct lanes instead of eight grey boxes. */
+.agentGlyph {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--glyph-tint) 44%, var(--bg));
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--glyph-tint) 18%, var(--bg));
+  color: color-mix(in srgb, var(--glyph-tint) 74%, var(--fg));
+}
+
+.agentRole {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 /* Channel chips: a compact, scannable list rather than a second step grid. */

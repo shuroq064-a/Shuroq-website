@@ -261,9 +261,9 @@ export default function SiteNav() {
                 </MotionNavigationMenuContent>
               </MotionNavigationMenuItem>
 
-              {/* Marketplace */}
+              {/* Products (formerly Marketplace) */}
               <MotionNavigationMenuItem value="marketplace">
-                <MotionNavigationMenuTrigger>Marketplace</MotionNavigationMenuTrigger>
+                <MotionNavigationMenuTrigger>Products</MotionNavigationMenuTrigger>
                 <MotionNavigationMenuContent>
                   <div className="nav-menu-column">
                     {marketplaceLinks.map((l) => (
@@ -370,10 +370,10 @@ export default function SiteNav() {
                 </div>
               </MobileMenuSection>
 
-              {/* Marketplace */}
+              {/* Products (formerly Marketplace) */}
               <MobileMenuSection
                 id="marketplace"
-                label="Marketplace"
+                label="Products"
                 open={mobileSection === "marketplace"}
                 onToggle={() => toggleMobileSection("marketplace")}
               >
